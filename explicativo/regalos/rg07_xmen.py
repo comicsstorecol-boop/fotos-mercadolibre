@@ -37,4 +37,4 @@ G["tt"] = [
     ("host", "El mejor en lo que hace… ¿ya lo tienes en tu colección?", {"colección"}, 5),
     CIERRE_TT]
 if __name__ == "__main__":
-    correr(S, G, ((255, 210, 0), (40, 110, 255)), {"x-men": ("en", "X-Men"), "wolverine": ("en", "Wolverine"), "polaris": ("en", "Polaris"), "cyclops": ("en", "Cyclops"), "colossus": ("en", "Colossus"), "hulk": ("es", "jolk"), "giant-size": ("en", "Giant-Size")})
+    correr(S, G, ((255, 210, 0), (40, 110, 255)), {"x-men": ("en", "X-Men"), "wolverine": ("en", "Wolverine"), "polaris": ("en", "Polaris"), "cyclops": ("en", "Cyclops"), "colossus": ("en", "Colossus"), "giant-size": ("en", "Giant-Size")})

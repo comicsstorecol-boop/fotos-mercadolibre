@@ -37,4 +37,4 @@ G["tt"] = [
     ("host", "Ben y Sue juntos… ¿cuál es tu favorito de los cuatro?", {"favorito"}, 5),
     CIERRE_TT]
 if __name__ == "__main__":
-    correr(S, G, ((40, 140, 255), (255, 255, 255)), {"johnny": ("en", "Johnny"), "storm": ("en", "Storm"), "sue": ("en", "Sue"), "reed": ("en", "Reed"), "ben": ("en", "Ben"), "grimm": ("en", "Grimm"), "galactus": ("es", "galactus"), "surfer": ("en", "Surfer"), "silver": ("en", "Silver"), "fantastic": ("en", "Fantastic"), "four": ("en", "Four")})
+    correr(S, G, ((40, 140, 255), (255, 255, 255)), {"johnny": ("en", "Johnny"), "storm": ("en", "Storm"), "sue": ("en", "Sue"), "reed": ("en", "Reed"), "ben": ("en", "Ben"), "grimm": ("en", "Grimm"), "surfer": ("en", "Surfer"), "silver": ("en", "Silver"), "fantastic": ("en", "Fantastic"), "four": ("en", "Four")})

@@ -38,4 +38,4 @@ G["tt"] = [
     TT_EXTRA,
     CIERRE_TT]
 if __name__ == "__main__":
-    correr(S, G, ((255, 120, 40), (190, 80, 255)), {"groot": ("es", "grut"), "star-lord": ("en", "Star-Lord"), "rocket": ("en", "Rocket"), "rocky": ("en", "Rocky"), "raccoon": ("en", "Raccoon"), "beatles": ("en", "Beatles"), "nebula": ("en", "Nebula"), "thanos": ("es", "tanos"), "preview": ("en", "Preview")})
+    correr(S, G, ((255, 120, 40), (190, 80, 255)), {"groot": ("es", "grut"), "star-lord": ("en", "Star-Lord"), "rocket": ("en", "Rocket"), "rocky": ("en", "Rocky"), "raccoon": ("en", "Raccoon"), "beatles": ("en", "Beatles"), "nebula": ("en", "Nebula"), "preview": ("en", "Preview")})

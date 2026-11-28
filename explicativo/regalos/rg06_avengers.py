@@ -38,4 +38,4 @@ G["tt"] = [
     ("host", "Y queda una sola unidad. ¿Para quién sería?", {"unidad"}, 5),
     CIERRE_TT]
 if __name__ == "__main__":
-    correr(S, G, ((235, 40, 45), (255, 200, 40)), {"iron": ("en", "Iron"), "man": ("en", "Man"), "thor": ("es", "tor"), "thanos": ("es", "tanos"), "tony": ("en", "Tony"), "stark": ("en", "Stark"), "larry": ("en", "Larry"), "lieber": ("en", "Lieber"), "jane": ("en", "Jane"), "foster": ("en", "Foster")})
+    correr(S, G, ((235, 40, 45), (255, 200, 40)), {"iron": ("en", "Iron"), "man": ("en", "Man"), "tony": ("en", "Tony"), "stark": ("en", "Stark"), "larry": ("en", "Larry"), "lieber": ("en", "Lieber"), "jane": ("en", "Jane"), "foster": ("en", "Foster")})
