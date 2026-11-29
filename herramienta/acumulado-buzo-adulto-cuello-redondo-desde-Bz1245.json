@@ -1,1 +1,135 @@
-[]
+[
+ {
+  "codigo": "Bz1245",
+  "titulo": "Buzo Cuello Redondo Rápidos y Furiosos Dom Premium Bz1245",
+  "marca": "Rápidos y Furiosos",
+  "modelo": "Rápidos y Furiosos",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_697008-MCO122740474257_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1246",
+  "titulo": "Buzo Cuello Redondo Killer Klowns Cómic Premium Bz1246",
+  "marca": "Killer Klowns",
+  "modelo": "Killer Klowns",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_722041-MCO120948948428_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1247",
+  "titulo": "Buzo Cuello Redondo Drácula Chibi Premium Bz1247",
+  "marca": "Drácula",
+  "modelo": "Drácula",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_803248-MCO122739682841_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1248",
+  "titulo": "Buzo Cuello Redondo Frank Zappa Cómic Premium Bz1248",
+  "marca": "Frank Zappa",
+  "modelo": "Frank Zappa",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_600437-MCO120948948442_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1249",
+  "titulo": "Buzo Cuello Redondo Resident Evil Tyrant Premium Bz1249",
+  "marca": "Resident Evil",
+  "modelo": "Resident Evil",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_745028-MCO120948416234_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1250",
+  "titulo": "Buzo Cuello Redondo Elton John Cómic Premium Bz1250",
+  "marca": "Elton John",
+  "modelo": "Elton John",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_905992-MCO120948623796_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1251",
+  "titulo": "Buzo Cuello Redondo Matrix Cómic Premium Bz1251",
+  "marca": "Matrix",
+  "modelo": "Matrix",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_767458-MCO122739682873_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1252",
+  "titulo": "Buzo Cuello Redondo Hellboy Cómic Premium Bz1252",
+  "marca": "Hellboy",
+  "modelo": "Hellboy",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_953896-MCO120947710818_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1253",
+  "titulo": "Buzo Cuello Redondo Enfys Nest Star Wars Premium Bz1253",
+  "marca": "Star Wars",
+  "modelo": "Star Wars",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_939989-MCO122739888741_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1254",
+  "titulo": "Buzo Cuello Redondo Beetlejuice Chibi Premium Bz1254",
+  "marca": "Beetlejuice",
+  "modelo": "Beetlejuice",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_920393-MCO120948978150_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1255",
+  "titulo": "Buzo Cuello Redondo Tigre Toño Kart Premium Bz1255",
+  "marca": "Tigre Toño",
+  "modelo": "Tigre Toño",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_859706-MCO122740680699_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1256",
+  "titulo": "Buzo Cuello Redondo Alien Oram Facehugger Premium Bz1256",
+  "marca": "Alien",
+  "modelo": "Alien",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_984346-MCO122740680713_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1257",
+  "titulo": "Buzo Cuello Redondo Michonne Walking Dead Premium Bz1257",
+  "marca": "The Walking Dead",
+  "modelo": "The Walking Dead",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_771970-MCO120949125762_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1258",
+  "titulo": "Buzo Cuello Redondo Lil Uzi Vert Cómic Premium Bz1258",
+  "marca": "Lil Uzi Vert",
+  "modelo": "Lil Uzi Vert",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_640619-MCO122739683197_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1259",
+  "titulo": "Buzo Cuello Redondo Rescate en Chinatown Premium Bz1259",
+  "marca": "Big Trouble in Little China",
+  "modelo": "Big Trouble in Little China",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_608304-MCO122739889091_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1260",
+  "titulo": "Buzo Cuello Redondo Acertijo Batman Riddler Premium Bz1260",
+  "marca": "DC Comics",
+  "modelo": "DC Comics",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_651352-MCO122739889103_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1261",
+  "titulo": "Buzo Cuello Redondo Planeta de los Simios Premium Bz1261",
+  "marca": "El Planeta de los Simios",
+  "modelo": "El Planeta de los Simios",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_622236-MCO122739889109_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1262",
+  "titulo": "Buzo Cuello Redondo King Kong Cómic Premium Bz1262",
+  "marca": "King Kong",
+  "modelo": "King Kong",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_728608-MCO120948624230_112026-F.jpg"
+ },
+ {
+  "codigo": "Bz1263",
+  "titulo": "Buzo Cuello Redondo Machine Gun Kelly Cómic Premium Bz1263",
+  "marca": "Machine Gun Kelly",
+  "modelo": "Machine Gun Kelly",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_699252-MCO122740474689_112026-F.jpg"
+ }
+]
