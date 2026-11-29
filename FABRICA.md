@@ -97,3 +97,9 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - Voz B en t05/t06/t07; "X-Men" en inglés en PRON_BASE.
 - Presentador encapuchado de terror/reseñas (`Anfitrion` en resena.py, plano normal y primer plano): también lleva la máscara, pero SOLO luz roja neón; sigue la rotación de la cabeza. Puntos de cara en `<imagen>.cara.json`.
 - La voz B es la predeterminada en motor.py para todos los videos del narrador (VOZ_MODO/ACENTO/BLEND con setdefault).
+
+## Reseñas de terror con máscara LED roja (28-nov-2026)
+- narrador_video.py: con NARR_MASCARA=1 (por defecto) el narrador de terror lleva la máscara LED de herramientas/mascara.py en ROJO (solo rojo; la gamer usa varios colores), una toma larga por aparición a velocidad real, plano abierto (sin primeros planos ni zoom). Usa fn.voz/fn.lead del motor.
+- Prioridad: si hay clips en biblioteca/narrador/terror (y NARRADOR_VIDEO≠0) se usa el narrador en VIDEO con máscara roja; si no, el Anfitrion de imagen con máscara roja.
+- Entrada terror: biblioteca/narrador/terror/plano_general_2s.mp4 (2 s quieto, sin sonido, con máscara) se pega al inicio del YouTube si el tema tiene ENTRADA_2S = True (fabrica.py). Frase: "Hay historias que deberían permanecer enterradas…" (entrada_terror).
+- Temas psicosis/resplandor: voz B (clonada es-419, blend 0.42,0.56,0.6,0.50). Efectos variados y acentos los pone motor.render (efectos.py).

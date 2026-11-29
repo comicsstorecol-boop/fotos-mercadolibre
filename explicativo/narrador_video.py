@@ -17,6 +17,7 @@ CACHE = "/tmp/narrador_frames"
 FPS_SRC = 24.
 RATES = (.64, .72, .8, .88, .96)        # cuadros de origen por cuadro de salida (0,8 = tiempo real)
 K = 9                                    # cuadros por trozo (0,3 s)
+MASCARA = os.environ.get("NARR_MASCARA", "1") == "1"   # máscara LED roja (terror), tomas largas sin cortes
 
 
 def _frames(estilo, ori, nombre):
@@ -44,7 +45,7 @@ class NarradorVideo:
         for nombre in sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(BIB, estilo, self.ori, "*.mp4"))):
             d = data[f"{self.ori}/{nombre}"]; fr = _frames(estilo, self.ori, nombre)
             bb = np.array([b for b in d["bbox"] if b]); cx = float(np.median((bb[:, 0] + bb[:, 2]) / 2)); cy = float(np.median((bb[:, 1] + bb[:, 3]) / 2)); fh = float(np.median(bb[:, 3] - bb[:, 1]))
-            self.clips.append(dict(frames=fr, m=_norm(d["boca"])[:len(fr)], cx=cx, cy=cy, fh=fh))
+            self.clips.append(dict(mp4=os.path.join(BIB, estilo, self.ori, nombre + ".mp4"), frames=fr, m=_norm(d["boca"])[:len(fr)], cx=cx, cy=cy, fh=fh))
         self.uso = [np.zeros(len(c["frames"])) for c in self.clips]
         self._esc = None; self._plan = None; self._lru = {}
 
@@ -119,24 +120,67 @@ class NarradorVideo:
             fr = self.clips[c]["frames"]; self._lru[k] = Image.open(fr[min(len(fr) - 1, k[1])]).convert("RGB")
         return self._lru[k]
 
+    # ------------------------------------------------------------------ máscara LED (aprobada 28-nov-2026)
+    def _plan_toma_larga(self, nf):
+        """Boca tapada por la máscara: una sola toma continua a velocidad real por aparición, sin cortes
+        (va y vuelve si la escena es más larga). Cada aparición usa la toma menos usada y nunca la anterior."""
+        import random
+        self._n = getattr(self, "_n", 0) + 1; usos = self.__dict__.setdefault("_usos", {})
+        rg = random.Random(hash(os.environ.get("SEMILLA", "")) % 100000 + self._n * 7919)
+        ult = getattr(self, "_ult", None)
+        c = sorted(range(len(self.clips)), key=lambda i: (i == ult, usos.get(i, 0), rg.random()))[0]
+        self._ult = c; usos[c] = usos.get(c, 0) + 1
+        L = len(self.clips[c]["frames"]) - 1; need = nf * .8
+        p = rg.uniform(0, max(0, L - need)) if need < L else rg.uniform(0, L / 3); d = .8; plan = []
+        for _ in range(nf):
+            plan.append((c, p, None))
+            if not 0 <= p + d <= L: d = -d
+            p += d
+        return plan
+
+    def _mascara(self, c, p, im, t, voz, lead):
+        import sys
+        h = os.path.join(os.path.dirname(HERE), "herramientas")
+        if h not in sys.path: sys.path.insert(0, h)
+        os.environ.setdefault("MODELOS_CARA", "/home/claude/narr")
+        import mascara as M
+        caras = self.__dict__.setdefault("_caras", {})
+        if c not in caras: caras[c] = M.puntos(self.clips[c]["mp4"])
+        lms = caras[c]; lm = lms[min(len(lms) - 1, int(round(p)))]
+        nivel = 0.
+        if voz is not None and len(voz):
+            if getattr(self, "_vref", (None,))[0] is not voz:
+                v = np.asarray(voz, float); ref = max(1e-6, np.percentile(v[v > 0], 90) if (v > 0).any() else 1)
+                sm = np.clip(v / ref, 0, 1).copy()
+                for k in range(1, len(sm)): sm[k] = max(sm[k], sm[k - 1] * .7)
+                self._vref = (voz, sm)
+            sm = self._vref[1]; k = int((t - lead) * 30)
+            if 0 <= k < len(sm): nivel = float(sm[k])
+        rojo = (255, int(25 + 20 * math.sin(t * 3.1)), int(25 + 15 * math.sin(t * 2.3)))   # terror: solo luz roja
+        out = im.convert("RGBA"); M.dibujar(out, lm, nivel, t, col=rojo, tono=.7); return out
+
     def escena(self, z0=1.0, z1=1.15, cy=.42, nombre="anf"):
-        zoom, foco_y = self.zoom, self.foco_y
+        zoom, foco_y = self.zoom, self.foco_y; masc = MASCARA
+        if masc: z0, z1, zoom = 1.0, 1.03, 1.0   # plano abierto, sin acercamientos bruscos
         def f(t, d):
-            e = motor.ESCENA
-            if e is None: return Image.new("RGBA", (W, H), (0, 0, 0, 255))
-            if self._esc is not e["id"]:
-                self._esc = e["id"]; self._plan = self.planificar(e["lv"], e["lead"], e["nf"])
+            voz, lead = getattr(f, "voz", None), getattr(f, "lead", .15); nf = max(1, int(round(d * 30)))
+            if voz is None and motor.__dict__.get("ESCENA"): voz, lead = motor.ESCENA["lv"], motor.ESCENA["lead"]
+            key = (id(voz), nf)
+            if self._esc != key:
+                self._esc = key
+                self._plan = self._plan_toma_larga(nf) if masc else self.planificar(voz if voz is not None else np.zeros(1), lead, nf)
             i = min(len(self._plan) - 1, max(0, int(round(t * 30))))
             c, p, fade = self._plan[i]; im = self._img(c, p)
             if fade: im = Image.blend(self._img(fade[0], fade[1]), im, fade[2])
+            if masc: im = self._mascara(c, p, im, t, voz, lead)
             cl = self.clips[c]; SW, SH = im.size
             z = (min(z0, z1) + (max(z0, z1) - min(z0, z1)) * .5 * (1 - math.cos(math.pi * min(1, t / max(d, .1))))) * zoom
-            z = max(1.0, z * (1 + .004 * math.sin(t * 1.6)))
+            z = max(1.0, z * (1 + (0 if masc else .004 * math.sin(t * 1.6))))
             w, h = SW / z, SH / z
             fx = cl["cx"]; fy = cl["cy"] + cl["fh"] * foco_y
             x0 = min(max(fx - w / 2, 0), SW - w); y0 = min(max(fy - h * (.42 if zoom > 1.2 else cy), 0), SH - h)
             out = im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h)).convert("RGBA")
-            if t < .4: out.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * (1 - t / .4)))))
+            if t < .25 and not masc: out.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * (1 - t / .25)))))
             return out
         f.__name__ = nombre; return f
 

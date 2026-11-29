@@ -38,6 +38,14 @@ def main():
         with open(f"{dest}/{red}.log", "w") as lg:
             r = subprocess.run([sys.executable, __file__, "--una", path, red, out], env=env, stdout=lg, stderr=subprocess.STDOUT)
         estado = "LISTO" if r.returncode == 0 and os.path.exists(out) else "ERROR"
+        ent = os.path.join(RAIZ, "biblioteca", "narrador", "terror", "plano_general_2s.mp4")
+        if estado == "LISTO" and red == "yt" and getattr(_cargar(path), "ENTRADA_2S", False) and os.path.exists(ent):
+            # entrada aprobada: 2 s de plano general quieto y sin sonido antes de la intro
+            tmp = out.replace(".mp4", "_con_entrada.mp4")
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", ent, "-i", out, "-filter_complex", "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]",
+                            "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                            "-movflags", "+faststart", tmp], check=True)
+            os.replace(tmp, out)
         print(f"{estado} {red} {out} ({(time.time() - t0) / 60:.0f} min)", flush=True)
         cat = os.path.join(RAIZ, "catalogo.json"); data = json.load(open(cat)) if os.path.exists(cat) else {}
         data.setdefault(slug, {})[red] = {"estado": estado, "fecha": time.strftime("%Y-%m-%d")}

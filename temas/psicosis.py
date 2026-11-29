@@ -1,5 +1,7 @@
 """Tema: Psicosis (1960) — reseña. Reutiliza los guiones aprobados."""
-import sys
+import sys, os
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")  # voz B aprobada (28-nov)
+ENTRADA_2S = True   # 2 s de plano general quieto al inicio del YouTube
 SLUG, TITULO = "psicosis", "Psicosis (1960)"
 PELICULA = True    # película clásica: rayones y polvo de cine antiguo
 COLORES = ((255, 60, 60), (255, 255, 255))        # rojo sangre + blanco (tema Hitchcock / ducha)
