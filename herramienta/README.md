@@ -48,4 +48,4 @@ Nuevo archivo de 100 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-
 - Archivo buzos hombre cuello redondo desde Bz1148 CERRADO con 97 (Bz1148-Bz1244) por decisión de Fernando; verificadas las 97 fotos vs nombres en Chrome. Siguiente Bz1245. Optimus Prime Vegeta sigue pendiente sin URL.
 
 ## Archivo buzos hombre cuello redondo desde Bz1245
-Nuevo archivo de 200 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-Bz1245.json. Fernando solo sube el Excel final completo. Verificar fotos en Chrome y repetidos contra archivos anteriores. Tandas: Bz1245-Bz1283 (39/200); tanda 1: Astro Boy repetido de Bz1082 quitado.
+Nuevo archivo de 200 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-Bz1245.json. Fernando solo sube el Excel final completo. Verificar fotos en Chrome y repetidos contra archivos anteriores. Tandas: Bz1245-Bz1303 (59/200); tanda 1: Astro Boy repetido de Bz1082 quitado.
