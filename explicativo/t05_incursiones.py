@@ -3,6 +3,7 @@ Uso: FORMATO=horizontal python3 t05_incursiones.py yt salida.mp4  |  python3 t05
 Imágenes en IMG_DIR: 01 dos Tierras chocando, 02 ciudad mirando otra Tierra, 03 biblioteca infinita, 04 templo del cisne negro, 05 Wakanda, 06 universo rompiéndose."""
 import os, sys
 os.environ.setdefault("SEMILLA", "incursiones")
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")  # voz B (28-nov)
 os.environ.setdefault("IMG_DIR", "/home/claude/incursiones/img")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import clima
@@ -247,7 +248,7 @@ def preparar(esc):
         if getattr(fn, "foto", None): a = FOTO_AMB_C.get(fn.foto); fn.clima = FOTO_CLIMA_C.get(fn.foto)
         else:
             a = next((v for k, v in CLAVE_AMB_C if k in low), None)
-            if not a: a = {"impacto": "impacto+magia", "capitulo": "cosmos", "continuara": "cosmos+magia", "reloj": "maquina", "incursion": "explosion+cosmos",
+            if not a: a = {"impacto": "magia", "capitulo": "cosmos", "continuara": "cosmos+magia", "reloj": "maquina", "incursion": "explosion+cosmos",
                            "revela": "trueno+magia", "moleculas": "magia", "dilema": "cosmos", "estrellas": "magia", "battleworld": "cosmos"}.get(fn.__name__)
         if a: fn.amb = a
     return clima.envolver(esc)

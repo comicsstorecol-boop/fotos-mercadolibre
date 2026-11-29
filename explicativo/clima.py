@@ -96,6 +96,6 @@ def envolver(esc):
         amb = getattr(fn, "clima", None) or getattr(fn, "amb", None)
         if amb and not getattr(fn, "_clima", False):
             def g(t, d, _f=fn, _a=amb, _s=i): return aplicar(_f(t, d), t, _a, _s)
-            g.__dict__.update(fn.__dict__); g.__name__ = fn.__name__; g._clima = True; fn = g
+            g.__dict__.update(fn.__dict__); g.__name__ = fn.__name__; g._clima = True; g._inner = fn; fn = g
         out.append((fn, txt, *resto))
     return out

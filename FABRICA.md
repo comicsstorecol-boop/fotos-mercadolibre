@@ -88,3 +88,10 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - Desde la 2.ª aparición del narrador: solo plano abierto (h1_0, h2_0), sin primeros planos ni acercamientos (`NARR_PLANO=abierto`, por defecto).
 - Voz "B": VOZ_MODO=clonada, VOZ_ACENTO=es-419, VOZ_BLEND=0.42,0.56,0.6,0.50 (mitad Fernando, mitad Alex). El caché de frases del narrador incluye modo/acento/mezcla en la clave.
 - "X-Men" se pronuncia en inglés: PRON {"x-men": ("en", "X-Men")}.
+
+## Máscara LED del narrador y efectos variados (aprobado por Fernando, 28-nov-2026 — tema cerrado)
+- El narrador lleva SIEMPRE una máscara negra (desde debajo de la nariz) con luces LED que cambian entre 6 colores neón y se abren con la voz: `herramientas/mascara.py` (insightface buffalo_s en /home/claude/modelos; puntos de cara por clip en `<clip>.cara.json`, se generan solos). Desactivar solo con NARR_MASCARA=0.
+- Con la boca tapada: UNA toma larga por aparición, a 1x, sin cortes (va y vuelve si la escena es más larga que el clip), cada aparición con otra toma (`_plan_toma_larga`).
+- El plano general de 2 s del inicio también lleva la máscara (`plano_general_2s.mp4`).
+- Sonido: `explicativo/efectos.py` — 10 transiciones distintas sin repetir las 3 últimas + acentos (golpe, braam, riser, tensión, terror, latido, trueno, brillo, explosión) por tipo de escena y palabras clave, mínimo 9 s entre acentos y ninguno en la bienvenida.
+- Voz B en t05/t06/t07; "X-Men" en inglés en PRON_BASE.

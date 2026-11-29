@@ -18,7 +18,7 @@ def musica_terror(total, N, SR):
     return (drone + wind + eerie).astype(np.float32)
 
 # Palabras que siempre se dicen en inglés (o con su pronunciación usual) en todos los videos
-PRON_BASE = {  # nombres en inglés con fonemas en inglés (Fernando, 28-nov-2026: "inglés, suena mejor")
+PRON_BASE = {"x-men": ("en", "X-Men"),   # nombres en inglés con fonemas en inglés (Fernando, 28-nov-2026: "inglés, suena mejor")
     **{w.lower(): ("en", w) for w in ["Store", "Comics", "Steve", "Rogers", "Avengers", "Doomsday", "Doom", "Thor", "Marvel",
         "Iron", "Man", "Spider-Man", "Secret", "Wars", "Reed", "Richards", "Latveria", "Endgame", "Hulk", "Loki", "Thanos",
         "Wolverine", "Magneto", "Batman", "Superman", "Joker", "Gotham", "Venom", "Deadpool", "Strange", "Stark", "Tony",
@@ -60,6 +60,8 @@ def render(ESCENAS, OUT, regancho_idx=None, musica="alegre", lead=.15, y_sub=250
         for i, x in enumerate(lv):
             x = 0. if x < .1 else x ** .85; v += (x - v) * (.6 if x > v else .3); sm[i] = v
         lv = sm
+        _g = fn
+        while _g is not None: _g.voz, _g.lead = lv, lead; _g = getattr(_g, "_inner", None)   # también a la escena envuelta (clima)
         fn.voz, fn.lead = lv, lead   # actividad de la voz por cuadro: la usan los narradores en video para sincronizar la boca
         plan.append(dict(lv=lv, fn=fn, txt=txt, clave={c.lower() for c in clave}, audio=a, dur=dur, words=tiempos_palabras(txt, a, SR, lead)))
         print(f"{fn.__name__}: {dur:.1f}s", flush=True)
@@ -72,10 +74,15 @@ def render(ESCENAS, OUT, regancho_idx=None, musica="alegre", lead=.15, y_sub=250
         for i, im in enumerate(tiles): sh.paste(im, ((i % cols) * tw, (i // cols) * th))
         sh.save(OUT.replace(".mp4", "_preview.jpg")); print("preview", round(total, 1), "s"); return
     vo = np.zeros(N, np.float32); fx = np.zeros(N, np.float32); POP, WH, ST = G.sfx(); off = 0
+    import efectos as EF   # banco de efectos variados: nunca el mismo whoosh seguido (28-nov)
+    EF.SR = SR; sel = EF.Selector(abs(hash(os.environ.get("SEMILLA", "x"))) % 10000)
     for i, p in enumerate(plan):
-        G._add(vo, p["audio"], off + lead); G._add(fx, WH * .4, max(0, off - .12))
+        G._add(vo, p["audio"], off + lead)
+        if i > 0: G._add(fx, sel.transicion(), max(0, off - .15))
         if regancho_idx is not None and (i == regancho_idx if isinstance(regancho_idx, int) else i in regancho_idx): G._add(fx, ST * .9, off)
         off += p["dur"]
+    for t_ac, nom_ac in [a_ for a_ in EF.acentos_para(plan, abs(hash(os.environ.get("SEMILLA", "x"))) % 10000) if a_[0] > 4]:   # golpes, tensión, terror, explosiones
+        G._add(fx, EF.acento(nom_ac), max(0., t_ac)); print("acento", nom_ac, round(t_ac, 1), flush=True)
     am = np.zeros(N, np.float32); off2 = 0
     import sonido as SN
     for p in plan:   # ambientes por escena (atributo fn.amb, uno o varios separados por '+')

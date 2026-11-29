@@ -526,6 +526,32 @@ def _planificar_suave(self, lv, lead, nf, K=12, salto=.75):
         u = self.uso[c]; a, b = int(pos[0]), int(pos[-1]) + 1; u *= .97; u[max(0, a - 12):b + 12] += 1
     return plan
 
+def _plan_toma_larga(self, nf):
+    """Con la boca tapada por la máscara no hace falta cortar: cada escena es una sola toma continua a 1x.
+    Si la escena dura más que la toma, sigue hacia atrás y hacia adelante (va y vuelve) sin ningún salto.
+    Cada escena usa la toma que menos se ha usado, empezando en un punto distinto."""
+    import random as _r
+    nombres = self._noms; H_ = nombres and nombres[0].startswith(("h", "cv"))
+    if any(n.startswith("h") for n in nombres):
+        cand = [i for i, n in enumerate(nombres) if n in set(os.environ.get("NARR_TOMAS_H", "h1_0,h2_0").split(","))]
+    else:
+        cand = [i for i, n in enumerate(nombres) if not n.endswith("r")]
+    if not hasattr(self, "_usos"): self._usos = {}
+    self._ncall = getattr(self, "_ncall", 0) + 1
+    rg = _r.Random(hash(os.environ.get("SEMILLA", "")) % 100000 + self._ncall * 7919)
+    # la toma menos usada (y nunca la misma de la escena anterior)
+    ult = getattr(self, "_ult", None)
+    orden = sorted(cand, key=lambda i: (i == ult, self._usos.get(i, 0), -len(self.clips[i]["frames"]), rg.random()))
+    c = orden[0]; self._ult = c; self._usos[c] = self._usos.get(c, 0) + 1
+    L = len(self.clips[c]["frames"]) - 1
+    s0 = rg.randint(0, max(0, L - min(L, nf))) if nf < L else rg.randint(0, L // 3)
+    d = 1; p = s0; plan = []
+    for _ in range(nf):
+        plan.append((c, float(p), None))
+        if not 0 <= p + d <= L: d = -d
+        p += d
+    return plan
+
 def _planificar_v2(self, lv, lead, nf):
     """Editor de cortes v2 (desde el Cap. 6 de Camino a Doomsday). Clips a 30 fps reales (interpolados), siempre a velocidad 1x:
     - tomas más largas (mínimo 0,7 s): menos cortes rápidos;
@@ -541,6 +567,8 @@ def _planificar_v2(self, lv, lead, nf):
     T_ = np.clip(T_ / max(.35, np.percentile(T_[T_ > 0], 85) if (T_ > 0).any() else 1), 0, 1)
     T_ = np.convolve(T_, [.2, .6, .2], "same")
     if not hasattr(self, "_hist"): self._hist = []
+    if os.environ.get("NARR_MASCARA", "1") == "1":   # máscara LED (aprobada 28-nov): UNA sola toma larga por escena, sin cortes
+        return _plan_toma_larga(self, nf)
     nombres = getattr(self, "_noms", [str(i) for i in range(len(self.clips))])
     cam = [1 if n.startswith("cv") else 0 for n in nombres]
     self._ncall = getattr(self, "_ncall", 0) + 1   # la 1.ª escena (intro) conserva primeros planos; desde la 2.ª, solo plano abierto
@@ -647,6 +675,26 @@ def _lipsync_cuadro(f, t, d):
     k = int(min(len(fr) - 1, max(0, round((t - lead) * 30))))
     return Image.open(fr[k]).convert("RGBA")
 
+def _con_mascara(nv, c_, p_, im, t, voz, lead):
+    """Dibuja la máscara LED sobre el cuadro original; las luces se encienden con el volumen de la voz."""
+    import numpy as np, sys as _s
+    if os.path.join(KIT, "herramientas") not in _s.path: _s.path.insert(0, os.path.join(KIT, "herramientas"))
+    import mascara as M
+    if not hasattr(nv, "_caras"): nv._caras = {}
+    if c_ not in nv._caras:
+        nom = nv._noms[c_]; nv._caras[c_] = M.puntos(os.path.join(KIT, "biblioteca", "narrador", "gamer", nv.ori, nom + ".mp4"))
+    lms = nv._caras[c_]; lm = lms[min(len(lms) - 1, int(round(p_)))]
+    nivel = 0.
+    if voz is not None and len(voz):
+        if not hasattr(nv, "_vozref") or nv._vozref[0] is not voz:
+            v = np.asarray(voz, float); ref = max(1e-6, np.percentile(v[v > 0], 90) if (v > 0).any() else 1)
+            sm = np.clip(v / ref, 0, 1).copy()
+            for i in range(1, len(sm)): sm[i] = max(sm[i], sm[i - 1] * .7)
+            nv._vozref = (voz, sm)
+        sm = nv._vozref[1]; k = int((t - lead) * 30)
+        if 0 <= k < len(sm): nivel = float(sm[k])
+    out = im.convert("RGBA"); M.dibujar(out, lm, nivel, t); return out
+
 def narrador_escena(titulo=None, col=VERDE, sub=None, z0=1.0, z1=1.05):
     """Escena del narrador: clip real cuya boca se abre y se cierra con la voz de Fernando (desde el primer cuadro)."""
     import numpy as np
@@ -666,6 +714,8 @@ def narrador_escena(titulo=None, col=VERDE, sub=None, z0=1.0, z1=1.05):
         plan = st["plan"]; c_, p_, fade = plan[min(len(plan) - 1, max(0, int(round(t * 30))))]
         im = nv._img(c_, p_)
         if fade: im = Image.blend(nv._img(fade[0], fade[1]), im, fade[2])
+        if os.environ.get("NARR_MASCARA", "1") == "1":
+            im = _con_mascara(nv, c_, p_, im, t, getattr(f, "voz", None), getattr(f, "lead", .15))
         c = im.resize((W, H), Image.LANCZOS).convert("RGBA"); c = zoom(c, t, d, z0, z1)
         if titulo:
             u = eb(pr(t, .2, .5)); texto(c, titulo, W / 2, P(1560, 860), P(84, 96), col, alpha=clamp(u * 1.5), glow_col=col)

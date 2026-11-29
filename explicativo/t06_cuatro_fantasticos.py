@@ -3,6 +3,7 @@ Uso: FORMATO=horizontal python3 t06_cuatro_fantasticos.py yt salida.mp4  |  pyth
 Imágenes en IMG_DIR: 01 cohete retro, 02 nave con rayos cósmicos, 03 edificio con el 4, 04 planeta devorado, 05 laboratorio retro."""
 import os, sys
 os.environ.setdefault("SEMILLA", "cuatro")
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")  # voz B (28-nov)
 os.environ.setdefault("IMG_DIR", "/home/claude/cuatro/img")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import clima
@@ -173,7 +174,7 @@ def preparar(esc):
         if getattr(fn, "foto", None): a = FOTO_AMB_F.get(fn.foto); fn.clima = FOTO_CLIMA_F.get(fn.foto)
         else:
             a = next((v for k, v in CLAVE_AMB_F if k in low), None)
-            if not a: a = {"impacto": "impacto+magia", "capitulo": "cosmos", "continuara": "cosmos+magia", "revela": "trueno+magia",
+            if not a: a = {"impacto": "magia", "capitulo": "cosmos", "continuara": "cosmos+magia", "revela": "trueno+magia",
                            "estrellas": "magia"}.get(fn.__name__)
         if a: fn.amb = a
     return clima.envolver(esc)

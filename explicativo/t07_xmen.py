@@ -180,7 +180,7 @@ def preparar(esc):
         else:
             if fn.__name__ != "narrador": fn.clima = next((v for k, v in CLAVE_CLIMA_X if k in low), None)
             a = next((v for k, v in CLAVE_AMB_X if k in low), None)
-            if not a: a = {"impacto": "impacto+magia", "capitulo": "cosmos", "continuara": "cosmos+magia", "estrellas": "magia"}.get(fn.__name__)
+            if not a: a = {"impacto": "magia", "capitulo": "cosmos", "continuara": "cosmos+magia", "estrellas": "magia"}.get(fn.__name__)
         if a: fn.amb = a
     return clima.envolver(esc)
 

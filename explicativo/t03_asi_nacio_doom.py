@@ -295,7 +295,7 @@ def sonorizar(esc):
         low = txt.lower(); a = None
         if getattr(fn, "foto", None): a = FOTO_AMB.get(fn.foto)
         if not a: a = next((v for k, v in CLAVE_AMB if k in low), None)
-        if not a: a = {"doom": "magia", "impacto": "impacto+magia", "capitulo": "cosmos", "continuara": "cosmos+magia", "battleworld": "cosmos",
+        if not a: a = {"doom": "magia", "impacto": "magia", "capitulo": "cosmos", "continuara": "cosmos+magia", "battleworld": "cosmos",
                        "franklin": "cosmos", "centinelas": "trueno", "cta": None, "narrador": None, "estrellas": "magia"}.get(fn.__name__, None)
         if a: fn.amb = a
     return esc
