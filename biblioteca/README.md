@@ -36,3 +36,7 @@ Si falta la imagen, el motor usa el fondo dibujado en código.
 | 27 | cine | sala de cine antigua |
 | 28 | escritorio | escritorio de escritor |
 | 29 | montaje | sala de montaje con rollos |
+
+## Anime (29-nov-2026)
+Fondos `anime_*` (v y h): arena, barco, barco_pirata, calle, calle2, castillo, cielo, cielo_dorado, escenario, namek. `NOUSAR_anime_aldea_rostros` tiene rostros tallados y el símbolo de la Hoja: no usar.
+Figuras de anime recortadas en `figuras/anime/` (ver su README).

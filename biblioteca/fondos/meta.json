@@ -10,5 +10,60 @@
    ]
   ],
   "nota": "casa victoriana, ventanas rojas, luna arriba a la derecha"
+ },
+ "anime_namek": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "planeta verde con cielo amarillo, cráteres y naves destruidas (Dragon Ball)"
+ },
+ "anime_escenario": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "escenario de convención con pantallas naranjas y humo"
+ },
+ "anime_cielo": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "sobre las nubes con sol blanco (Gear 5 / divino)"
+ },
+ "anime_cielo_dorado": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "nubes doradas con sol radiante"
+ },
+ "anime_calle": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "calle japonesa antigua de noche con faroles rojos y cerezos"
+ },
+ "anime_calle2": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "calle japonesa con luna llena, faroles y niebla"
+ },
+ "anime_castillo": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "castillo infinito: escaleras y puentes rojos con faroles, luna"
+ },
+ "anime_barco_pirata": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "barco pirata bandera calavera en tormenta"
+ },
+ "anime_barco": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "galeón con velas rotas en tormenta con rayos"
+ },
+ "anime_arena": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "arena de torneo con templo y montañas al atardecer"
+ },
+ "NOUSAR_anime_aldea_rostros": {
+  "suelo_h": 0.9,
+  "suelo_v": 0.9,
+  "nota": "aldea ninja con rostros tallados y símbolo de la Hoja: NO usar en videos (imagen reconocible del anime)"
  }
 }
