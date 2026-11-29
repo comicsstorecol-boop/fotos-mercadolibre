@@ -132,6 +132,8 @@ class NarradorVideo:
         self._ult = c; usos[c] = usos.get(c, 0) + 1
         L = len(self.clips[c]["frames"]) - 1; need = nf * .8
         p = rg.uniform(0, max(0, L - need)) if need < L else rg.uniform(0, L / 3); d = .8; plan = []
+        if self._n == 1:   # 1.ª aparición (intro): misma toma y cuadro que la entrada quieta de 2 s, para que empate
+            c, p = 0, 0.; usos[c] = usos.get(c, 0) + 1; self._ult = c; L = len(self.clips[c]["frames"]) - 1
         for _ in range(nf):
             plan.append((c, p, None))
             if not 0 <= p + d <= L: d = -d
@@ -170,6 +172,8 @@ class NarradorVideo:
                 self._esc = key
                 self._plan = self._plan_toma_larga(nf) if masc else self.planificar(voz if voz is not None else np.zeros(1), lead, nf)
             i = min(len(self._plan) - 1, max(0, int(round(t * 30))))
+            if masc and voz is not None and len(voz):   # quieto hasta que empieza a hablar: ahí se mueve y se encienden las luces
+                k0 = int(lead * 30) + int(np.argmax(np.asarray(voz) > .08)); i = max(0, i - k0)
             c, p, fade = self._plan[i]; im = self._img(c, p)
             if fade: im = Image.blend(self._img(fade[0], fade[1]), im, fade[2])
             if masc: im = self._mascara(c, p, im, t, voz, lead)
