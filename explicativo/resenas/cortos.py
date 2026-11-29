@@ -5,9 +5,9 @@ peli, red = sys.argv[1], sys.argv[2]; out = sys.argv[3] if len(sys.argv) > 3 els
 sys.argv = [sys.argv[0]]
 from _base import *
 MOD = {"resplandor": "r03_resplandor", "alien": "r04_alien", "halloween": "r05_halloween", "hereditary": "r06_hereditary", "noche_muertos": "r07_noche_muertos",
-       "bruja_blair": "r08_bruja_blair", "conjuro": "r09_conjuro", "dejame_salir": "r10_dejame_salir", "pesadilla_elm": "r11_pesadilla_elm"}
+       "bruja_blair": "r08_bruja_blair", "conjuro": "r09_conjuro", "dejame_salir": "r10_dejame_salir", "pesadilla_elm": "r11_pesadilla_elm", "exorcista": "r12_exorcista"}
 L = importlib.import_module(MOD[peli]); H = lambda i: L.H[i][0]; D = lambda i: L.D[i][0]
-NOTA = {"resplandor": 4.5, "alien": 5, "halloween": 4.5, "hereditary": 4.5, "noche_muertos": 4.5, "bruja_blair": 4, "conjuro": 4, "dejame_salir": 4.5, "pesadilla_elm": 4.5}[peli]
+NOTA = {"resplandor": 4.5, "alien": 5, "halloween": 4.5, "hereditary": 4.5, "noche_muertos": 4.5, "bruja_blair": 4, "conjuro": 4, "dejame_salir": 4.5, "pesadilla_elm": 4.5, "exorcista": 4.5}[peli]
 NTXT = {5: "cinco de cinco", 4.5: "cuatro punto cinco de cinco", 4: "cuatro de cinco"}[NOTA]
 V = {}
 V["resplandor"] = lambda: dict(
@@ -147,7 +147,26 @@ V["pesadilla_elm"] = lambda: dict(
      (H(6), "Nancy decide no volver a dormir, mientras descubre quién es: Freddy Krueger.", {"freddy"}),
      ("H", "Al final lo vence quitándole lo único que le da poder: su miedo.", {"miedo"})])
 
+V["exorcista"] = lambda: dict(
+ fb_g="La película que hizo desmayar a la gente en los cines… y que tiene un caso real detrás. Esta es El exorcista.",
+ fb=[(H(0), "Todo empieza en el norte de Irak: un sacerdote arqueólogo, el padre Merrin, desentierra un amuleto con la cara de un demonio antiguo.", {"amuleto"}),
+     (H(3), "Mientras tanto, en Washington, la actriz Chris MacNeil vive con su hija Regan, de doce años. Una niña dulce y alegre.", {"regan"}),
+     (H(6), "Regan encuentra un tablero de ouija y le cuenta a su mamá que habla con un amigo imaginario.", {"ouija"}),
+     (H(8), "Poco a poco cambia: no duerme, se vuelve agresiva. Los médicos le hacen todas las pruebas… y no encuentran nada.", {"médicos"}),
+     (H(11), "Entra el padre Karras, un sacerdote que está perdiendo la fe. Visita a Regan convencido de que es una enfermedad.", {"karras"}),
+     (H(15), "La Iglesia envía al padre Merrin, el mismo del principio. Juntos empiezan el exorcismo.", {"merrin"}),
+     (H(17), "Merrin no resiste. Y Karras, desesperado, reta al demonio a que salga de la niña y entre en él.", {"reta"}),
+     (H(19), "El demonio acepta… y en su último momento de control, Karras se lanza por la ventana para salvarla.", {"ventana"}),
+     (D(9), "Fue la primera película de terror nominada al Óscar a mejor película. Ganó dos premios.", {"óscar"})],
+ tt_g="Una película que hizo desmayar a la gente en el cine. Y está basada en un caso real.",
+ tt=[(H(3), "En Washington, una actriz vive con su hija Regan, de doce años.", {"regan"}),
+     (H(8), "La niña empieza a cambiar y ningún médico sabe por qué.", {"médico"}),
+     (H(15), "Dos sacerdotes intentan un exorcismo… y solo uno sobrevive a la noche.", {"exorcismo"}),
+     (D(5), "Para filmar, el cuarto de Regan se construyó dentro de un congelador: veintinueve grados bajo cero.", {"congelador"})]),
 EXTRA = {
+ "exorcista": lambda: dict(
+  fb=[(D(0), "Lo más inquietante: está inspirada en un caso real de mil novecientos cuarenta y nueve, el de un niño conocido como Roland Doe.", {"real"})],
+  tt=[(D(0), "Y lo peor: se basa en un caso real de mil novecientos cuarenta y nueve.", {"real"})]),
  "resplandor": lambda: dict(
   fb=[(H(11), "Wendy logra encerrar a Jack en la despensa, pero alguien desde afuera le abre la puerta. El hotel lo está ayudando.", {"despensa"})],
   tt=[(H(2), "Su hijo Danny tiene un don: ve cosas que pasaron y que van a pasar. Y el hotel está lleno de ellas.", {"don"}),
