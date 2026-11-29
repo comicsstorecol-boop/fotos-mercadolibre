@@ -53,4 +53,4 @@ Nuevo archivo de 200 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-
 - Archivo desde Bz1245 cerrado con 199 (Bz1245-Bz1443), Excel completo entregado.
 
 ## Archivo buzos hombre cuello redondo desde Bz1444
-Nuevo archivo (tandas de 20, se asume 200): acumulado-buzo-adulto-cuello-redondo-desde-Bz1444.json. Tandas: Bz1444-Bz1476 (33); tanda 2: Manson, Four Year Strong, Judas Priest, Sepultura Max repetidos quitados; tanda 1: Janis Joplin (Bz1212), Zayn Malik (Bz1196), Austin Powers (Bz1410) repetidos quitados.
+Nuevo archivo (tandas de 20, se asume 200): acumulado-buzo-adulto-cuello-redondo-desde-Bz1444.json. Tandas: Bz1444-Bz1496 (53); tanda 2: Manson, Four Year Strong, Judas Priest, Sepultura Max repetidos quitados; tanda 1: Janis Joplin (Bz1212), Zayn Malik (Bz1196), Austin Powers (Bz1410) repetidos quitados.
