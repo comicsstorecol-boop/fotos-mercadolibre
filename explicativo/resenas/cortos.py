@@ -162,7 +162,7 @@ V["exorcista"] = lambda: dict(
  tt=[(H(3), "En Washington, una actriz vive con su hija Regan, de doce años.", {"regan"}),
      (H(8), "La niña empieza a cambiar y ningún médico sabe por qué.", {"médico"}),
      (H(15), "Dos sacerdotes intentan un exorcismo… y solo uno sobrevive a la noche.", {"exorcismo"}),
-     (D(5), "Para filmar, el cuarto de Regan se construyó dentro de un congelador: veintinueve grados bajo cero.", {"congelador"})]),
+     (D(5), "Para filmar, el cuarto de Regan se construyó dentro de un congelador: veintinueve grados bajo cero.", {"congelador"})])
 EXTRA = {
  "exorcista": lambda: dict(
   fb=[(D(0), "Lo más inquietante: está inspirada en un caso real de mil novecientos cuarenta y nueve, el de un niño conocido como Roland Doe.", {"real"})],
