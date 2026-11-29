@@ -103,3 +103,6 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - Prioridad: si hay clips en biblioteca/narrador/terror (y NARRADOR_VIDEO≠0) se usa el narrador en VIDEO con máscara roja; si no, el Anfitrion de imagen con máscara roja.
 - Entrada terror: biblioteca/narrador/terror/plano_general_2s.mp4 (2 s quieto, sin sonido, con máscara) se pega al inicio del YouTube si el tema tiene ENTRADA_2S = True (fabrica.py). Frase: "Hay historias que deberían permanecer enterradas…" (entrada_terror).
 - Temas psicosis/resplandor: voz B (clonada es-419, blend 0.42,0.56,0.6,0.50). Efectos variados y acentos los pone motor.render (efectos.py).
+
+## VOZ FIJA (29-nov-2026, Fernando)
+- Todos los videos: voz B = mitad Alex, mitad Fernando, acento LATINO: VOZ_MODO=clonada, VOZ_ACENTO=es-419, VOZ_BLEND=0.42,0.56,0.6,0.50 (ya es el valor por defecto en motor.py). No usar Alex sola ni acento "es".
