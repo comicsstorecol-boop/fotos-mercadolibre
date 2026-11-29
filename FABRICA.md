@@ -95,3 +95,5 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - El plano general de 2 s del inicio también lleva la máscara (`plano_general_2s.mp4`).
 - Sonido: `explicativo/efectos.py` — 10 transiciones distintas sin repetir las 3 últimas + acentos (golpe, braam, riser, tensión, terror, latido, trueno, brillo, explosión) por tipo de escena y palabras clave, mínimo 9 s entre acentos y ninguno en la bienvenida.
 - Voz B en t05/t06/t07; "X-Men" en inglés en PRON_BASE.
+- Presentador encapuchado de terror/reseñas (`Anfitrion` en resena.py, plano normal y primer plano): también lleva la máscara, pero SOLO luz roja neón; sigue la rotación de la cabeza. Puntos de cara en `<imagen>.cara.json`.
+- La voz B es la predeterminada en motor.py para todos los videos del narrador (VOZ_MODO/ACENTO/BLEND con setdefault).

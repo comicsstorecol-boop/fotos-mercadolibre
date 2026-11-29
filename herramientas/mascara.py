@@ -79,7 +79,7 @@ def _poligono(lm):
     pts = [c + (p - c) * 1.06 for p in pts]
     return np.array(pts), fh, abajo, der
 
-def dibujar(img, lm, nivel, t=0.0, col=None):
+def dibujar(img, lm, nivel, t=0.0, col=None, tono=1.0):
     """img: PIL RGBA del cuadro. lm: 106 puntos en coordenadas de img. nivel: volumen de la voz 0..1."""
     if lm is None: return img
     if col is None: col = color_letrero(t)
@@ -100,6 +100,7 @@ def dibujar(img, lm, nivel, t=0.0, col=None):
     ruido = np.random.default_rng(7).normal(0, 2.2, (h, w, 1)); tela = np.clip(tela + ruido, 0, 255)
     borde = np.asarray(alfa.filter(ImageFilter.GaussianBlur(S * 5)), np.float32) / 255
     tela *= (.55 + .45 * borde[..., None])
+    tela *= tono
     capa = Image.fromarray(np.dstack([tela.astype(np.uint8), np.asarray(alfa)]), "RGBA")
     # luces LED: una boca de puntos que se abre con la voz (ecualizador)
     lm_ = np.asarray(lm); boca = np.mean(lm_[52:72], 0); ancho = np.linalg.norm(lm_[61] - lm_[52]) * 1.7

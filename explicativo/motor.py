@@ -3,6 +3,7 @@ import os, sys, subprocess, tempfile
 import numpy as np, soundfile as sf
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")  # voz B para todos los videos del narrador (28-nov)
 import generador as G
 from lib import W, H, karaoke, tiempos_palabras, eio
 

@@ -118,13 +118,30 @@ def _humo_tex():
         x, y, r = rnd.uniform(0, W), rnd.uniform(0, H * 2), rnd.uniform(60, 200); d.ellipse((x - r, y - r * 1.4, x + r, y + r * 1.4), fill=rnd.randint(20, 60))
     return L.filter(ImageFilter.GaussianBlur(50))
 
+def _M():
+    import sys as _s
+    h = os.path.join(os.path.dirname(HERE), "herramientas")
+    if h not in _s.path: _s.path.insert(0, h)
+    import mascara; return mascara
+
 class Anfitrion:
     """Imagen del presentador con movimientos sutiles. Coordenadas de la imagen original (1024x1536)."""
     def __init__(self, path, cabeza=(520, 420, 300, 330), boca=(522, 522), vela=(930, 880), lampara=(422, 70), ventana=(700, 0, 1024, 720)):
-        self.src = Image.open(path).convert("RGBA"); self.SW, self.SH = self.src.size
+        self.path = path; self.src = Image.open(path).convert("RGBA"); self.SW, self.SH = self.src.size
         self.cab, self.boca, self.vela, self.lamp, self.ven = cabeza, boca, vela, lampara, ventana
         cx, cy, rx, ry = cabeza; m = Image.new("L", self.src.size, 0); ImageDraw.Draw(m).ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=255)
         self.mcab = m.filter(ImageFilter.GaussianBlur(40)); self.humo = _humo_tex()
+    def _lm(self):
+        if not hasattr(self, "_lm_c"):
+            import numpy as _np, json as _j
+            ruta = self.path + ".cara.json"
+            if os.path.exists(ruta): self._lm_c = _np.array(_j.load(open(ruta)))
+            else:
+                import cv2 as _cv
+                lm = _M()._cara(_M()._detector(), _cv.cvtColor(_np.asarray(self.src.convert("RGB")), _cv.COLOR_RGB2BGR))
+                self._lm_c = lm
+                if lm is not None: _j.dump(lm.round(2).tolist(), open(ruta, "w"))
+        return self._lm_c
     def _frame(self, t, nivel):
         im = self.src.copy(); cx, cy, rx, ry = self.cab
         # estado para gestos ligados a la voz (cabeceos en los acentos, inclinación al hablar)
@@ -139,6 +156,14 @@ class Anfitrion:
         rot = (math.sin(t * .5) * .6 + math.sin(t * 1.3 + 2) * .25) + st["sg"] * nod * .9
         head = self.src.rotate(rot, center=(cx, cy + ry * .6), resample=Image.BICUBIC, translate=(dx, dy))
         im.paste(head, (0, 0), self.mcab)
+        if os.environ.get("NARR_MASCARA", "1") == "1":   # máscara LED roja (aprobada 28-nov): tapa la boca, las luces siguen la voz
+            lm = self._lm()
+            if lm is not None:
+                import numpy as _np
+                th = math.radians(rot); ox, oy = cx, cy + ry * .6; X = lm[:, 0] - ox; Y = lm[:, 1] - oy
+                pts = _np.stack([ox + X * math.cos(th) + Y * math.sin(th) + dx, oy - X * math.sin(th) + Y * math.cos(th) + dy], 1)
+                _M().dibujar(im, pts.tolist(), nivel, t, col=(255, 25, 35), tono=.7)
+                return im
         if nivel > .05 and self.boca is not None and len(self.boca) == 5:  # primer plano: labio inferior y mentón bajan, sin tocar las manos
             bx, ly, hw, cy2, mx = self.boca; bx += dx; ly += dy; op = int(round(mx * nivel)); fw = (.42, .34, .47, .38)[int(t * 7.3) % 4]
             if op >= 1:
@@ -182,15 +207,9 @@ class Anfitrion:
 _ANF = None
 _PRESETS = [(1.3, 1.1, .36), (1.1, 1.35, .38), (1.4, 1.15, .4), (1.0, 1.25, .45), (1.15, 1.4, .36), (1.4, 1.1, .45), (1.0, 1.3, .4)]
 _CERCA = None
-def _video_ok():
-    if os.environ.get("NARRADOR_VIDEO", "1") == "0" or not HORIZONTAL: return False
-    import narrador_video as NV; return NV.disponible()
-
 def anfitrion_cerca():
     """Primer plano del presentador: habla (labio y mentón siguen la voz), mueve la cabeza; luces y lluvia vivas."""
     global _CERCA
-    if _CERCA is None and _video_ok():
-        import narrador_video as NV; _CERCA = NV.NarradorVideo(zoom=1.55, foco_y=.12)
     if _CERCA is None:
         d = os.path.join(os.path.dirname(HERE), "marcas", "comics-store", "intros")
         if HORIZONTAL: _CERCA = Anfitrion(os.path.join(d, "terror_cerca_h.png"), cabeza=(880, 330, 330, 300), boca=(885, 449, 100, 505, 16), vela=(503, 140), lampara=(503, 140), ventana=(1210, 0, 1672, 800))
@@ -199,8 +218,6 @@ def anfitrion_cerca():
 
 def anfitrion():
     global _ANF
-    if _ANF is None and _video_ok():
-        import narrador_video as NV; _ANF = NV.NarradorVideo()
     if _ANF is None:
         d = os.path.join(os.path.dirname(HERE), "marcas", "comics-store", "intros")
         if HORIZONTAL:
