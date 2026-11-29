@@ -78,6 +78,7 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 
 ## VOZ FIJA (29-nov-2026, la definitiva)
 - Fernando fijó para TODOS los videos la voz "B": Alex + su voz, con acento latino. `VOZ_MODO=clonada`, `VOZ_ACENTO=es-419`, `VOZ_BLEND=0.42,0.56,0.6,0.50`. Es la predeterminada en generador.py, vc.py y motor.py (no hace falta pasar variables). Necesita VOZ_KEY en setup.sh.
+- CANDADO (29-nov-2026): generador.py se NIEGA a renderizar si falta la voz de Fernando (voz_fernando/*.wav), si el acento no es es-419 o si Kokoro no carga. Ya no cambia en silencio a Piper. Si sale "❌ VOZ B NO DISPONIBLE", correr ./setup.sh con VOZ_KEY. Cada render imprime "🎙️ Voz: ..." para comprobarlo.
 - `VOZ_MODO=alex` (Alex directa) o `VOZ_ACENTO=es` (acento de España) solo si Fernando lo pide para un video puntual.
 - Nombres en inglés vía PRON_BASE (incluye "mouse pad"); los guiones no deben redefinirlos en español.
 - NARRADOR LIPSYNC (lo definitivo): cada frase del narrador se guarda como audio fijo en biblioteca/narrador/gamer/lipsync/<clave>.wav (+ .txt). Fernando lo sube a Higgsfield → Lipsync Studio con la imagen del narrador (gamer_narrador_h/_v.png) y devuelve el video; se guarda como <clave>_h.mp4 o <clave>_v.mp4 y la escena lo reproduce tal cual (boca real, sin cortes). Sin video lipsync, cae al editor v2. La ENTRADA es siempre la misma frase: clave 9220b8e1f0.

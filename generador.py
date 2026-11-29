@@ -169,6 +169,15 @@ def tts_engine():
     MODO = os.environ.get("VOZ_MODO", "clonada")
     ACENTO = os.environ.get("VOZ_ACENTO", "es-419")
     ref = (os.environ.get("VOICE_REF") or ",".join(sorted(glob.glob(os.path.join(KIT, "voz_fernando", "*.wav"))))) if MODO == "clonada" else ""
+    # ORDEN FIJA (29-nov-2026): nunca cambiar en silencio a otra voz. Sin la voz de Fernando no se renderiza.
+    if MODO == "clonada" and not ref:
+        raise SystemExit("❌ VOZ B NO DISPONIBLE: falta voz_fernando/*.wav. Corre ./setup.sh con VOZ_KEY y repite. "
+                         "(Orden de Fernando: todos los largos y shorts con voz Alex + Fernando, acento latino.)")
+    if MODO == "clonada" and ACENTO != "es-419":
+        raise SystemExit("❌ Acento no permitido: la orden fija es VOZ_ACENTO=es-419 (latino).")
+    if MODO not in ("clonada", "alex", "piper"):
+        raise SystemExit(f"❌ VOZ_MODO desconocido: {MODO}")
+    print(f"🎙️ Voz: {MODO} · acento {ACENTO} · mezcla {os.environ.get('VOZ_BLEND')} · {len(ref.split(',')) if ref else 0} audios de Fernando", flush=True)
     if ref:
         sys.path.insert(0, KIT); import vc as _vc
         import torch, torchaudio
@@ -199,6 +208,8 @@ def tts_engine():
             y, ksr = kok.create(txt, voice="em_alex", speed=float(os.environ.get("VOZ_SPEED", "1.0")), lang=ACENTO)
             import librosa
             return librosa.resample(y.astype(np.float32), orig_sr=ksr, target_sr=SR).astype(np.float32)
+        if MODO != "piper":
+            raise SystemExit("❌ Kokoro (Alex) no cargó: no se usa Piper como reemplazo. Revisa voz/kokoro-v1.0.onnx (setup.sh).")
         return np.concatenate([ch.audio_float_array for ch in v.synthesize(txt, syn_config=cfg)]).astype(np.float32)
     def speak(txt, pron=None):
         x = base_voice(txt, pron)
