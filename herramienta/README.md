@@ -45,3 +45,4 @@ Nuevo archivo de 200 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-
 
 ## Archivo buzos hombre cuello redondo desde Bz1148
 Nuevo archivo de 100 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-Bz1148.json. Fernando solo sube el Excel final completo. Verificar fotos en Chrome antes de entregar. Tandas: Bz1148-Bz1244 (97/100); tanda 5: Tonto y Retonto repetido de Bz0997 quitado, Yungblud publicado Bz1226. Excel COMPLETO generado con 97; tanda 4: Bond repetido de Bz0995 quitado, Yungblud sin URL (pendiente), URL extra BTS Chibi publicada Bz1215; tanda 1: René Magritte quitado por repetido (ya es Bz1147); Yakuza Bz1164 trae "Your text here" en el diseño, pendiente decisión.
+- Archivo buzos hombre cuello redondo desde Bz1148 CERRADO con 97 (Bz1148-Bz1244) por decisión de Fernando; verificadas las 97 fotos vs nombres en Chrome. Siguiente Bz1245. Optimus Prime Vegeta sigue pendiente sin URL.
