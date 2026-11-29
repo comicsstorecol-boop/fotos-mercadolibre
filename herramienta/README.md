@@ -44,4 +44,4 @@ Nuevo archivo de 200 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-
 - Archivo buzos hombre cuello redondo desde Bz0950 CERRADO con 198 (Bz0950-Bz1147) por decisión de Fernando; Excel completo generado. Optimus Prime Vegeta queda pendiente sin URL. Siguiente Bz1148.
 
 ## Archivo buzos hombre cuello redondo desde Bz1148
-Nuevo archivo de 100 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-Bz1148.json. Fernando solo sube el Excel final completo. Verificar fotos en Chrome antes de entregar. Tandas: Bz1148-Bz1186 (39/100); tanda 1: René Magritte quitado por repetido (ya es Bz1147); Yakuza Bz1164 trae "Your text here" en el diseño, pendiente decisión.
+Nuevo archivo de 100 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-Bz1148.json. Fernando solo sube el Excel final completo. Verificar fotos en Chrome antes de entregar. Tandas: Bz1148-Bz1206 (59/100); tanda 1: René Magritte quitado por repetido (ya es Bz1147); Yakuza Bz1164 trae "Your text here" en el diseño, pendiente decisión.
