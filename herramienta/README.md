@@ -54,3 +54,4 @@ Nuevo archivo de 200 (tandas de 20): acumulado-buzo-adulto-cuello-redondo-desde-
 
 ## Archivo buzos hombre cuello redondo desde Bz1444
 Nuevo archivo (tandas de 20, se asume 200): acumulado-buzo-adulto-cuello-redondo-desde-Bz1444.json. Tandas: Bz1444-Bz1522 (79); tanda 5: Rocky ya era Bz1508 (sin URL), GTA6 variante con error FANDOMVFKSE quitada; tanda 4: Resident Evil duplicado en la misma tanda quitado; tanda 2: Manson, Four Year Strong, Judas Priest, Sepultura Max repetidos quitados; tanda 1: Janis Joplin (Bz1212), Zayn Malik (Bz1196), Austin Powers (Bz1410) repetidos quitados.
+- Archivo desde Bz1444 CERRADO con 79 (Bz1444-Bz1522) por decisión de Fernando. Siguiente Bz1523. Regla: avisar en una línea lo que pueda dar problema en ML pero dejarlo publicado salvo que Fernando diga quitarlo.
