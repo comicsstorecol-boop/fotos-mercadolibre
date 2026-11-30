@@ -729,7 +729,7 @@ def _foto_el(spec):
     """Sobre fotos: solo siluetas reales de personas/animales, con tamaño proporcional a la escena. Objetos dibujados fuera."""
     if spec.get("el_foto"): return spec
     import re
-    if re.search(r"_p\d+$", str(spec.get("fondo", ""))): return dict(spec, el=[])   # escena clave: ya trae sus personajes
+    if re.search(r"_[a-z]\d\d$", str(spec.get("fondo", ""))): return dict(spec, el=[])   # escena clave: ya trae sus personajes
     out = []
     for e in spec.get("el", []):
         tipo, x, y, s = e[:4]; o = dict(e[4]) if len(e) > 4 else {}
