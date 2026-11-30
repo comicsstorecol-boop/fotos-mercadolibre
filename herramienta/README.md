@@ -62,4 +62,4 @@ Archivo nuevo (tandas de 20): acumulado-adulto-desde-Cs3412.json. Tanda 1 Cs3412
 
 ## Buzo dama cuello redondo (nuevo, 2026-11-30)
 Archivo de 160 buzos dama cuello redondo (tandas de 20), consecutivo Bz (contador-buzos.txt, arranca Bz1523).
-`pendiente-buzo-dama-cuello-redondo.json` = tanda 1 identificada, esperando URLs del Gestor y confirmación de guía de tallas de dama, precio y formato de título. Falta crear el tipo en tipos.json (Género: Mujer).
+`pendiente-buzo-dama-cuello-redondo.json` = tanda 1 identificada, esperando URLs del Gestor. Tipo `buzo-dama-cuello-redondo`: guía 14161088, Género Mujer, precio 89999, título "Buzo Cuello Redondo {nombre} Premium Dama {codigo}".
