@@ -67,3 +67,4 @@ Archivo de 160 buzos dama cuello redondo (tandas de 20), consecutivo Bz (contado
 - Tanda 2: Bz1542-Bz1561 (20). Acumulado 39.
 - Tanda 3: Bz1562-Bz1574 (13). URLs 1-8 eran de la tanda 1 (re-subidas); de ellas se usó la de Tanjiro Kamado (Bz1562), las demás repetidas descartadas. 8 diseños nuevos sin URL en pendiente. Acumulado 52.
 - Tanda 4: Bz1575-Bz1592 (18). URL 1 era Berserk (repetido), Resident Evil venía 2 veces (una quitada), Vegeta Saiyajin sin URL (pendiente).
+- Tanda 5: Bz1593-Bz1610 (18). Beerus repetido de Bz1537 quitado; GTA 6 neón venía en 2 variantes casi idénticas, quedó una.
