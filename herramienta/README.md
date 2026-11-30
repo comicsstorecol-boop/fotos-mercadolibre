@@ -58,3 +58,4 @@ Nuevo archivo (tandas de 20, se asume 200): acumulado-buzo-adulto-cuello-redondo
 
 ## Archivo camisetas hombre desde Cs3412
 Archivo nuevo (tandas de 20): acumulado-adulto-desde-Cs3412.json. Tanda 1 Cs3412-Cs3431.
+- Tanda 2 (Cs3432-Cs3450): link 13 era el mismo Resident Evil Mansión del link 11, quitado por repetido.
