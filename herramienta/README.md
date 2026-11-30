@@ -69,3 +69,4 @@ Archivo de 160 buzos dama cuello redondo (tandas de 20), consecutivo Bz (contado
 - Tanda 4: Bz1575-Bz1592 (18). URL 1 era Berserk (repetido), Resident Evil venía 2 veces (una quitada), Vegeta Saiyajin sin URL (pendiente).
 - Tanda 5: Bz1593-Bz1610 (18). Beerus repetido de Bz1537 quitado; GTA 6 neón venía en 2 variantes casi idénticas, quedó una.
 - Tanda 6: Bz1611-Bz1629 (19). 11 Gorillaz, GTA6 Vice City, 7 ugly sweater navideños. Acumulado 107.
+- Archivo buzos dama desde Bz1523 CERRADO con 107 (Bz1523-Bz1629) por decisión de Fernando. Siguiente Bz1630. 9 pendientes sin URL en pendiente-buzo-dama-cuello-redondo.json.
