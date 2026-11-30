@@ -1,22 +1,6 @@
 [
- {"nombre": "Evangelion Shinji EVA-01", "marca": "Evangelion"},
- {"nombre": "Crash Bandicoot", "marca": "Crash Bandicoot"},
- {"nombre": "Goku Super Saiyajin 3", "marca": "Dragon Ball"},
- {"nombre": "Cell", "marca": "Dragon Ball"},
- {"nombre": "Androide 18", "marca": "Dragon Ball"},
- {"nombre": "Goku Black Rosé", "marca": "Dragon Ball"},
- {"nombre": "The Strokes", "marca": "The Strokes"},
- {"nombre": "Sakura Haruno", "marca": "Naruto"},
- {"nombre": "Rápidos y Furiosos", "marca": "Fast & Furious"},
- {"nombre": "Majin Buu y Mr. Satán", "marca": "Dragon Ball"},
- {"nombre": "Tanjiro Kamado", "marca": "Demon Slayer"},
- {"nombre": "Golden Freezer", "marca": "Dragon Ball"},
- {"nombre": "Seiya de Pegaso", "marca": "Caballeros del Zodiaco"},
- {"nombre": "Dorohedoro", "marca": "Dorohedoro"},
- {"nombre": "Evangelion Asuka", "marca": "Evangelion"},
- {"nombre": "Beerus", "marca": "Dragon Ball"},
- {"nombre": "Rocky", "marca": "Rocky"},
- {"nombre": "Capsule Corp", "marca": "Dragon Ball"},
- {"nombre": "Berserk", "marca": "Berserk"},
- {"nombre": "Leatherface", "marca": "Texas Chainsaw Massacre"}
+ {
+  "nombre": "Tanjiro Kamado",
+  "marca": "Demon Slayer"
+ }
 ]

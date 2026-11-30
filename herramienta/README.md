@@ -62,4 +62,5 @@ Archivo nuevo (tandas de 20): acumulado-adulto-desde-Cs3412.json. Tanda 1 Cs3412
 
 ## Buzo dama cuello redondo (nuevo, 2026-11-30)
 Archivo de 160 buzos dama cuello redondo (tandas de 20), consecutivo Bz (contador-buzos.txt, arranca Bz1523).
-`pendiente-buzo-dama-cuello-redondo.json` = tanda 1 identificada, esperando URLs del Gestor. Tipo `buzo-dama-cuello-redondo`: guía 14161088, Género Mujer, precio 89999, título "Buzo Cuello Redondo {nombre} Premium Dama {codigo}".
+`acumulado-buzo-dama-cuello-redondo-desde-Bz1523.json` = acumulado (archivo de 160). `pendiente-buzo-dama-cuello-redondo.json` = identificados sin URL. Tipo `buzo-dama-cuello-redondo`: guía 14161088, Género Mujer, precio 89999, título "Buzo Cuello Redondo {nombre} Premium Dama {codigo}".
+- Tanda 1: Bz1523-Bz1541 (19). Tanjiro Kamado sin URL (pendiente). Siguiente Bz1542.
