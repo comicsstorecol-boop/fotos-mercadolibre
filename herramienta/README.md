@@ -59,3 +59,7 @@ Nuevo archivo (tandas de 20, se asume 200): acumulado-buzo-adulto-cuello-redondo
 ## Archivo camisetas hombre desde Cs3412
 Archivo nuevo (tandas de 20): acumulado-adulto-desde-Cs3412.json. Tanda 1 Cs3412-Cs3431.
 - Tanda 2 (Cs3432-Cs3450): link 13 era el mismo Resident Evil Mansión del link 11, quitado por repetido.
+
+## Buzo dama cuello redondo (nuevo, 2026-11-30)
+Archivo de 160 buzos dama cuello redondo (tandas de 20), consecutivo Bz (contador-buzos.txt, arranca Bz1523).
+`pendiente-buzo-dama-cuello-redondo.json` = tanda 1 identificada, esperando URLs del Gestor y confirmación de guía de tallas de dama, precio y formato de título. Falta crear el tipo en tipos.json (Género: Mujer).
