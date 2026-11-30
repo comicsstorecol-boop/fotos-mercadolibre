@@ -1,6 +1,34 @@
 [
  {
-  "nombre": "Tanjiro Kamado",
+  "nombre": "Pinhead",
+  "marca": "Hellraiser"
+ },
+ {
+  "nombre": "Karol G Medellín",
+  "marca": "Karol G"
+ },
+ {
+  "nombre": "Mitsuri Kanroji",
   "marca": "Demon Slayer"
+ },
+ {
+  "nombre": "The Legend of Zelda",
+  "marca": "The Legend of Zelda"
+ },
+ {
+  "nombre": "Vegeta Ozaru",
+  "marca": "Dragon Ball"
+ },
+ {
+  "nombre": "Giyu Tomioka",
+  "marca": "Demon Slayer"
+ },
+ {
+  "nombre": "Itachi y Sasuke",
+  "marca": "Naruto"
+ },
+ {
+  "nombre": "Snake Eyes",
+  "marca": "G.I. Joe"
  }
 ]

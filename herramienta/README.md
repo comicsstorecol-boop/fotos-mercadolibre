@@ -65,3 +65,4 @@ Archivo de 160 buzos dama cuello redondo (tandas de 20), consecutivo Bz (contado
 `acumulado-buzo-dama-cuello-redondo-desde-Bz1523.json` = acumulado (archivo de 160). `pendiente-buzo-dama-cuello-redondo.json` = identificados sin URL. Tipo `buzo-dama-cuello-redondo`: guía 14161088, Género Mujer, precio 89999, título "Buzo Cuello Redondo {nombre} Premium Dama {codigo}".
 - Tanda 1: Bz1523-Bz1541 (19). Tanjiro Kamado sin URL (pendiente). Siguiente Bz1542.
 - Tanda 2: Bz1542-Bz1561 (20). Acumulado 39.
+- Tanda 3: Bz1562-Bz1574 (13). URLs 1-8 eran de la tanda 1 (re-subidas); de ellas se usó la de Tanjiro Kamado (Bz1562), las demás repetidas descartadas. 8 diseños nuevos sin URL en pendiente. Acumulado 52.
