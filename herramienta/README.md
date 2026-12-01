@@ -112,3 +112,4 @@ Tipo `buzo-dama-capota`: colores verde y rojo, misma guía que el cuello redondo
 ## Archivo buzos capota dama NEGRO desde Bz1878 (2026-12-01)
 Mismo tipo `buzo-dama-capota` (guía 14161088, Mujer, 94999, 6 por talla), color "Negro" en todos. Archivo de 160 (tandas de 20): acumulado-buzo-dama-capota-negro-desde-Bz1878.json. Fernando solo sube el Excel final completo.
 - Tanda 1: Bz1878-Bz1897 (20). URL 18 Bon Jovi no venía en fotos (extra), publicado Bz1895. Acumulado 20/160. Siguiente Bz1898.
+- Tanda 2: Bz1898-Bz1917 (20). Acumulado 40/160. Siguiente Bz1918.
