@@ -72,4 +72,4 @@ Archivo de 160 buzos dama cuello redondo (tandas de 20), consecutivo Bz (contado
 - Archivo buzos dama desde Bz1523 CERRADO con 107 (Bz1523-Bz1629) por decisión de Fernando. Siguiente Bz1630. 9 pendientes sin URL en pendiente-buzo-dama-cuello-redondo.json.
 
 ## Camiseta dama (nuevo, 2026-11-30)
-Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contador.txt, arranca Cs3587). `pendiente-camiseta-dama.json` = tanda 1 identificada (17; Santa Paz y Amor venía repetido, quitado) esperando URLs del Gestor. Falta confirmar guía de tallas, precio y título con Fernando.
+Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contador.txt, arranca Cs3587). `pendiente-camiseta-dama.json` = tanda 1 identificada (17; Santa Paz y Amor venía repetido, quitado) esperando URLs del Gestor. Tipo `camiseta-dama`: guía 3178853, precio 54999, Género Mujer, 6 por talla, título "Camiseta {nombre} Premium Dama {codigo}".

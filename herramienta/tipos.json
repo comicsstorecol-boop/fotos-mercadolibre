@@ -115,5 +115,17 @@
   "modelo_es_marca": true,
   "prefijo": "Bz",
   "contador": "contador-buzos.txt"
+ },
+ "camiseta-dama": {
+  "descripcion": "Camiseta dama manga corta negra (tallas S, M, L, XL - guía 3178853). Mismo consecutivo Cs que camisetas adulto.",
+  "plantilla": "plantillas/camiseta-adulto.xlsx",
+  "titulo": "Camiseta {nombre} Premium Dama {codigo}",
+  "fijos": {
+   "Código de la guía": "3178853",
+   "Stock": 6,
+   "Precio [$]": 54999,
+   "Género": "Mujer"
+  },
+  "modelo_es_marca": true
  }
 }
