@@ -91,3 +91,4 @@ Archivo de 160 (tandas de 20): acumulado-buzo-dama-cuello-redondo-desde-Bz1630.j
 - Tanda 4: Bz1690-Bz1709 (20). Acumulado 80/160. Siguiente Bz1710.
 - Tanda 5: Bz1710-Bz1729 (20). Acumulado 100/160. Siguiente Bz1730.
 - Tanda 6: Bz1730-Bz1749 (20). Acumulado 120/160. Siguiente Bz1750.
+- Tanda 7: Bz1750-Bz1769 (20). Acumulado 140/160. Siguiente Bz1770.
