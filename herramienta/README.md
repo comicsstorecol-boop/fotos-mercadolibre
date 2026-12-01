@@ -124,3 +124,4 @@ Mismo tipo `buzo-dama-capota` (guía 14161088, Mujer, 94999, 6 por talla), color
 ## Archivo buzos capota dama NEGRO desde Bz2038
 Archivo nuevo (se asume 160). acumulado-buzo-dama-capota-negro-desde-Bz2038.json.
 - Tanda 1: Bz2038-Bz2054 (17, resto de la tanda 9 anterior). Siguiente Bz2055.
+- Fernando juntó todo en un solo final de 177 (Bz1878-Bz2054), verificadas las 177 fotos vs títulos en Chrome. Archivo desde Bz2038 eliminado (fusionado). Archivo capota dama negro CERRADO. Siguiente Bz2055.
