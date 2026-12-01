@@ -99,3 +99,4 @@ Archivo nuevo (tandas de 20, se asume 160): acumulado-buzo-dama-cuello-redondo-d
 - Tanda 1: Bz1790-Bz1809 (20). Siguiente Bz1810.
 - Tanda 2: Bz1810-Bz1829 (20). Acumulado 40/160. Siguiente Bz1830.
 - Tanda 3: Bz1830-Bz1844 (15 de 16 fotos). Árbol tubos Mario repetido de Bz1748 quitado. Rollin Holidays (Santa marihuana) publicado Bz1840 y avisado. Acumulado 55/160. Siguiente Bz1845.
+- Fernando juntó el archivo Bz1630-Bz1789 (160) con Bz1790-Bz1844 (55) en un solo final de 215 (Bz1630-Bz1844), verificado en Chrome. Archivo desde Bz1790 CERRADO. Siguiente Bz1845.
