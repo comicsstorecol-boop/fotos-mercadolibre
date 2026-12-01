@@ -106,3 +106,4 @@ Tipo `buzo-dama-capota`: colores verde y rojo, misma guía que el cuello redondo
 - Tanda 1 identificada (20) en pendiente-buzo-dama-capota.json, esperando URLs del Gestor. Grinch Gorro Santa va en verde y en rojo (mismo estampado, distinto color de buzo).
 - Tanda 1: Bz1845-Bz1864 (20), fotos verificadas en Chrome. Acumulado 20/80. Siguiente Bz1865.
 - Colores: lote.json acepta "color" por buzo (llena "Varía por: Nombre comercial del color"; la plantilla trae Negro). Tanda 1: fotos 1-8 Verde, 9-20 Rojo.
+- Tanda 2: Bz1865-Bz1877 (13, todos Rojo). URL 1 era el Grinch gorro Santa rojo (ya Bz1864), quitada. Diseños que ya salieron en verde llevan "Rojo" en el título. Acumulado 33/80. Siguiente Bz1878.
