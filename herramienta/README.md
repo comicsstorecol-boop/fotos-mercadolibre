@@ -100,3 +100,7 @@ Archivo nuevo (tandas de 20, se asume 160): acumulado-buzo-dama-cuello-redondo-d
 - Tanda 2: Bz1810-Bz1829 (20). Acumulado 40/160. Siguiente Bz1830.
 - Tanda 3: Bz1830-Bz1844 (15 de 16 fotos). Árbol tubos Mario repetido de Bz1748 quitado. Rollin Holidays (Santa marihuana) publicado Bz1840 y avisado. Acumulado 55/160. Siguiente Bz1845.
 - Fernando juntó el archivo Bz1630-Bz1789 (160) con Bz1790-Bz1844 (55) en un solo final de 215 (Bz1630-Bz1844), verificado en Chrome. Archivo desde Bz1790 CERRADO. Siguiente Bz1845.
+
+## Buzo dama con capota (nuevo, 2026-12-01)
+Tipo `buzo-dama-capota`: colores verde y rojo, misma guía que el cuello redondo dama (14161088), Género Mujer, precio 94999, 6 por talla S-XL, título "Buzo Capota {nombre} Premium Dama {codigo}", descripción de hoodie (la de buzo-adulto). Consecutivo Bz (contador-buzos.txt, arranca Bz1845). Archivo de 80 buzos (tandas de 20): acumulado-buzo-dama-capota-desde-Bz1845.json.
+- Tanda 1 identificada (20) en pendiente-buzo-dama-capota.json, esperando URLs del Gestor. Grinch Gorro Santa va en verde y en rojo (mismo estampado, distinto color de buzo).
