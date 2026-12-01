@@ -77,3 +77,4 @@ Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contado
 - Tanda 2: Cs3606-Cs3625 (20). Acumulado 39/160. Merry Christmas Dedo Navideño (dedo del medio) publicado, avisado. Siguiente Cs3626.
 - Tanda 3: Cs3626-Cs3644 (19). Pasteles Árbol de Navidad repetido de Cs3613 quitado. Acumulado 58/160. Siguiente Cs3645.
 - Tanda 4: Cs3645-Cs3664 (20, todas Grinch). Acumulado 78/160. Siguiente Cs3665.
+- Tanda 5: Cs3665-Cs3684 (20). Acumulado 98/160. Siguiente Cs3685.
