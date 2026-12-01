@@ -108,3 +108,6 @@ Tipo `buzo-dama-capota`: colores verde y rojo, misma guía que el cuello redondo
 - Colores: lote.json acepta "color" por buzo (llena "Varía por: Nombre comercial del color"; la plantilla trae Negro). Tanda 1: fotos 1-8 Verde, 9-20 Rojo.
 - Tanda 2: Bz1865-Bz1877 (13, todos Rojo). URL 1 era el Grinch gorro Santa rojo (ya Bz1864), quitada. Diseños que ya salieron en verde llevan "Rojo" en el título. Acumulado 33/80. Siguiente Bz1878.
 - Archivo buzos capota dama desde Bz1845 CERRADO con 33 (Bz1845-Bz1877) por decisión de Fernando; las 33 fotos verificadas vs títulos y color en Chrome. Excel final: Publicar-buzos-capota-dama-FINAL-Bz1845-Bz1877.xlsx. Siguiente Bz1878.
+
+## Archivo buzos capota dama NEGRO desde Bz1878 (2026-12-01)
+Mismo tipo `buzo-dama-capota` (guía 14161088, Mujer, 94999, 6 por talla), color "Negro" en todos. Archivo de 160 (tandas de 20): acumulado-buzo-dama-capota-negro-desde-Bz1878.json. Fernando solo sube el Excel final completo.
