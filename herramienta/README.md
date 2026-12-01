@@ -116,3 +116,4 @@ Mismo tipo `buzo-dama-capota` (guía 14161088, Mujer, 94999, 6 por talla), color
 - Tanda 3: Bz1918-Bz1937 (20). Acumulado 60/160. Siguiente Bz1938.
 - Tanda 4: Bz1938-Bz1957 (20). Acumulado 80/160. Siguiente Bz1958.
 - Tanda 5: Bz1958-Bz1977 (20). Grinch repetidos de la versión verde/rojo llevan 'Negro' en el título. Acumulado 100/160. Siguiente Bz1978.
+- Tanda 6: Bz1978-Bz1995 (18). Bichota rosa (=Bz1889) y Karol G Mañana rosa (=Bz1914) repetidos quitados. Acumulado 118/160. Siguiente Bz1996.
