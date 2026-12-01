@@ -105,3 +105,4 @@ Archivo nuevo (tandas de 20, se asume 160): acumulado-buzo-dama-cuello-redondo-d
 Tipo `buzo-dama-capota`: colores verde y rojo, misma guía que el cuello redondo dama (14161088), Género Mujer, precio 94999, 6 por talla S-XL, título "Buzo Capota {nombre} Premium Dama {codigo}", descripción de hoodie (la de buzo-adulto). Consecutivo Bz (contador-buzos.txt, arranca Bz1845). Archivo de 80 buzos (tandas de 20): acumulado-buzo-dama-capota-desde-Bz1845.json.
 - Tanda 1 identificada (20) en pendiente-buzo-dama-capota.json, esperando URLs del Gestor. Grinch Gorro Santa va en verde y en rojo (mismo estampado, distinto color de buzo).
 - Tanda 1: Bz1845-Bz1864 (20), fotos verificadas en Chrome. Acumulado 20/80. Siguiente Bz1865.
+- Colores: lote.json acepta "color" por buzo (llena "Varía por: Nombre comercial del color"; la plantilla trae Negro). Tanda 1: fotos 1-8 Verde, 9-20 Rojo.

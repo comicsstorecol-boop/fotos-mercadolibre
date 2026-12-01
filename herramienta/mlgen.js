@@ -156,7 +156,7 @@
         setStr(cols.modelo, p.modelo);
         setStr(cols.fotos, p.fotos);
         // Valores fijos por encabezado (ej. {"Código de la guía": "10266281 - ..."}) para todas las filas
-        for (const [h, v] of Object.entries(opts.fixed || {})) {
+        for (const [h, v] of Object.entries({ ...(opts.fixed || {}), ...(p.extra || {}) })) {
           const col = Object.keys(info.hdr).find(k => norm(info.hdr[k]) === norm(h));
           if (!col) throw new Error(`No encontré la columna "${h}" en la plantilla.`);
           if (typeof v === 'number') {
