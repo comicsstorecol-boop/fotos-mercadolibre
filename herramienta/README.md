@@ -89,3 +89,4 @@ Archivo de 160 (tandas de 20): acumulado-buzo-dama-cuello-redondo-desde-Bz1630.j
 - Tanda 2: Bz1650-Bz1669 (20). Acumulado 40/160. Grinch Drink Up (dedo del medio) avisado. Siguiente Bz1670.
 - Tanda 3: Bz1670-Bz1689 (20). Acumulado 60/160. Siguiente Bz1690.
 - Tanda 4: Bz1690-Bz1709 (20). Acumulado 80/160. Siguiente Bz1710.
+- Tanda 5: Bz1710-Bz1729 (20). Acumulado 100/160. Siguiente Bz1730.
