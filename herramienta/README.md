@@ -78,3 +78,4 @@ Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contado
 - Tanda 3: Cs3626-Cs3644 (19). Pasteles Árbol de Navidad repetido de Cs3613 quitado. Acumulado 58/160. Siguiente Cs3645.
 - Tanda 4: Cs3645-Cs3664 (20, todas Grinch). Acumulado 78/160. Siguiente Cs3665.
 - Tanda 5: Cs3665-Cs3684 (20). Acumulado 98/160. Siguiente Cs3685.
+- Tanda 6: Cs3685-Cs3704 (20, Grinch). Acumulado 118/160. Grinch Malone (dedos del medio) avisado. Siguiente Cs3705.
