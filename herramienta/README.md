@@ -83,5 +83,6 @@ Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contado
 - Tanda 8: Cs3724-Cs3741 (18). URL 1 (Eras Tour Letras) repetida de Cs3723, quitada. Acumulado 155/160. Siguiente Cs3742.
 - Archivo camisetas dama desde Cs3587 CERRADO con 155 (Cs3587-Cs3741) por decisión de Fernando; las 155 fotos verificadas vs títulos en Chrome. Maná sigue pendiente sin URL. Siguiente Cs3742.
 
-## Archivo camisetas dama desde Cs3742
-Nuevo archivo de 160 (tandas de 20): acumulado-camiseta-dama-desde-Cs3742.json. Verificar fotos vs títulos en Chrome y repetidos contra el archivo Cs3587-Cs3741.
+## Archivo buzos dama cuello redondo desde Bz1630 (2026-12-01)
+Archivo de 160 (tandas de 20): acumulado-buzo-dama-cuello-redondo-desde-Bz1630.json. Fernando dijo 'camisetas' pero las fotos eran buzos; confirmó buzo dama. Ojo: el nombre en el título solo admite 20 caracteres.
+- Tanda 1: Bz1630-Bz1649 (20). Acumulado 20/160. Siguiente Bz1650.
