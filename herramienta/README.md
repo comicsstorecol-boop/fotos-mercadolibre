@@ -82,3 +82,6 @@ Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contado
 - Tanda 7: Cs3705-Cs3723 (19). Grinch cara gorro rojo venía 2 veces (foto 13 quitada). Acumulado 137/160. Siguiente Cs3724.
 - Tanda 8: Cs3724-Cs3741 (18). URL 1 (Eras Tour Letras) repetida de Cs3723, quitada. Acumulado 155/160. Siguiente Cs3742.
 - Archivo camisetas dama desde Cs3587 CERRADO con 155 (Cs3587-Cs3741) por decisión de Fernando; las 155 fotos verificadas vs títulos en Chrome. Maná sigue pendiente sin URL. Siguiente Cs3742.
+
+## Archivo camisetas dama desde Cs3742
+Nuevo archivo de 160 (tandas de 20): acumulado-camiseta-dama-desde-Cs3742.json. Verificar fotos vs títulos en Chrome y repetidos contra el archivo Cs3587-Cs3741.
