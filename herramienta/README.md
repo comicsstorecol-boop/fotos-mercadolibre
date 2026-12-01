@@ -73,3 +73,4 @@ Archivo de 160 buzos dama cuello redondo (tandas de 20), consecutivo Bz (contado
 
 ## Camiseta dama (nuevo, 2026-11-30)
 Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contador.txt, arranca Cs3587). `pendiente-camiseta-dama.json` = tanda 1 identificada (17; Santa Paz y Amor venía repetido, quitado) esperando URLs del Gestor. Tipo `camiseta-dama`: guía 3178853, precio 54999, Género Mujer, 6 por talla, título "Camiseta {nombre} Premium Dama {codigo}".
+- Tanda 1: Cs3587-Cs3605 (19). Maná sin URL (pendiente); Santa Paz y Amor venía repetido en las fotos, quedó uno. Acumulado `acumulado-camiseta-dama-desde-Cs3587.json` = 19/160. Siguiente Cs3606.
