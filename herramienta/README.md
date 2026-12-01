@@ -118,3 +118,4 @@ Mismo tipo `buzo-dama-capota` (guía 14161088, Mujer, 94999, 6 por talla), color
 - Tanda 5: Bz1958-Bz1977 (20). Grinch repetidos de la versión verde/rojo llevan 'Negro' en el título. Acumulado 100/160. Siguiente Bz1978.
 - Tanda 6: Bz1978-Bz1995 (18). Bichota rosa (=Bz1889) y Karol G Mañana rosa (=Bz1914) repetidos quitados. Acumulado 118/160. Siguiente Bz1996.
 - Tanda 7: Bz1996-Bz2015 (20). Acumulado 138/160. Siguiente Bz2016.
+- Tanda 8: Bz2016-Bz2034 (19). Pink Floyd círculo (=Bz1916) repetido quitado. Acumulado 157/160. Siguiente Bz2035.
