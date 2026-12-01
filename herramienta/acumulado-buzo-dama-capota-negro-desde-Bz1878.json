@@ -1568,5 +1568,35 @@
   "extra": {
    "Varía por: Nombre comercial del color": "Negro"
   }
+ },
+ {
+  "codigo": "Bz2035",
+  "titulo": "Buzo Capota Volver al Futuro Premium Dama Bz2035",
+  "marca": "Volver al Futuro",
+  "modelo": "Volver al Futuro",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_761623-MCO121098173574_122026-F.jpg",
+  "extra": {
+   "Varía por: Nombre comercial del color": "Negro"
+  }
+ },
+ {
+  "codigo": "Bz2036",
+  "titulo": "Buzo Capota Def Leppard Hysteria Premium Dama Bz2036",
+  "marca": "Def Leppard",
+  "modelo": "Def Leppard",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_862156-MCO122896615749_122026-F.jpg",
+  "extra": {
+   "Varía por: Nombre comercial del color": "Negro"
+  }
+ },
+ {
+  "codigo": "Bz2037",
+  "titulo": "Buzo Capota Heisenberg Premium Dama Bz2037",
+  "marca": "Breaking Bad",
+  "modelo": "Breaking Bad",
+  "fotos": "https://http2.mlstatic.com/D_NQ_NP_776482-MCO121098262958_122026-F.jpg",
+  "extra": {
+   "Varía por: Nombre comercial del color": "Negro"
+  }
  }
 ]
