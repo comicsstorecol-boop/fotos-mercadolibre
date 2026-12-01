@@ -86,3 +86,4 @@ Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contado
 ## Archivo buzos dama cuello redondo desde Bz1630 (2026-12-01)
 Archivo de 160 (tandas de 20): acumulado-buzo-dama-cuello-redondo-desde-Bz1630.json. Fernando dijo 'camisetas' pero las fotos eran buzos; confirmó buzo dama. Ojo: el nombre en el título solo admite 20 caracteres.
 - Tanda 1: Bz1630-Bz1649 (20). Acumulado 20/160. Siguiente Bz1650.
+- Tanda 2: Bz1650-Bz1669 (20). Acumulado 40/160. Grinch Drink Up (dedo del medio) avisado. Siguiente Bz1670.
