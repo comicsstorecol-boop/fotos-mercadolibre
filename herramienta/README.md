@@ -79,3 +79,4 @@ Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contado
 - Tanda 4: Cs3645-Cs3664 (20, todas Grinch). Acumulado 78/160. Siguiente Cs3665.
 - Tanda 5: Cs3665-Cs3684 (20). Acumulado 98/160. Siguiente Cs3685.
 - Tanda 6: Cs3685-Cs3704 (20, Grinch). Acumulado 118/160. Grinch Malone (dedos del medio) avisado. Siguiente Cs3705.
+- Tanda 7: Cs3705-Cs3723 (19). Grinch cara gorro rojo venía 2 veces (foto 13 quitada). Acumulado 137/160. Siguiente Cs3724.
