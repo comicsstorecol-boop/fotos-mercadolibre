@@ -114,3 +114,4 @@ Mismo tipo `buzo-dama-capota` (guía 14161088, Mujer, 94999, 6 por talla), color
 - Tanda 1: Bz1878-Bz1897 (20). URL 18 Bon Jovi no venía en fotos (extra), publicado Bz1895. Acumulado 20/160. Siguiente Bz1898.
 - Tanda 2: Bz1898-Bz1917 (20). Acumulado 40/160. Siguiente Bz1918.
 - Tanda 3: Bz1918-Bz1937 (20). Acumulado 60/160. Siguiente Bz1938.
+- Tanda 4: Bz1938-Bz1957 (20). Acumulado 80/160. Siguiente Bz1958.
