@@ -75,3 +75,4 @@ Archivo de 160 buzos dama cuello redondo (tandas de 20), consecutivo Bz (contado
 Archivo de 160 camisetas dama (tandas de 20), consecutivo Cs compartido (contador.txt, arranca Cs3587). `pendiente-camiseta-dama.json` = tanda 1 identificada (17; Santa Paz y Amor venía repetido, quitado) esperando URLs del Gestor. Tipo `camiseta-dama`: guía 3178853, precio 54999, Género Mujer, 6 por talla, título "Camiseta {nombre} Premium Dama {codigo}".
 - Tanda 1: Cs3587-Cs3605 (19). Maná sin URL (pendiente); Santa Paz y Amor venía repetido en las fotos, quedó uno. Acumulado `acumulado-camiseta-dama-desde-Cs3587.json` = 19/160. Siguiente Cs3606.
 - Tanda 2: Cs3606-Cs3625 (20). Acumulado 39/160. Merry Christmas Dedo Navideño (dedo del medio) publicado, avisado. Siguiente Cs3626.
+- Tanda 3: Cs3626-Cs3644 (19). Pasteles Árbol de Navidad repetido de Cs3613 quitado. Acumulado 58/160. Siguiente Cs3645.
