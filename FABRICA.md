@@ -108,3 +108,7 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 
 ## VOZ FIJA (29-nov-2026, Fernando)
 - Todos los videos: voz B = mitad Alex, mitad Fernando, acento LATINO: VOZ_MODO=clonada, VOZ_ACENTO=es-419, VOZ_BLEND=0.42,0.56,0.6,0.50 (ya es el valor por defecto en motor.py). No usar Alex sola ni acento "es".
+
+## Guía de regalos: máscara LED del narrador (3-dic-2026)
+- El encapuchado de los videos de regalos (clips Higgsfield navidad_* en marcas/comics-store/intros/clips/) también lleva la máscara negra con luces LED de colores neón que se encienden con la voz (herramientas/mascara.py, igual que el narrador gamer). La pone regalos.PresentadorVideo._mascara; los puntos de cara quedan en <clip>.cara.json. Desactivar solo con NARR_MASCARA=0.
+- Los clips del narrador de Navidad ya están en el repo (antes solo existían en la sesión).

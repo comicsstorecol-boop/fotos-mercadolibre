@@ -219,6 +219,8 @@ def armar(guion, version):
     return out, ganchos
 
 # ---------------------------------------------------------------- presentador en VIDEO (clip de Higgsfield, sin voz, en bucle)
+MASCARA = os.environ.get("NARR_MASCARA", "1") == "1"   # máscara LED del narrador (desde 3-dic-2026)
+
 class PresentadorVideo:
     """Clips reales del encapuchado (Higgsfield, con su audio). Sincroniza la boca con la voz de Fernando:
     se mide cuándo habla el narrador en el clip y cuándo habla la voz, y se re-cronometra el video (DTW) para que
@@ -230,6 +232,7 @@ class PresentadorVideo:
             pat = "navidad_*_h*.mp4" if HORIZONTAL else "navidad_*_v*.mp4"
             clips = sorted(glob.glob(os.path.join(INTROS, "clips", pat)))
         self.files, act = [], []
+        self.src = []   # (clip, cuadro original, escala, dx, dy) para la máscara LED
         for clip in clips:
             nom = os.path.splitext(os.path.basename(clip))[0]; cache = f"/home/claude/frames/{nom}_{W}x{H}"
             if not glob.glob(f"{cache}/f*.jpg"):
@@ -244,6 +247,10 @@ class PresentadorVideo:
             # ida y vuelta para tener material largo sin saltos
             idx = list(range(len(fr))) + list(range(len(fr) - 2, 0, -1))
             self.files += [fr[i] for i in idx]; act += [float(e[i]) for i in idx]
+            cw, ch = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                              "-of", "csv=p=0", clip], capture_output=True, text=True).stdout.strip().split(",")[:2])
+            sc = max(W / cw, H / ch); dx, dy = (cw * sc - W) / 2, (ch * sc - H) / 2
+            self.src += [(clip, i, sc, dx, dy) for i in idx]
         self.act = np.array(act); self.k = 0
     def _inicio(self, lead, kk):
         """Cuadro donde el narrador EMPIEZA a hablar, menos el 'lead', para que hable justo cuando entra la voz."""
@@ -253,12 +260,36 @@ class PresentadorVideo:
         if not on: on = [int(np.argmax(c))]
         j = on[(kk * 3) % len(on)]
         return max(0, j - int(round(lead * 30)))
+    def _mascara(self, im, i, t, voz, lead):
+        """Máscara negra con luces LED de colores neón que se encienden con la voz (aprobada por Fernando, 3-dic-2026)."""
+        import sys, numpy as np
+        h = os.path.join(ROOT, "herramientas")
+        if h not in sys.path: sys.path.insert(0, h)
+        os.environ.setdefault("MODELOS_CARA", "/home/claude/modelos")
+        import mascara as M
+        clip, k, sc, dx, dy = self.src[i]; caras = self.__dict__.setdefault("_caras", {})
+        if clip not in caras: caras[clip] = M.puntos(clip)
+        lms = caras[clip]; lm = lms[min(len(lms) - 1, k)]
+        if lm is None: return im
+        lm = (np.asarray(lm, float) * sc - [dx, dy]).tolist()
+        nivel = 0.
+        if voz is not None and len(voz):
+            if getattr(self, "_vref", (None,))[0] is not voz:
+                v = np.asarray(voz, float); ref = max(1e-6, np.percentile(v[v > 0], 90) if (v > 0).any() else 1)
+                sm = np.clip(v / ref, 0, 1).copy()
+                for j in range(1, len(sm)): sm[j] = max(sm[j], sm[j - 1] * .7)
+                self._vref = (voz, sm)
+            sm = self._vref[1]; j = int((t - lead) * 30)
+            if 0 <= j < len(sm): nivel = float(sm[j])
+        M.dibujar(im, lm, nivel, t); return im
     def escena(self, z0=1.0, z1=1.06, cy=.5, nombre="host", mini=None):
         st = {}; kk = self.k
         def f(t, d):
             if "i0" not in st: st["i0"] = self._inicio(getattr(f, "lead", .15), kk)
             i = (st["i0"] + int(round(t * 30))) % len(self.files)
-            c = camera(Image.open(self.files[i]).convert("RGBA"), t, d, z0, z1)
+            im = Image.open(self.files[i]).convert("RGBA")
+            if MASCARA: im = self._mascara(im, i, t, getattr(f, "voz", None), getattr(f, "lead", .15))
+            c = camera(im, t, d, z0, z1)
             c = pantalla(c, "bokeh_navidad", t + self.k, .22)
             if mini is None and t < .7: c = pantalla(c, "light_leak", t + self.k, .8 * (1 - t / .7))
             fx_nieve_suave(c, t, 30)
