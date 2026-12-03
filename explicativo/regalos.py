@@ -250,7 +250,10 @@ class PresentadorVideo:
             cw, ch = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                                               "-of", "csv=p=0", clip], capture_output=True, text=True).stdout.strip().split(",")[:2])
             sc = max(W / cw, H / ch); dx, dy = (cw * sc - W) / 2, (ch * sc - H) / 2
-            self.src += [(clip, i, sc, dx, dy) for i in idx]
+            fps = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", clip],
+                                 capture_output=True, text=True).stdout.strip().split("/")
+            k = (float(fps[0]) / float(fps[1] if len(fps) > 1 else 1)) / 30.   # los puntos de cara van a los fps del clip; los cuadros a 30
+            self.src += [(clip, i * k, sc, dx, dy) for i in idx]
         self.act = np.array(act); self.k = 0
     def _inicio(self, lead, kk):
         """Cuadro donde el narrador EMPIEZA a hablar, menos el 'lead', para que hable justo cuando entra la voz."""
@@ -269,9 +272,9 @@ class PresentadorVideo:
         import mascara as M
         clip, k, sc, dx, dy = self.src[i]; caras = self.__dict__.setdefault("_caras", {})
         if clip not in caras: caras[clip] = M.puntos(clip)
-        lms = caras[clip]; lm = lms[min(len(lms) - 1, k)]
-        if lm is None: return im
-        lm = (np.asarray(lm, float) * sc - [dx, dy]).tolist()
+        lms = caras[clip]; k0 = min(len(lms) - 1, int(k)); k1 = min(len(lms) - 1, k0 + 1); a = k - int(k)
+        if lms[k0] is None or lms[k1] is None: return im
+        lm = ((np.asarray(lms[k0], float) * (1 - a) + np.asarray(lms[k1], float) * a) * sc - [dx, dy]).tolist()
         nivel = 0.
         if voz is not None and len(voz):
             if getattr(self, "_vref", (None,))[0] is not voz:
