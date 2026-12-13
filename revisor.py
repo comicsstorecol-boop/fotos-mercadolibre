@@ -39,7 +39,9 @@ def hoja(v, dur, out, n=12):
 def revisar(v, red=None, guion=None):
     errores, avisos, ok = [], [], []
     w, h, dur, aud = _probe(v)
-    meta = METAS.get(red)
+    meta = dict(METAS[red]) if red in METAS else None
+    if meta and os.environ.get("DURACION_META"):   # el tema puede fijar otra duración, ej. "1200,2100" (20-35 min)
+        meta["dmin"], meta["dmax"] = (float(x) for x in os.environ["DURACION_META"].split(","))
     if meta:
         if (w, h) != (meta["w"], meta["h"]): errores.append(f"Resolución {w}x{h}, debería ser {meta['w']}x{meta['h']}")
         else: ok.append(f"Formato {w}x{h}")

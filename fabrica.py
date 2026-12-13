@@ -50,7 +50,9 @@ def main():
             os.replace(tmp, out)
         print(f"{estado} {red} {out} ({(time.time() - t0) / 60:.0f} min)", flush=True)
         if estado == "LISTO" and not os.environ.get("SIN_REVISOR"):   # revisor automático: mira y escucha el video antes de entregarlo
-            r2 = subprocess.run([sys.executable, os.path.join(RAIZ, "revisor.py"), out, red, out + ".guion.txt"])
+            dm = getattr(_cargar(path), "DURACION", {}).get(red)   # ej. DURACION = {"yt": (1200, 2100)} en el tema
+            env2 = dict(os.environ, DURACION_META=f"{dm[0]},{dm[1]}") if dm else None
+            r2 = subprocess.run([sys.executable, os.path.join(RAIZ, "revisor.py"), out, red, out + ".guion.txt"], env=env2)
             if r2.returncode != 0: estado = "REVISAR"
         cat = os.path.join(RAIZ, "catalogo.json"); data = json.load(open(cat)) if os.path.exists(cat) else {}
         data.setdefault(slug, {})[red] = {"estado": estado, "fecha": time.strftime("%Y-%m-%d")}
