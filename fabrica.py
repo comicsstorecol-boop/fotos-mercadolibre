@@ -10,6 +10,7 @@ Uso:
     python3 fabrica.py temas/psicosis.py            # las 3 versiones
     python3 fabrica.py temas/psicosis.py yt tt      # solo algunas
 Salida: /home/claude/salidas/<slug>/{youtube_horizontal,fbig_vertical,tiktok_vertical}.mp4
+Cada video pasa por revisor.py (formato, audio, silencios, negros, congelados, voz vs guion) -> <video>_revision.txt y _hoja.jpg
 YouTube sale en HORIZONTAL 1920x1080 nativo; Facebook/Instagram y TikTok en VERTICAL 1080x1920.
 """
 import os, sys, subprocess, json, time, importlib.util
@@ -25,6 +26,7 @@ def render_una(path, red, out):
     m = _cargar(path)
     from motor import render
     esc, g = m.largo() if red == "yt" else m.corto(red)
+    open(out + ".guion.txt", "w").write("\n".join(e[1] for e in esc))   # para que el revisor compare voz vs guion
     render(esc, out, musica=getattr(m, "MUSICA", "terror"), pron=m.PRON, estilo="neon", y_sub=330, regancho_idx=g, colores=getattr(m, "COLORES", None),
            formato=VERSIONES[red][1], pelicula=getattr(m, "PELICULA", False))
 
@@ -47,6 +49,9 @@ def main():
                             "-movflags", "+faststart", tmp], check=True)
             os.replace(tmp, out)
         print(f"{estado} {red} {out} ({(time.time() - t0) / 60:.0f} min)", flush=True)
+        if estado == "LISTO" and not os.environ.get("SIN_REVISOR"):   # revisor automático: mira y escucha el video antes de entregarlo
+            r2 = subprocess.run([sys.executable, os.path.join(RAIZ, "revisor.py"), out, red, out + ".guion.txt"])
+            if r2.returncode != 0: estado = "REVISAR"
         cat = os.path.join(RAIZ, "catalogo.json"); data = json.load(open(cat)) if os.path.exists(cat) else {}
         data.setdefault(slug, {})[red] = {"estado": estado, "fecha": time.strftime("%Y-%m-%d")}
         json.dump(data, open(cat, "w"), indent=1, ensure_ascii=False)

@@ -274,7 +274,38 @@ def karaoke_line(c, act, t, y, clave, size):
     sh = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); sh.putalpha(L.getchannel("A").point(lambda v: int(v * .45)))
     c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)), (0, 6)); c.alpha_composite(L)
 
+SUB_ANIM = True   # subtítulos con movimiento natural (entrada de línea + palabra que "salta"); False = estilo anterior
+
 def karaoke_neon(c, act, t, y, clave, size):
+    if not SUB_ANIM: return _karaoke_neon_v1(c, act, t, y, clave, size)
+    import movimiento as MV
+    f = F(size); d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    widths = [d0.textlength(w[2].upper(), font=f) for w in act]; sp = size * .4; total = sum(widths) + sp * (len(act) - 1)
+    CW, CH = c.size; G_ = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); L = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); dg, d = ImageDraw.Draw(G_), ImageDraw.Draw(L); x = (CW - total) / 2
+    kl = MV.p3_out((t - (act[0][0] - .08)) / .2)          # la línea entra subiendo y frena
+    y = y + 26 * (1 - kl); pops = []
+    for (t0, t1, txt), w in zip(act, widths):
+        said = t >= t0; now = t0 <= t < t1 + .05; txt = txt.upper()
+        clave_w = txt.strip(".,;:!?¡¿…").lower() in clave
+        col = (NEON2 if clave_w else NEON) if said else (255, 255, 255)
+        if now: pops.append((x, w, txt, col, MV.pop(t, t0, .24, min(.14 if clave_w else .08, sp / max(w, 1))), y - 8 * MV.p2_out((t - t0) / .12)))
+        else:
+            if said: dg.text((x, y), txt, font=f, fill=col + (255,), anchor="lm", stroke_width=10, stroke_fill=col + (255,))
+            d.text((x, y), txt, font=f, fill=col + (255,), anchor="lm", stroke_width=6, stroke_fill=(0, 0, 0, 255))
+        x += w + sp
+    for (px, w, txt, col, s, yy) in pops:                   # palabra dicha: golpe de escala con rebote
+        pad = int(size * .6); bw, bh = int(w + pad * 2), int(size * 1.8)
+        g1 = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); l1 = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        ImageDraw.Draw(g1).text((pad, bh / 2), txt, font=f, fill=col + (255,), anchor="lm", stroke_width=10, stroke_fill=col + (255,))
+        ImageDraw.Draw(l1).text((pad, bh / 2), txt, font=f, fill=(255, 255, 255, 255), anchor="lm", stroke_width=6, stroke_fill=(0, 0, 0, 255))
+        if abs(s - 1) > .005: g1, l1 = (im.resize((max(1, int(bw * s)), max(1, int(bh * s))), Image.BICUBIC) for im in (g1, l1))
+        cx, cy = px + w / 2, yy; G_.alpha_composite(g1, (int(cx - g1.width / 2), int(cy - g1.height / 2))); L.alpha_composite(l1, (int(cx - l1.width / 2), int(cy - l1.height / 2)))
+    if kl < .999:
+        for im in (G_, L): im.putalpha(im.getchannel("A").point(lambda v: int(v * kl)))
+    c.alpha_composite(G_.filter(ImageFilter.GaussianBlur(16)))
+    c.alpha_composite(L)
+
+def _karaoke_neon_v1(c, act, t, y, clave, size):
     f = F(size); d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     widths = [d0.textlength(w[2].upper(), font=f) for w in act]; sp = size * .3; total = sum(widths) + sp * (len(act) - 1)
     CW, CH = c.size; G_ = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); L = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); dg, d = ImageDraw.Draw(G_), ImageDraw.Draw(L); x = (CW - total) / 2

@@ -112,3 +112,8 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 ## Guía de regalos: máscara LED del narrador (3-dic-2026)
 - El encapuchado de los videos de regalos (clips Higgsfield navidad_* en marcas/comics-store/intros/clips/) también lleva la máscara negra con luces LED de colores neón que se encienden con la voz (herramientas/mascara.py, igual que el narrador gamer). La pone regalos.PresentadorVideo._mascara; los puntos de cara quedan en <clip>.cara.json. Desactivar solo con NARR_MASCARA=0.
 - Los clips del narrador de Navidad ya están en el repo (antes solo existían en la sesión).
+
+## Mejoras de calidad (13-dic-2026) — ideas de GSAP, Motion Skills y "Gemini revisa tu video", hechas en Python
+- `explicativo/movimiento.py`: curvas de movimiento (frenan, aceleran, rebotan): `back_out`, `bounce_out`, `elastic_out`, `p3_out`… + `entrada(t, inicio, "sube|zoom|golpe|rebote|giro|izq|der|fundido")`, `pop()` y `camara()` con curva. Usarlas en escenas nuevas en vez de movimientos lineales.
+- Subtítulos neón animados (`lib.SUB_ANIM = True`, por defecto): la línea entra subiendo y frena; la palabra que se dice "salta" con rebote (más fuerte en palabras clave); más aire entre palabras. `lib.SUB_ANIM = False` vuelve al estilo anterior.
+- `revisor.py`: fabrica.py revisa SOLO cada video al terminar (formato y duración por red, volumen -14 LUFS, silencios largos, pantallazos negros, imagen congelada >3 s, voz vs guion con transcribir.py) → `<video>_revision.txt` + `<video>_hoja.jpg`. Si sale ❌ o ⚠️, corregir antes de entregar a Fernando. Saltarlo: `SIN_REVISOR=1`.
