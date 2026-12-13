@@ -93,6 +93,8 @@ def render(ESCENAS, OUT, regancho_idx=None, musica="alegre", lead=.15, y_sub=250
         off2 += p["dur"]
     if musica == "terror": m = musica_terror(total, N, SR)
     elif musica == "epica": m = SN.musica_epica(total, N, SR)
+    elif musica == "sitcom":
+        import sonido_sitcom; m = sonido_sitcom.musica_sitcom(total, N, SR, plan)
     else: m = G.music(total, N)
     env = np.convolve(np.abs(vo), np.ones(int(.25 * SR)) / int(.25 * SR), "same")
     fade = np.ones(N); fe = int(total * SR); fl = int(1.2 * SR); fade[fe - fl:fe] = np.linspace(1, 0, fl); fade[fe:] = 0

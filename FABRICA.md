@@ -117,3 +117,11 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - `explicativo/movimiento.py`: curvas de movimiento (frenan, aceleran, rebotan): `back_out`, `bounce_out`, `elastic_out`, `p3_out`… + `entrada(t, inicio, "sube|zoom|golpe|rebote|giro|izq|der|fundido")`, `pop()` y `camara()` con curva. Usarlas en escenas nuevas en vez de movimientos lineales.
 - Subtítulos neón animados (`lib.SUB_ANIM = True`, por defecto): la línea entra subiendo y frena; la palabra que se dice "salta" con rebote (más fuerte en palabras clave); más aire entre palabras. `lib.SUB_ANIM = False` vuelve al estilo anterior.
 - `revisor.py`: fabrica.py revisa SOLO cada video al terminar (formato y duración por red, volumen -14 LUFS, silencios largos, pantallazos negros, imagen congelada >3 s, voz vs guion con transcribir.py) → `<video>_revision.txt` + `<video>_hoja.jpg`. Si sale ❌ o ⚠️, corregir antes de entregar a Fernando. Saltarlo: `SIN_REVISOR=1`.
+
+## Los Simpson — edición de lujo (13-dic-2026)
+- `explicativo/s01_simpsons.py yt|fb|tt salida.mp4` (yt con FORMATO=horizontal; SOLO=<bloque> para probar un capítulo). 14 capítulos, ~21 min.
+- Figuras de Fernando recortadas en /home/claude/simpsons/fig (no se suben; manifest + rembg isnet). Fondos 01..30 en /home/claude/simpsons/img (lista en el docstring).
+- FONDOS VIVOS (`fondo_vivo`): cámara con curva, profundidad (fondo desenfocado detrás de figuras) + paralaje, rayos de luz, polvo, luces que parpadean, humo, lluvia, flashes, hojas — tabla FX por fondo. Ambiente sonoro por fondo (AMB).
+- MÚSICA `musica="sitcom"` (sonido_sitcom.py, composición original): ánimo por escena con fn.mood: alegre (swing), misterio, tension, epico, top (redoble + platillo). Ambientes nuevos: bar, tv, pajaros, aula, lluvia, flashes, multitud, monitor, tienda, fabrica, vitrina, redoble.
+- Narrador gamer: los clips no están en el kit → se usa `e_host()` (logo Comics Store que late con la voz). Si vuelven los clips, cambiar NARR() a e_narrador().
+- Voz: ~171 palabras/min con pausas → 20 min ≈ 3.400 palabras.

@@ -118,6 +118,8 @@ def ambiente(nombre, dur, SR):
         for j0 in np.arange(.2, dur, .9):   # grillos
             j = int((j0 + rng.uniform(0, .3)) * SR); k = min(n - j, int(.12 * SR))
             if k > 0: z[j:j + k] += np.sin(2 * np.pi * 4300 * np.arange(k) / SR) * (np.sin(2 * np.pi * 40 * np.arange(k) / SR) > 0) * .05
+    else:
+        import sonido_sitcom; z = sonido_sitcom.ambiente2(nombre, dur, SR)
     z = np.asarray(z, np.float32)
     pk = np.abs(z).max()
     if pk > 1e-6: z = z / pk * .5
