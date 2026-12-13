@@ -158,6 +158,8 @@ def _final(c, t, d):
     vineta(c, 150); flash(c, t, .12); return c
 
 # ------------------------------------------------------------------ escenas
+PAR = .45 if HZ else .1   # paralaje (en vertical casi nada, para que no se corte la figura)
+
 def _amb(f, n, mood=None):
     f.foto_n = n; f.amb = AMB.get(n)
     if mood: f.mood = mood
@@ -169,8 +171,9 @@ def e_f(n, fig=None, chip_txt=None, lado="c", mov=1, titulo=None, col=AMARILLO, 
         c, cam = fondo_vivo(n, t, d, mov, prof=bool(fig))
         c.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 40)))
         if fig:
-            x = {"c": W / 2, "i": P(W * .3, W * .27), "d": P(W * .7, W * .73)}[lado] - cam * .45
-            figura(c, fig, x, PISO, alto or h_fit(fig, FH * 1.12, P(W * .85, W * .5)), t, {"c": "sube", "i": "izq", "d": "der"}[lado])
+            if not HZ: lado = "c"   # en vertical la figura va centrada (si no, se corta)
+            x = {"c": W / 2, "i": P(W * .3, W * .27), "d": P(W * .7, W * .73)}[lado] - cam * PAR
+            figura(c, fig, x, PISO, alto or h_fit(fig, FH * 1.12, P(W * .72, W * .5)), t, {"c": "sube", "i": "izq", "d": "der"}[lado])
         if titulo:
             e = MV.entrada(t, .15, "golpe")
             texto(c, titulo, W / 2 + e["dx"], P(300, 170), int(P(96, 92) * e["escala"]), (255, 255, 255), alpha=e["alpha"], glow_col=col, stroke=7)
@@ -183,8 +186,8 @@ def e_f2(n, a, b, chip_txt=None, mov=1, vs=False, col=AMARILLO, mood=None):
     def f(t, d):
         c, cam = fondo_vivo(n, t, d, mov, prof=True); mw = P(W * .5, W * .4)
         hc = min(h_fit(a, FH * 1.08, mw), h_fit(b, FH * 1.08, mw))
-        figura(c, a, P(W * .29, W * .3) - cam * .45, PISO, hc, t, "izq")
-        figura(c, b, P(W * .72, W * .7) - cam * .5, PISO, hc, t, "der", retraso=.15)
+        figura(c, a, P(W * .29, W * .3) - cam * PAR, PISO, hc, t, "izq")
+        figura(c, b, P(W * .72, W * .7) - cam * PAR, PISO, hc, t, "der", retraso=.15)
         if vs: texto(c, "VS", W / 2, P(760, 450), P(150, 150), (255, 255, 255), alpha=MV.tween(t, .3, .3), glow_col=col); rayos_velocidad(c, t, col)
         if chip_txt: chip(c, chip_txt, W / 2, P(1840, 1010), col, P(44, 42), MV.tween(t, .6, .35, "back_out"))
         return _final(c, t, d)
@@ -196,7 +199,7 @@ def e_fg(n, figs, chip_txt=None, mov=1, col=AMARILLO, alto=None, mood=None):
         m = P(.17, .18) if k > 2 else P(.27, .3); mw = W * (1 - 2 * m) / max(1, k - 1) * 1.1 if k > 1 else W * .8
         hc = min(h_fit(fg, h, mw) for fg in figs)
         for i, fg in enumerate(figs):
-            x = (W * (m + (1 - 2 * m) * i / max(1, k - 1)) if k > 1 else W / 2) - cam * (.4 + .05 * i)
+            x = (W * (m + (1 - 2 * m) * i / max(1, k - 1)) if k > 1 else W / 2) - cam * PAR * (1 + .1 * i)
             figura(c, fg, x, PISO - (0 if i % 2 == 0 else P(50, 30)), hc * (1 if i % 2 == 0 else .93), t, "sube", retraso=i * .12)
         if chip_txt: chip(c, chip_txt, W / 2, P(1840, 1010), col, P(44, 42), MV.tween(t, .7, .35, "back_out"))
         return _final(c, t, d)
@@ -250,8 +253,8 @@ def e_top(n, rank, titulo, sub, nota, fig=None, col=AMARILLO):
     """Cuenta regresiva: número gigante que cae con golpe, título, nota IMDb que se llena."""
     def f(t, d):
         c, cam = fondo_vivo(n, t, d, 3, prof=True); c.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 110)))
-        if fig: figura(c, fig, P(W * .78, W * .5) - cam * .45, PISO, h_fit(fig, FH * 1.05, P(W * .42, W * .6)), t, "der", retraso=.3)
-        e = MV.entrada(t, .05, "rebote"); xr = P(W * .27, W / 2)
+        if fig: figura(c, fig, P(W * .5, W * .76) - cam * PAR, PISO, h_fit(fig, FH * 1.05, P(W * .42, W * .6)), t, "der", retraso=.3)
+        e = MV.entrada(t, .05, "rebote"); xr = P(W / 2, W * .3)
         texto(c, f"#{rank}", xr, P(420, 300) + e["dy"], P(260, 240), col, alpha=e["alpha"], glow_col=col, stroke=10)
         e2 = MV.entrada(t, .5, "izq"); texto(c, titulo, xr + e2["dx"], P(700, 560), P(56, 58), (255, 255, 255), alpha=e2["alpha"], stroke=6)
         texto(c, sub, xr + e2["dx"] * .6, P(790, 640), P(36, 38), col, alpha=MV.tween(t, .7, .3), stroke=4)
@@ -590,10 +593,10 @@ def guion_corto(red):
     esc, _ = guion_yt()
     if red == "tt":   # 60-90 s: las predicciones
         return preparar(_short(L(e_titulo(12, "PREDIJERON A\nTRUMP EN 2000", (200, 120, 255), fig="homer_astronauta", mood="misterio"), "Los Simpson predijeron a un presidente diecisiete años antes.", "diecisiete"),
-                       _tramo(esc, "En mil novecientos noventa y tres, un capítulo", "En mil novecientos noventa y cuatro, un niño") + _tramo(esc, "Si escribes setecientos episodios", "Y ojo, que lo que viene")))
+                       _tramo(esc, "En mil novecientos noventa y tres, un capítulo", "En mil novecientos noventa y cuatro, un niño") + _tramo(esc, "Si escribes setecientos episodios", "Si escribes setecientos episodios")))
     return preparar(_short(L(e_titulo(2, "LOS INVENTÓ EN\n15 MINUTOS", AMARILLO, fig="homer_dona"), "Los Simpson se inventaron en quince minutos, en una sala de espera.", "quince"),   # fb ~2 min
                    _tramo(esc, "Pero Groening tenía miedo", "Y aquí un dato curioso")
-                   + _tramo(esc, "Para nosotros, en Latinoamérica", "Pero en dos mil cinco") + _tramo(esc, "Hasta que, en dos mil veintiuno", "Cuéntame en los comentarios")))
+                   + _tramo(esc, "Para nosotros, en Latinoamérica", "Pero en dos mil cinco") + _tramo(esc, "Hasta que, en dos mil veintiuno", "Y en ese episodio, además")))
 
 if __name__ == "__main__":
     v = sys.argv[1]; out = sys.argv[2]
