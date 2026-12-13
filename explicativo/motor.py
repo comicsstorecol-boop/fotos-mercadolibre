@@ -26,6 +26,7 @@ PRON_BASE = {"x-men": ("en", "X-Men"),   # nombres en inglés con fonemas en ing
         "Peter", "Parker", "Bruce", "Banner", "Wayne", "Wanda", "Vision", "Black", "Panther", "Widow", "Fantastic", "Four",
         "Galactus", "Silver", "Surfer", "Kang", "Multiverse", "Netflix", "Disney", "Halloween", "Freddy", "Krueger"]},
     "tva": ("es", "te ve a")}
+TTS_CACHE = os.environ.get("TTS_CACHE", "/home/claude/tts_cache")
 NIVEL = 0.0  # apertura de boca del narrador en el cuadro actual (0..1)
 
 def render(ESCENAS, OUT, regancho_idx=None, musica="alegre", lead=.15, y_sub=250, pron=None, estilo=None, formato="vertical", colores=None, pelicula=False):
@@ -42,7 +43,17 @@ def render(ESCENAS, OUT, regancho_idx=None, musica="alegre", lead=.15, y_sub=250
             g.__name__ = fn.__name__; return g
         pass
     pron = {**PRON_BASE, **(pron or {})}
-    SR = G.SR; speak = G.tts_engine(); plan = []
+    SR = G.SR; plan = []
+    _eng = [None]
+    def speak(txt, pron=None):
+        """Caché de voz en disco: un segundo render (o retomar tras un corte) no vuelve a cargar los modelos de voz."""
+        import hashlib as _h
+        os.makedirs(TTS_CACHE, exist_ok=True)
+        k = _h.sha1(repr((os.environ.get("VOZ_MODO"), os.environ.get("VOZ_ACENTO"), os.environ.get("VOZ_BLEND"), sorted((pron or {}).items()), txt)).encode()).hexdigest()[:16]
+        ruta = os.path.join(TTS_CACHE, k + ".wav")
+        if os.path.exists(ruta): return sf.read(ruta, dtype="float32")[0]
+        if _eng[0] is None: _eng[0] = G.tts_engine()
+        a = _eng[0](txt, pron) if pron else _eng[0](txt); sf.write(ruta, a, SR); return a
     LIPS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "biblioteca", "narrador", "gamer", "lipsync")
     import hashlib
     for fn, txt, clave in ESCENAS:

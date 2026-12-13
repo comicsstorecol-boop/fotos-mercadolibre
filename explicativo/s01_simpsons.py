@@ -52,19 +52,19 @@ PRON = dict(PRON); PRON.update({w.lower(): ("es", v) for w, v in {
     "Life": "laif", "in": "in", "Hell": "jel", "Squishee": "escuíshi", "Itchy": "íchi", "Scratchy": "escráchi", "McBain": "macbéin"}.items()})
 
 # ------------------------------------------------------------------ fondos vivos
-@lru_cache(maxsize=34)
+@lru_cache(maxsize=6)
 def _foto2(n):
     p_ = os.path.join(IMG_DIR, f"{n:02d}.png")
     if not os.path.exists(p_): return None
     im = Image.open(p_).convert("RGB"); k = max(W * 1.22 / im.width, H * 1.22 / im.height)
     return im.resize((int(im.width * k) + 1, int(im.height * k) + 1), Image.LANCZOS).convert("RGBA")
 
-@lru_cache(maxsize=34)
+@lru_cache(maxsize=6)
 def _foto_dof(n):   # profundidad de campo: fondo desenfocado y un poco más oscuro detrás de las figuras
     im = _foto2(n); b = im.filter(ImageFilter.GaussianBlur(P(6, 7)))
     return Image.blend(b, Image.new("RGBA", b.size, (0, 0, 0, 255)), .12)
 
-@lru_cache(maxsize=12)
+@lru_cache(maxsize=6)
 def _rayos(ang, col, a):
     """Rayos de luz volumétricos (se dibujan una vez y luego solo se desplazan)."""
     s = 4; w, h = int(W * 1.4) // s, H // s; Lr = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(Lr); r = random.Random(ang)
@@ -170,7 +170,7 @@ def e_f(n, fig=None, chip_txt=None, lado="c", mov=1, titulo=None, col=AMARILLO, 
         c.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 40)))
         if fig:
             x = {"c": W / 2, "i": P(W * .3, W * .27), "d": P(W * .7, W * .73)}[lado] - cam * .45
-            figura(c, fig, x, PISO, alto or h_fit(fig, FH * .92, P(W * .8, W * .45)), t, {"c": "sube", "i": "izq", "d": "der"}[lado])
+            figura(c, fig, x, PISO, alto or h_fit(fig, FH * 1.12, P(W * .85, W * .5)), t, {"c": "sube", "i": "izq", "d": "der"}[lado])
         if titulo:
             e = MV.entrada(t, .15, "golpe")
             texto(c, titulo, W / 2 + e["dx"], P(300, 170), int(P(96, 92) * e["escala"]), (255, 255, 255), alpha=e["alpha"], glow_col=col, stroke=7)
@@ -182,7 +182,7 @@ def e_f(n, fig=None, chip_txt=None, lado="c", mov=1, titulo=None, col=AMARILLO, 
 def e_f2(n, a, b, chip_txt=None, mov=1, vs=False, col=AMARILLO, mood=None):
     def f(t, d):
         c, cam = fondo_vivo(n, t, d, mov, prof=True); mw = P(W * .5, W * .4)
-        hc = min(h_fit(a, FH * .88, mw), h_fit(b, FH * .88, mw))
+        hc = min(h_fit(a, FH * 1.08, mw), h_fit(b, FH * 1.08, mw))
         figura(c, a, P(W * .29, W * .3) - cam * .45, PISO, hc, t, "izq")
         figura(c, b, P(W * .72, W * .7) - cam * .5, PISO, hc, t, "der", retraso=.15)
         if vs: texto(c, "VS", W / 2, P(760, 450), P(150, 150), (255, 255, 255), alpha=MV.tween(t, .3, .3), glow_col=col); rayos_velocidad(c, t, col)
@@ -192,7 +192,7 @@ def e_f2(n, a, b, chip_txt=None, mov=1, vs=False, col=AMARILLO, mood=None):
 
 def e_fg(n, figs, chip_txt=None, mov=1, col=AMARILLO, alto=None, mood=None):
     def f(t, d):
-        c, cam = fondo_vivo(n, t, d, mov, prof=True); k = len(figs); h = alto or P(700 if k <= 3 else 600, 560)
+        c, cam = fondo_vivo(n, t, d, mov, prof=True); k = len(figs); h = alto or P(860 if k <= 3 else 720, 700)
         m = P(.17, .18) if k > 2 else P(.27, .3); mw = W * (1 - 2 * m) / max(1, k - 1) * 1.1 if k > 1 else W * .8
         hc = min(h_fit(fg, h, mw) for fg in figs)
         for i, fg in enumerate(figs):
@@ -250,7 +250,7 @@ def e_top(n, rank, titulo, sub, nota, fig=None, col=AMARILLO):
     """Cuenta regresiva: número gigante que cae con golpe, título, nota IMDb que se llena."""
     def f(t, d):
         c, cam = fondo_vivo(n, t, d, 3, prof=True); c.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 110)))
-        if fig: figura(c, fig, P(W * .78, W * .5) - cam * .45, PISO, h_fit(fig, FH * .85, P(W * .4, W * .6)), t, "der", retraso=.3)
+        if fig: figura(c, fig, P(W * .78, W * .5) - cam * .45, PISO, h_fit(fig, FH * 1.05, P(W * .42, W * .6)), t, "der", retraso=.3)
         e = MV.entrada(t, .05, "rebote"); xr = P(W * .27, W / 2)
         texto(c, f"#{rank}", xr, P(420, 300) + e["dy"], P(260, 240), col, alpha=e["alpha"], glow_col=col, stroke=10)
         e2 = MV.entrada(t, .5, "izq"); texto(c, titulo, xr + e2["dx"], P(700, 560), P(56, 58), (255, 255, 255), alpha=e2["alpha"], stroke=6)
@@ -315,7 +315,42 @@ def e_host():
         return vineta(c, 150) or c
     return _amb(S("host", f), 30)
 
+_GEEK = {}
+def _geek():
+    """Narrador geek de Comics Store (capucha y tapabocas LED): clips gamer h1/h2 a 30 fps, ida y vuelta, con sus puntos de cara."""
+    if "seq" not in _GEEK:
+        import json, glob, subprocess
+        sys.path.insert(0, os.path.join(KIT, "herramientas")); import mascara as MC
+        seq = []
+        for nom in ("h1_0r", "h2_0r"):
+            clip = os.path.join(KIT, "biblioteca", "narrador", "gamer", "h", nom + ".mp4"); d = f"/home/claude/frames/geek/{nom}"
+            if not glob.glob(f"{d}/*.jpg"):
+                os.makedirs(d, exist_ok=True); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", clip, "-q:v", "2", f"{d}/%04d.jpg"], check=True)
+            fr = sorted(glob.glob(f"{d}/*.jpg")); lm = MC.puntos(clip); n = min(len(fr), len(lm))
+            ida = [(fr[i], lm[i]) for i in range(n)]; seq += ida + ida[::-1][1:-1]
+        _GEEK["seq"] = seq; _GEEK["mc"] = MC
+    return _GEEK["seq"], _GEEK["mc"]
+
+def e_geek(mood=None):
+    """Narrador geek con tapabocas LED que se ilumina con la voz de Fernando (no necesita sincronizar labios)."""
+    seq, MC = _geek(); off = random.Random(len(_GEEK.setdefault("n", [])) * 37 + 5).randrange(len(seq)); _GEEK["n"].append(1)
+    def f(t, d):
+        ruta, lm = seq[(int(t * 30) + off) % len(seq)]
+        im = Image.open(ruta).convert("RGBA"); voz = getattr(f, "voz", None); k = int((t - getattr(f, "lead", .15)) * 30)
+        v = float(voz[k]) if voz is not None and 0 <= k < len(voz) else 0.
+        im = MC.dibujar(im, lm, v, t)
+        if HZ: c = im.resize((W, H), Image.BILINEAR) if im.size != (W, H) else im
+        else:
+            cw = im.height * W / H; x0 = (im.width - cw) / 2; c = im.crop((int(x0), 0, int(x0 + cw), im.height)).resize((W, H), Image.BILINEAR)
+        c = zoom(c, t, d, 1.0, 1.05)
+        return vineta(c, 120) or c
+    f2 = S("host", f)
+    if mood: f2.mood = mood
+    return f2
+
 def NARR(mood=None):
+    try: return e_geek(mood)
+    except Exception as ex: print("narrador geek no disponible:", ex)
     f = e_host()
     if mood: f.mood = mood
     return f

@@ -125,3 +125,6 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - MÚSICA `musica="sitcom"` (sonido_sitcom.py, composición original): ánimo por escena con fn.mood: alegre (swing), misterio, tension, epico, top (redoble + platillo). Ambientes nuevos: bar, tv, pajaros, aula, lluvia, flashes, multitud, monitor, tienda, fabrica, vitrina, redoble.
 - Narrador gamer: los clips no están en el kit → se usa `e_host()` (logo Comics Store que late con la voz). Si vuelven los clips, cambiar NARR() a e_narrador().
 - Voz: ~171 palabras/min con pausas → 20 min ≈ 3.400 palabras.
+- (13-dic) Narrador geek con tapabocas LED en s01: `e_geek()` usa biblioteca/narrador/gamer/h/h1_0r y h2_0r (ida y vuelta) + herramientas/mascara.py (puntos .cara.json con insightface buffalo_s en /home/claude/modelos). En vertical recorta el centro.
+- (13-dic) motor.render: CACHÉ DE VOZ en /home/claude/tts_cache (TTS_CACHE). Renders largos en 2 fases: `PREVIEW=1` (genera toda la voz) y luego el render normal en otro proceso, que no carga los modelos → no se queda sin memoria (un render de 20 min murió por OOM con los modelos de voz cargados).
+- Recortes: tras rembg rellenar huecos pequeños cerrados (ojos, dientes) — ver /home/claude/simpsons/repulir.py (UMBRAL por figura; Lisa necesitó .1).
