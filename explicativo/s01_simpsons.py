@@ -171,9 +171,9 @@ def e_f(n, fig=None, chip_txt=None, lado="c", mov=1, titulo=None, col=AMARILLO, 
         c, cam = fondo_vivo(n, t, d, mov, prof=bool(fig))
         c.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 40)))
         if fig:
-            if not HZ: lado = "c"   # en vertical la figura va centrada (si no, se corta)
-            x = {"c": W / 2, "i": P(W * .3, W * .27), "d": P(W * .7, W * .73)}[lado] - cam * PAR
-            figura(c, fig, x, PISO, alto or h_fit(fig, FH * 1.12, P(W * .72, W * .5)), t, {"c": "sube", "i": "izq", "d": "der"}[lado])
+            ld = lado if HZ else "c"   # en vertical la figura va centrada (si no, se corta)
+            x = {"c": W / 2, "i": P(W * .3, W * .27), "d": P(W * .7, W * .73)}[ld] - cam * PAR
+            figura(c, fig, x, PISO, alto or h_fit(fig, FH * 1.12, P(W * .72, W * .5)), t, {"c": "sube", "i": "izq", "d": "der"}[ld])
         if titulo:
             e = MV.entrada(t, .15, "golpe")
             texto(c, titulo, W / 2 + e["dx"], P(300, 170), int(P(96, 92) * e["escala"]), (255, 255, 255), alpha=e["alpha"], glow_col=col, stroke=7)
