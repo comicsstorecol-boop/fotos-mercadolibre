@@ -253,7 +253,7 @@ def e_top(n, rank, titulo, sub, nota, fig=None, col=AMARILLO):
     """Cuenta regresiva: número gigante que cae con golpe, título, nota IMDb que se llena."""
     def f(t, d):
         c, cam = fondo_vivo(n, t, d, 3, prof=True); c.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 110)))
-        if fig: figura(c, fig, P(W * .5, W * .76) - cam * PAR, PISO, h_fit(fig, FH * 1.05, P(W * .42, W * .6)), t, "der", retraso=.3)
+        if fig: figura(c, fig, P(W * .5, W * .76) - cam * PAR, PISO, h_fit(fig, FH * (1.05 if HZ else .6), P(W * .42, W * .6)), t, "der", retraso=.3)
         e = MV.entrada(t, .05, "rebote"); xr = P(W / 2, W * .3)
         texto(c, f"#{rank}", xr, P(420, 300) + e["dy"], P(260, 240), col, alpha=e["alpha"], glow_col=col, stroke=10)
         e2 = MV.entrada(t, .5, "izq"); texto(c, titulo, xr + e2["dx"], P(700, 560), P(56, 58), (255, 255, 255), alpha=e2["alpha"], stroke=6)
@@ -598,9 +598,31 @@ def guion_corto(red):
                    _tramo(esc, "Pero Groening tenía miedo", "Y aquí un dato curioso")
                    + _tramo(esc, "Para nosotros, en Latinoamérica", "Pero en dos mil cinco") + _tramo(esc, "Hasta que, en dos mil veintiuno", "Y en ese episodio, además")))
 
+def guion_ys(k):
+    """4 YouTube Shorts sacados del video principal (verticales, ~50-60 s, cierran invitando al video completo)."""
+    esc, _ = guion_yt()
+    def por(*inicios): return [next(e for e in esc if e[1].startswith(i)) for i in inicios]
+    if k == 1:   # teoría del coma
+        g = L(e_titulo(7, "¿HOMERO ESTÁ\nEN COMA?", ROJO, fig="homer_clasico", mood="tension"), "¿Y si Homero lleva en coma desde mil novecientos noventa y tres?", "coma")
+        cuerpo = _tramo(esc, "En un capítulo de abril de mil novecientos noventa y tres", "La teoría se hizo tan viral") + por("Y lo mejor: la serie se burló")
+    elif k == 2:   # la camiseta prohibida y la guerra de figuras
+        g = L(e_titulo(24, "PROHIBIERON\nESTA CAMISETA", ROJO, fig="bart_patineta2"), "Esta camiseta de Bart fue prohibida en los colegios.", "prohibida")
+        t1, t2, t3 = _tramo(esc, "En mil novecientos noventa, la serie desató", "Una camiseta se volvió leyenda")
+        t1 = (e_f(19, "bartman", "BARTMANÍA · 1990", mood="epico"),) + tuple(t1[1:])
+        t2 = (e_titulo(19, "15 MILLONES\nDE CAMISETAS", NAR, sub="US$2.000 MILLONES EN 14 MESES", fig="bart_ayudante", mood="epico"),) + tuple(t2[1:])
+        cuerpo = [t1, t2, t3] + _tramo(esc, "Pero aquí viene la guerra de licencias", "Así que la licencia pasó a Jakks")
+    elif k == 3:   # top 5 IMDb
+        g = L(e_titulo(15, "EL MEJOR CAPÍTULO\nDE LOS SIMPSON", AMARILLO, fig="homer_beisbol", mood="top"), "Este es el mejor capítulo de Los Simpson, según miles de fans.", "mejor")
+        cuerpo = por("Número cinco", "Número cuatro", "Número tres", "Número dos", "Y el número uno")
+    else:   # dónde queda Springfield
+        g = L(e_titulo(13, "SPRINGFIELD\nSÍ EXISTE", VERDE_S, fig="flanders_saluda"), "Springfield sí existe, y Groening tardó veinticinco años en decir cuál es.", "existe")
+        cuerpo = _tramo(esc, "Durante décadas, la serie escondió", "Pero Groening le firmó una placa")
+    return preparar(_short(g, cuerpo))
+
 if __name__ == "__main__":
     v = sys.argv[1]; out = sys.argv[2]
     if v == "yt": esc, re_ = guion_yt()
+    elif v.startswith("ys"): esc, re_ = guion_ys(int(v[2:])), None
     else: esc, re_ = guion_corto(v), None
     if os.environ.get("SOLO"):   # SOLO=cap3 A render de un bloque para revisar
         esc = preparar(bloques()[os.environ["SOLO"]]); re_ = None
