@@ -49,10 +49,11 @@ def vapor(c, t, x, y, ancho=200, a=110, n=7):
         f = (t * .35 + i / n) % 1; px = x + (i / n - .5) * ancho + math.sin(t * 1.3 + i) * 25; py = y - f * 380
         glow(c, px, py, 50 + 110 * f, (235, 235, 240), int(a * math.sin(math.pi * f)))
 
-def contador_chip(c, t, t0, x, y, valor, unidad="", size=84, dur=1.6, col=(255, 255, 255)):
+def contador_chip(c, t, t0, x, y, valor, unidad="", size=84, dur=1.6, col=(255, 255, 255), miles=True):
     if t < t0: return
     k = MV.tween(t, t0, dur, "expo_out"); v = valor * k; e = MV.entrada(t, t0, "zoom", .45)
-    txt = f"{int(round(v)):,}".replace(",", ".") if valor >= 10 else f"{v:.1f}".replace(".", ",")
+    if isinstance(valor, int) or valor >= 10: txt = f"{int(round(v)):,}".replace(",", ".") if miles else str(int(round(v)))
+    else: txt = f"{v:.1f}".replace(".", ",")
     d0 = ImageDraw.Draw(c); f1, f2 = F(int(size * e["escala"])), F(int(size * .45 * e["escala"]))
     w = d0.textlength(txt, font=f1) + d0.textlength(" " + unidad, font=f2) + 60; h = size * 1.35 * e["escala"]
     b = Image.new("RGBA", (int(w), int(h)), (0, 0, 0, 0)); db = ImageDraw.Draw(b)
