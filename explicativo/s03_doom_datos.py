@@ -4,7 +4,7 @@ Fondos: biblioteca/fondos/doom/01..14.png · Figuras recortadas en FIG_DIR (doom
 import os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("IMG_DIR", os.path.join(AQUI, "..", "biblioteca", "fondos", "doom"))
-os.environ.setdefault("FIG_DIR", "/home/claude/doom/fig")
+os.environ.setdefault("FIG_DIR", os.path.join(AQUI, "..", "biblioteca", "figuras", "doom"))
 import s01_simpsons as S1
 from s01_simpsons import *
 from s01_simpsons import _amb
@@ -58,7 +58,7 @@ def e_mascara(fig):
 
 def e_cta():
     def f(t, d):
-        c, cam = fondo_vivo(14, t, d, 0, prof=True); _poner(c, t, fg(0), .75, "izq")
+        c, cam = fondo_vivo(14, t, d, 0, prof=True); _poner(c, t, "doom_06", .75, "izq")
         caja_comentario(c, t, "DOOM", x=W / 2, y=H * .2, col=VERDE)
         chip(c, "ASÍ NACIÓ DOOM · COMPLETO EN YOUTUBE", W / 2, H * .3, ROJO, 38, MV.tween(t, 1.6, .3), (40, 6, 10))
         barra_suscribir(c, t, x=W / 2, y=H * .9, inicio=2.0)
@@ -67,13 +67,13 @@ def e_cta():
 
 def guion():
     return preparar([
-        L(e_dato(14, fg(0), "18 DIC · AVENGERS: DOOMSDAY", 4, "días", mood="tension"), "Faltan cuatro días para que Robert Downey Junior se ponga la máscara de Doom. Pero hay cosas de Doom que casi nadie sabe.", "cuatro", "nadie"),
-        L(e_dato(10, fg(1), "FANTASTIC FOUR #5 · STAN LEE Y JACK KIRBY", 1962, "", mood="epico", miles=False), "Nació en mil novecientos sesenta y dos, en el número cinco de Los Cuatro Fantásticos, creado por Stan Lee y Jack Kirby.", "sesenta", "kirby"),
-        L(e_dato(11, fg(2), "SIMPLE… Y AMENAZANTE", grande="DOCTOR DOOM", mood="misterio"), "Stan Lee escogió el nombre Doctor Doom porque era simple… y amenazante.", "nombre", "amenazante"),
-        L(e_explota(fg(3)), "Su cara se dañó cuando explotó un experimento en la universidad. Pero Jack Kirby lo imaginaba con apenas una cicatriz pequeña en la mejilla.", "explotó", "pequeña"),
-        L(e_mascara(fg(4)), "¿Lo peor? Se puso la máscara recién forjada, todavía al rojo vivo. Y esas quemaduras fueron mucho peores que la cicatriz.", "rojo", "peores"),
-        L(e_dato(13, fg(5), "IGN · TOP 100 VILLANOS DEL CÓMIC", grande="TOP 3", mood="epico"), "La página IGN lo puso de tercero entre los cien mejores villanos del cómic. Y después lo llamó el mejor villano de Marvel.", "tercero", "marvel"),
-        L(e_dato(12, fg(6), "REY DE LATVERIA", grande="UN PAÍS ENTERO", mood="epico"), "Y no es un villano cualquiera: es el rey de su propio país, Latveria.", "rey", "latveria"),
+        L(e_dato(14, "doom_09", "18 DIC · AVENGERS: DOOMSDAY", 4, "días", mood="tension"), "Faltan cuatro días para que Robert Downey Junior se ponga la máscara de Doom. Pero hay cosas de Doom que casi nadie sabe.", "cuatro", "nadie"),
+        L(e_dato(10, "doom_05", "FANTASTIC FOUR #5 · STAN LEE Y JACK KIRBY", 1962, "", mood="epico", miles=False), "Nació en mil novecientos sesenta y dos, en el número cinco de Los Cuatro Fantásticos, creado por Stan Lee y Jack Kirby.", "sesenta", "kirby"),
+        L(e_dato(11, "doom_03", "SIMPLE… Y AMENAZANTE", grande="DOCTOR DOOM", mood="misterio"), "Stan Lee escogió el nombre Doctor Doom porque era simple… y amenazante.", "nombre", "amenazante"),
+        L(e_explota("doom_07"), "Su cara se dañó cuando explotó un experimento en la universidad. Pero Jack Kirby lo imaginaba con apenas una cicatriz pequeña en la mejilla.", "explotó", "pequeña"),
+        L(e_mascara("doom_01"), "¿Lo peor? Se puso la máscara recién forjada, todavía al rojo vivo. Y esas quemaduras fueron mucho peores que la cicatriz.", "rojo", "peores"),
+        L(e_dato(13, "doom_04", "IGN · TOP 100 VILLANOS DEL CÓMIC", grande="TOP 3", mood="epico"), "La página IGN lo puso de tercero entre los cien mejores villanos del cómic. Y después lo llamó el mejor villano de Marvel.", "tercero", "marvel"),
+        L(e_dato(12, "doom_02", "REY DE LATVERIA", grande="UN PAÍS ENTERO", mood="epico"), "Y no es un villano cualquiera: es el rey de su propio país, Latveria.", "rey", "latveria"),
         L(e_cta(), "¿Downey Junior será un buen Doom? Comenta DOOM. Y mira Así nació Doom completo en nuestro canal de YouTube.", "doom", "youtube"),
     ])
 
