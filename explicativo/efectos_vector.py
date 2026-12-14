@@ -39,9 +39,10 @@ def anillo_carga(c, t, t0, x, y, r, col=(140, 220, 255), dur=2.5, n=72):
 def calentar(img, k):
     """k=0 normal, k=1 al rojo vivo: mezcla naranja + brillo propio."""
     if k <= .01: return img
-    a = img.getchannel("A"); naranja = Image.new("RGBA", img.size, (255, 120, 30, 255))
-    out = Image.blend(img, naranja, .42 * k); brillo = Image.new("RGBA", img.size, (255, 200, 80, 255))
-    out = Image.blend(out, brillo, .12 * k * (.8 + .2 * math.sin(k * 40))); out.putalpha(a); return out
+    from PIL import ImageOps
+    a = img.getchannel("A"); lum = ImageOps.autocontrast(img.convert("L"))
+    rojo = ImageOps.colorize(lum, (110, 8, 0), (255, 215, 90), mid=(240, 90, 20)).convert("RGBA")
+    out = Image.blend(img, rojo, min(.8, .7 * k) * (.9 + .1 * math.sin(k * 40))); out.putalpha(a); return out
 
 def vapor(c, t, x, y, ancho=200, a=110, n=7):
     for i in range(n):
@@ -82,3 +83,20 @@ def mosaico(c, t, t0, icono, total, W, H, dur=3.0):
     oy = (H - filas * paso_y) / 2
     for fy in range(filas):
         for fx in range(cols): c.alpha_composite(ic, (int(fx * paso_x + (paso_x - ic.width) / 2), int(oy + fy * paso_y)))
+
+def icono_dona(w=400, seed=1):
+    """Dona glaseada rosada con chispitas (genérica)."""
+    im = Image.new("RGBA", (w, w), (0, 0, 0, 0)); d = ImageDraw.Draw(im); r = w / 2
+    d.ellipse((w * .04, w * .06, w * .96, w * .98), fill=(120, 70, 30, 120))   # sombra
+    d.ellipse((w * .03, w * .03, w * .97, w * .95), fill=(214, 150, 80, 255))  # masa
+    pts = [(r + math.cos(a) * r * (.82 + .05 * math.sin(a * 7)), r * .98 + math.sin(a) * r * (.8 + .05 * math.sin(a * 5))) for a in np.linspace(0, 2 * math.pi, 60)]
+    d.polygon(pts, fill=(255, 120, 190, 255))                                    # glaseado
+    rnd = random.Random(seed); cols = [(255, 255, 255), (90, 200, 255), (255, 230, 60), (120, 230, 120), (200, 120, 255)]
+    for _ in range(int(w / 9)):
+        a = rnd.uniform(0, 2 * math.pi); rr = rnd.uniform(.25, .72) * r; x = r + math.cos(a) * rr; y = r * .98 + math.sin(a) * rr * .95; ang = rnd.uniform(0, math.pi)
+        dx, dy = math.cos(ang) * w * .025, math.sin(ang) * w * .025; d.line([(x - dx, y - dy), (x + dx, y + dy)], fill=rnd.choice(cols) + (255,), width=max(2, int(w * .018)))
+    m = Image.new("L", (w, w), 0); ImageDraw.Draw(m).ellipse((w * .03, w * .03, w * .97, w * .98), fill=255); ImageDraw.Draw(m).ellipse((r - w * .15, r * .98 - w * .14, r + w * .15, r * .98 + w * .14), fill=0)
+    d.ellipse((r - w * .19, r * .98 - w * .18, r + w * .19, r * .98 + w * .18), outline=(200, 90, 150, 255), width=max(2, int(w * .02)))
+    d.ellipse((r - w * .17, r * .98 - w * .16, r + w * .17, r * .98 + w * .16), fill=(214, 150, 80, 255))
+    im.putalpha(m); d2 = ImageDraw.Draw(im); d2.ellipse((w * .22, w * .16, w * .38, w * .22), fill=(255, 255, 255, 45))   # brillo
+    return im

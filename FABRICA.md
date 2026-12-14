@@ -130,3 +130,6 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - Recortes: tras rembg rellenar huecos pequeños cerrados (ojos, dientes) — ver /home/claude/simpsons/repulir.py (UMBRAL por figura; Lisa necesitó .1).
 - (14-dic) `explicativo/paneles.py`: estilo viral RAYOS X / CORTE — panel(), rayos_x(foto), corte_capas(), callout(). Demo: `explicativo/demo_paneles.py` (Bart). El personaje que se mueve en esos videos sale de un generador de video IA (Kling/Veo/Higgsfield); Claude pone guion, prompts, paneles, voz y edición.
 - (14-dic) `explicativo/efectos_vector.py`: estilo explicador vectorial (video del reactor): rayos_electricos, ondas, anillo_carga, calentar(figura), vapor, contador_chip (número grande con unidad), icono_microondas, mosaico (1 objeto -> pared de miles). Demo: `demo_vector.py` (Homero en la planta).
+
+### Short "explicador vectorial" (s02_donas.py, 14-dic-2026)
+Fórmula: pregunta gancho → dato real con contador → objeto cotidiano (dona 190 cal) → regla de conversión → mosaico de miles → "peligro" (calentar+vapor+anillo) → CTA a YouTube. Icono nuevo `EV.icono_dona()`; `calentar()` ahora colorea al rojo vivo (sin gris). Render: `FORMATO=vertical python3 explicativo/s02_donas.py out.mp4` (HOJA=1 para hoja).
