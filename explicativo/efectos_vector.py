@@ -51,7 +51,7 @@ def vapor(c, t, x, y, ancho=200, a=110, n=7):
 
 def contador_chip(c, t, t0, x, y, valor, unidad="", size=84, dur=1.6, col=(255, 255, 255), miles=True):
     if t < t0: return
-    k = MV.tween(t, t0, dur, "expo_out"); v = valor * k; e = MV.entrada(t, t0, "zoom", .45)
+    k = MV.tween(t, t0, dur, "expo_out"); v = valor * k if miles else (valor - 40) + 40 * k; e = MV.entrada(t, t0, "zoom", .45)
     if isinstance(valor, int) or valor >= 10: txt = f"{int(round(v)):,}".replace(",", ".") if miles else str(int(round(v)))
     else: txt = f"{v:.1f}".replace(".", ",")
     d0 = ImageDraw.Draw(c); f1, f2 = F(int(size * e["escala"])), F(int(size * .45 * e["escala"]))
