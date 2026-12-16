@@ -76,14 +76,20 @@ def icono_microondas(w=300, encendido=True):
     return im
 
 def mosaico(c, t, t0, icono, total, W, H, dur=3.0):
-    """Arranca con 1 objeto grande y la cámara se aleja hasta una pared de objetos (comparación por escala)."""
+    """Arranca con 1 objeto grande y la cámara se aleja hasta una pared de objetos (comparación por escala).
+    Si total <= 120 se dibujan exactamente `total` objetos (cuenta real); si no, una pared llena."""
     if t < t0: return
-    k = MV.tween(t, t0, dur, "p2_inout"); cols = max(1, int(round(16 ** k)))   # 1 -> 2 -> 4 -> ... -> 16 columnas
-    tam = W / max(1, cols) * .92; ic = icono.resize((max(4, int(tam)), max(3, int(tam * icono.height / icono.width))), Image.BILINEAR)
-    paso_x = W / cols; paso_y = ic.height + tam * .08; filas = int(H / paso_y) + 2
-    oy = (H - filas * paso_y) / 2
+    k = MV.tween(t, t0, dur, "p2_inout"); exacto = total <= 120
+    cmax = max(1, math.ceil(math.sqrt(total * .55))) if exacto else 16
+    cols = max(1, int(round(cmax ** k)))
+    tam = W / max(1, cols) * .9; ic = icono.resize((max(4, int(tam)), max(3, int(tam * icono.height / icono.width))), Image.BILINEAR)
+    paso_x = W / cols; paso_y = ic.height + tam * .1
+    filas = min(int(H / paso_y) + 2, math.ceil(total / cols)) if exacto else int(H / paso_y) + 2
+    oy = (H - filas * paso_y) / 2 + (H * .06 if exacto else 0); n = 0
     for fy in range(filas):
-        for fx in range(cols): c.alpha_composite(ic, (int(fx * paso_x + (paso_x - ic.width) / 2), int(oy + fy * paso_y)))
+        for fx in range(cols):
+            if exacto and n >= total: return
+            c.alpha_composite(ic, (int(fx * paso_x + (paso_x - ic.width) / 2), int(oy + fy * paso_y))); n += 1
 
 def icono_dona(w=400, seed=1):
     """Dona glaseada rosada con chispitas (genérica)."""
