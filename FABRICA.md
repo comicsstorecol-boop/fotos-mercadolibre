@@ -133,3 +133,9 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 
 ### Short "explicador vectorial" (s02_donas.py, 14-dic-2026)
 Fórmula: pregunta gancho → dato real con contador → objeto cotidiano (dona 190 cal) → regla de conversión → mosaico de miles → "peligro" (calentar+vapor+anillo) → CTA a YouTube. Icono nuevo `EV.icono_dona()`; `calentar()` ahora colorea al rojo vivo (sin gris). Render: `FORMATO=vertical python3 explicativo/s02_donas.py out.mp4` (HOJA=1 para hoja).
+
+## Doomsday explicado (20-dic-2026) — biblioteca Marvel y poderes
+- `explicativo/t12_doomsday_explicado.py yt salida.mp4` (FORMATO=horizontal): video largo 40+ min (post-créditos, cómics, errores, teorías, taquilla, top 10).
+- BIBLIOTECA PERMANENTE: `biblioteca/figuras/marvel/` (84 figuras recortadas, nombre = personaje_pose, ver README) y `biblioteca/fondos/doomsday/dd_*.jpg` (32 fondos). Usar FIG_DIR=biblioteca/figuras/marvel en todos los videos Marvel.
+- `explicativo/poderes.py`: `poderes.activar()` le pone a cada figura su efecto según el personaje (Thor rayos, Doom humo verde, Doom blanco humo blanco, Wanda humo rojo, Antorcha fuego, Cíclope/Capitana Marvel energía, Sue burbuja, Strange/Gambito chispas…). También `explosion()` (mundos chocando) y `nave_cayendo()` (nave genérica sin logos). El halo `_glow_sprite` corregido (ya no se ve cuadrado).
+- `fondo_vivo` en t12: cámara con curva, desenfoque detrás de la figura, rayos de luz, polvo; explosión automática en fondos de Tierras chocando; humo en fondos de cápsula/cañón.
