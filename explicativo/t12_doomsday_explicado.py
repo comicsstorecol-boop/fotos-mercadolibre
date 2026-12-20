@@ -318,7 +318,7 @@ def bloques():
         L(e_narrador(), "Y ahora viene la parte que más se está comentando: los errores. Y hay muchos.", "errores", "muchos"),
     ]
     B["cap4"] = [
-        L(e_capitulo(5, "LOS ERRORES SIN SENTIDO", ROJ, "rojo"), "Capítulo cinco. Los errores sin sentido.", "errores"),
+        L(e_capitulo(6, "LOS ERRORES SIN SENTIDO", ROJ, "rojo"), "Capítulo seis. Los errores sin sentido.", "errores"),
         L(e_error(1, "EL ANCIANO\nDEL BANCO", "cap_avengers"), "Empezamos por el que más se ha comentado: el del banco.", "banco"),
         L(e_ff("cap_avengers", "ENDGAME · 2019", 29, 2), "Al final de Endgame, Steve devuelve las gemas al pasado y se queda a vivir con Peggy. En la última escena, un Steve anciano le entrega el escudo a Sam.", "endgame", "anciano"),
         L(e_dos("steve_mjolnir", "peggy_pie", "OTRO UNIVERSO", "azul", chip_col=AZ), "Pero Doomsday dice otra cosa: que Steve y Peggy no se quedaron en nuestro universo. Que se fueron al de los Cuatro Fantásticos. Y Steve está joven, con barba.", "otro", "joven"),
@@ -350,7 +350,7 @@ def bloques():
         L(e_ff("guardianes_grupo", "¿Y EL ESPACIO?", 42, 2), "Y no es solo la Tierra: un universo también es el espacio. ¿Qué pasa con los skrulls, con los Guardianes? Nadie en el espacio parece preocuparse.", "espacio", "guardianes"),
     ]
     B["cap5"] = [
-        L(e_capitulo(6, "MÁS ERRORES", ROJ, "rojo"), "Capítulo seis. Más errores… y todavía no llegamos al peor.", "errores", "peor"),
+        L(e_capitulo(7, "MÁS ERRORES", ROJ, "rojo"), "Capítulo siete. Más errores… y todavía no llegamos al peor.", "errores", "peor"),
         L(e_error(6, "TALOKAN NO ERA\nTAN FÁCIL", "namor_lanza"), "Error número seis: Talokan.", "talokan"),
         L(e_ff("namor_pie", "WAKANDA Y TALOKAN", 34, 1), "Para el plan de los héroes en nuestra Tierra, la fuente de energía está en el fondo del mar. Hay que juntar a Wakanda y Talokan, dos reinos que no se soportan.", "wakanda", "talokan"),
         L(e_pregunta("¿NO ERA\nSECRETO?", "talokan_pie", "azul", (40, 230, 190)), "¿Pero Talokan no estaba escondido en lo más profundo del océano, tan oculto que nadie sabía que existía? En la película, parece que llegas y ya.", "escondido", "nadie"),
@@ -394,8 +394,20 @@ def bloques():
         L(e_dos("nightcrawler_salta", "mistica_pie", "MADRE E HIJO", "mistico", chip_col=(80, 210, 255)), "Para colmo, en los cómics Mística es la madre de Rondador Nocturno. Y ni Magneto ni Xavier, que la conocen hace décadas, preguntan por ella.", "madre", "décadas"),
         L(e_dos("gambit_carta", "antorcha_fuego", "¿NO TE SUENA?", "rojo", chip_col=ROSA), "Y otro detallito: en Deadpool y Wolverine, Gambito peleó al lado de una Antorcha Humana con la cara de Chris Evans. Y en Doomsday ve a Steve Rogers… y ni pestañea.", "gambito", "evans"),
     ]
+    B["reinos"] = [
+        L(e_capitulo(4, "LOS REINOS DE BATTLEWORLD", VERDE, "doom"), "Y ya que Battleworld va a ser el escenario de Secret Wars, veamos cómo era en los cómics. Porque ahí están las pistas.", "battleworld", "pistas"),
+        L(e_foto(58, chip_txt="DOOMSTADT · LA CAPITAL", mov=1), "En el centro está Doomstadt, la capital, donde vive el Dios Emperador en su castillo. Desde ahí gobierna todos los reinos.", "doomstadt", "capital"),
+        L(e_ff("thor_hacha", "LOS THORS", 52, 2), "La policía de Battleworld son los Thors: cientos de versiones de Thor de distintos universos, con sus martillos, al servicio de Doom.", "thors", "policía"),
+        L(e_pregunta("¿Y SI THOR VUELVE\nCOMO POLICÍA?", "thor_grito", "azul", (120, 200, 255)), "Imagínate eso en el cine: Thor muere en Doomsday… y en Secret Wars aparece otro Thor, sin memoria, trabajando para Doom.", "thor", "memoria"),
+        L(e_ff("cosa_pelea", "EL ESCUDO", 39, 3), "Al sur hay un muro gigante llamado el Escudo. Del otro lado están las Tierras Muertas, llenas de zombis, Ultrones y monstruos. Y en el cómic, ese muro protector es Ben Grimm, la Cosa.", "escudo", "grimm"),
+        L(e_foto(45, chip_txt="EL KILLISEUM", mov=2), "Hay un coliseo donde los prisioneros pelean a muerte, el Killiseum. Igual que los fosos donde Doomsday deja a Steve Rogers como gladiador.", "coliseo", "gladiador"),
+        L(e_foto(56, chip_txt="LA TIERRA SALVAJE", mov=1), "Y hay reinos de todo tipo: la Tierra Salvaje con dinosaurios, las Greenlands del Rey Rojo, un mundo de mutantes, uno de zombis… Cada uno es un pedazo de un universo muerto.", "dinosaurios", "muerto"),
+        L(e_dos("wolverine_pie", "deadpool_saluda", "¿DÓNDE DESPIERTAN?", "rojo", chip_col=ORO), "Por eso es tan interesante dónde despiertan Wolverine, Deadpool y los demás en la película: cada uno podría vivir en un reino distinto.", "despiertan", "reino"),
+        L(e_comic("2016", "#1", "doom_blanco", "INFAMOUS IRON MAN"), "Y un dato que conecta todo: después de Secret Wars, en dos mil dieciséis, Doom se convirtió en Infamous Iron Man. Víctor von Doom con la armadura de Iron Man, tratando de ser un héroe.", "infamous", "héroe"),
+        L(e_dos("doom_mcu", "iron_alas", "DOOM + IRON MAN", "doom", chip_col=ORO), "O sea: en los cómics, Doom ya tomó el lugar de Tony Stark una vez. Y en el cine, tiene su cara. No puede ser casualidad.", "lugar", "casualidad"),
+    ]
     B["cap6"] = [
-        L(e_capitulo(7, "LAS TEORÍAS DE ANT-MAN", ROJ, "rojo"), "Capítulo siete. Las teorías de Ant-Man.", "ant-man"),
+        L(e_capitulo(8, "LAS TEORÍAS DE ANT-MAN", ROJ, "rojo"), "Capítulo ocho. Las teorías de Ant-Man.", "ant-man"),
         L(e_ff("antman_scott", "SCOTT LANG", 9, 1), "La muerte de Ant-Man fue el momento más triste de la película. Pero en internet hay una teoría que se volvió viral el diecinueve de diciembre.", "triste", "viral"),
         L(e_receta(), "Al principio de la película, antes de salir, Scott toma cuatro viales de partículas Pym. Y en la llamada, le dice a Cassie que cuatro huevos nunca son demasiados.", "cuatro", "huevos"),
         L(e_foto(48, chip_txt="LA RECETA ERA UN CÓDIGO", mov=2), "Los fans creen que la receta del bizcocho era un mensaje en clave: ponte el traje, junta a tus amigos, y actúa rápido, sin perder tiempo.", "clave", "rápido"),
@@ -404,14 +416,14 @@ def bloques():
         L(e_impacto("SIN CUERPO\nNO HAY MUERTE", ORO, "rojo", fig="antman_agacha"), "Y la regla de oro de los cómics: si no ves el cuerpo, no está muerto. Y en el reino cuántico, los cuerpos son… muy pequeños.", "cuerpo", "pequeños"),
         L(e_grupo(["antman_scott", "capmarvel_pie", "spidey_salta"], "¿JÓVENES VENGADORES?", "rojo", ROJ), "Y eso abriría la puerta a los Jóvenes Vengadores en Secret Wars: Cassie, Kate, Kamala… la nueva generación.", "jóvenes", "generación"),
         L(e_pregunta("¿TE LA\nCREES?", "antman_agacha", "rojo", ROJ), "¿El problema? Si Scott sobrevive, su sacrificio pierde fuerza. Y Marvel ya lo hizo con el reino cuántico en Endgame. ¿Tú te la crees?", "sacrificio", "crees"),
-        L(e_capitulo(8, "¿THOR MURIÓ DE VERDAD?", (120, 200, 255), "azul"), "Capítulo ocho. ¿Thor murió de verdad?", "thor"),
+        L(e_capitulo(9, "¿THOR MURIÓ DE VERDAD?", (120, 200, 255), "azul"), "Capítulo nueve. ¿Thor murió de verdad?", "thor"),
         L(e_ff("thor_grito", "UNA EJECUCIÓN", 35, 2), "La muerte de Thor fue rapidísima: casi no hubo tiempo de procesarla. Y por eso muchos fans no se la creen.", "rapidísima", "creen"),
         L(e_foto(6, chip_txt="VALHALLA", mov=3), "Teoría uno: Valhalla. Los asgardianos que mueren van allí, donde ya están Odín, Loki y Jane Foster. Y Odín ya le dio poderes a Thor desde el más allá.", "valhalla", "más allá"),
         L(e_teoria(4, "RUNE KING\nTHOR", "thor_rayos"), "Teoría dos: el Rey de las Runas. En los cómics, Thor se sacrifica en Yggdrasil y regresa como Rune King Thor, uno de los seres más poderosos de Marvel. Y la película tiene todas las piezas: la Fuerza Odín y el árbol.", "runas", "árbol"),
         L(e_cifra(3, "VECES", "doom_magia", "mistico", (170, 255, 60), "LOKI MURIÓ EN LOS CÓMICS"), "Y en Marvel la muerte casi nunca es definitiva: solo en el cine, Loki ya murió tres veces.", "muerte", "tres"),
     ]
     B["cap8"] = [
-        L(e_capitulo(9, "¿DÓNDE ESTÁN LOS DEMÁS?", (255, 140, 60), "mistico"), "Capítulo nueve. ¿Dónde están los Guardianes de la Galaxia… y los demás?", "guardianes"),
+        L(e_capitulo(10, "¿DÓNDE ESTÁN LOS DEMÁS?", (255, 140, 60), "mistico"), "Capítulo diez. ¿Dónde están los Guardianes de la Galaxia… y los demás?", "guardianes"),
         L(e_ff("guardianes_vol3", "LOS GUARDIANES", 27, 1), "En la película más grande del multiverso no aparece ni un solo Guardián de la Galaxia. Ni Star-Lord, ni Rocket, ni Groot.", "guardianes", "groot"),
         L(e_impacto("MARVEL NO LO\nHA EXPLICADO", ROJ, "rojo", fig="guardianes_grupo"), "Y lo importante: Marvel no ha explicado por qué. Ni los Russo ni Kevin Feige lo han dicho.", "explicado", "feige"),
         L(e_foto(42, chip_txt="EL FINAL DE VOL. 3", mov=2), "Lo que sí sabemos: al final de Guardianes Volumen tres, el equipo se separó. Rocket lidera un equipo nuevo, y Quill volvió a la Tierra con su abuelo.", "separó", "abuelo"),
@@ -428,7 +440,7 @@ def bloques():
         L(e_narrador(), "Y ahora sí: el error más grande de toda la película. El que no tiene ninguna explicación.", "grande", "explicación"),
     ]
     B["cap9"] = [
-        L(e_capitulo(11, "EL ERROR MÁS GRANDE", ORO, "doom"), "Capítulo once. El error más grande.", "grande"),
+        L(e_capitulo(12, "EL ERROR MÁS GRANDE", ORO, "doom"), "Capítulo doce. El error más grande.", "grande"),
         L(e_mascara(), "Doom es Robert Downey Junior. Tiene la cara de Tony Stark. Thor se la ve, lo llama Tony, y Doom le responde que ha matado a miles de versiones de Stark.", "downey", "miles"),
         L(e_pregunta("¿POR QUÉ TIENE\nLA CARA DE TONY?", "doom_mcu", "doom", VER), "Pero la película nunca explica por qué Doom tiene la cara de Tony. Nunca. ¿Es una versión de Stark de otro universo? Nada. Se queda en el aire.", "cara", "aire"),
         L(e_dos("doom_emperador", "iron_tony", "DOS DOWNEY EN UN MUNDO", "doom", vs=True), "Y lo peor: en la escena de la cápsula, llega otro Tony. Ya tenemos a dos Robert Downey en el mismo mundo. Uno es dios. El otro es Tony. Y nadie sabe por qué se parecen.", "dos", "dios"),
@@ -438,7 +450,7 @@ def bloques():
         L(e_teoria(6, "EL ÚLTIMO STARK\nVIENE A ACABARLO", "iron_alas"), "Y la otra: el Tony que llega en la cápsula es el único que puede vencerlo, porque es el único que lo conoce por dentro. Lo veremos en Secret Wars.", "cápsula", "secret"),
     ]
     B["cap10"] = [
-        L(e_capitulo(13, "TAQUILLA HISTÓRICA", ORO, "doom"), "Capítulo trece. Una taquilla histórica.", "taquilla"),
+        L(e_capitulo(15, "TAQUILLA HISTÓRICA", ORO, "doom"), "Capítulo quince. Una taquilla histórica.", "taquilla"),
         L(e_cifra(180, "MILLONES", "doom_mcu", "doom", ORO, "PRIMER DÍA · EE. UU."), "A pesar de las críticas, Doomsday hizo ciento ochenta millones de dólares en su primer día en Estados Unidos. Récord absoluto.", "ciento ochenta", "récord"),
         L(e_cifra(365, "MILLONES", "doom_emperador", "doom", VER, "FIN DE SEMANA · RÉCORD"), "Y trescientos sesenta y cinco millones en su primer fin de semana. El mejor estreno de la historia en Estados Unidos, por encima de Spider-Man Brand New Day.", "trescientos", "historia"),
         L(e_cifra(975, "MILLONES", "thor_rayos", "azul", AZ, "EN TODO EL MUNDO"), "En todo el mundo, novecientos setenta y cinco millones en un solo fin de semana. El segundo mejor estreno global de la historia.", "novecientos", "global"),
@@ -446,7 +458,7 @@ def bloques():
         L(e_dos("doom_magia", "thor_grito", "CRÍTICA VS PÚBLICO", "rojo", vs=True), "Pero la crítica fue dura. Muchos críticos la destrozaron, mientras que el público le dio un ochenta y cuatro por ciento de aprobación.", "crítica", "ochenta"),
     ]
     B["muertes"] = [
-        L(e_capitulo(4, "QUIÉN MURIÓ Y QUIÉN NO", ROJ, "rojo"), "Antes de los errores, aclaremos algo que confunde a todo el mundo: quién murió de verdad… y quién solo desapareció.", "murió", "desapareció"),
+        L(e_capitulo(5, "QUIÉN MURIÓ Y QUIÉN NO", ROJ, "rojo"), "Antes de los errores, aclaremos algo que confunde a todo el mundo: quién murió de verdad… y quién solo desapareció.", "murió", "desapareció"),
         L(e_grupo(["thor_grito", "antman_salta"], "MUERTOS CONFIRMADOS", "rojo", ROJ), "Muertos confirmados: Thor, ejecutado por Doom. Ant-Man, dentro del cañón. Y Loki, con el corazón del árbol arrancado.", "thor", "loki"),
         L(e_dos("ciclope_rayo", "nightcrawler_salta", "LOS X-MEN CAEN", "mistico", chip_col=ORO), "Cíclope se queda atrás y suelta todo su poder contra los Centinelas para que los demás escapen. Veintiséis años después de su primera película, James Marsden tiene su gran final. Y Rondador Nocturno muere apuñalado, sin encontrar a Mística.", "cíclope", "rondador"),
         L(e_ff("spidey_sentado", "SPIDER-MAN DE TOBEY", 41, 2), "El Spider-Man de Tobey Maguire muere cuando su Tierra explota. Y Mobius, junto a casi toda la TVA, muere fuera de pantalla por orden de Doom.", "tobey", "mobius"),
@@ -457,7 +469,7 @@ def bloques():
         L(e_ff("doom_emperador", "LA COLECCIÓN DE DOOM", 47, 2), "Y los que Doom guardó en su colección, como Wolverine y Deadpool, despiertan en Battleworld con vidas nuevas. No están muertos: están reescritos.", "colección", "reescritos"),
     ]
     B["huevos"] = [
-        L(e_capitulo(10, "EASTER EGGS QUE TE PERDISTE", ROSA, "mistico"), "Capítulo diez. Los easter eggs que seguro te perdiste.", "easter"),
+        L(e_capitulo(11, "EASTER EGGS QUE TE PERDISTE", ROSA, "mistico"), "Capítulo once. Los easter eggs que seguro te perdiste.", "easter"),
         L(e_ff("doom_brazos", "EL CASCO DE KANG", 23, 2), "Uno: cuando Reed visita a Doom en Latveria, en el salón del trono hay un casco de Kang roto, sobre un pedestal. Nadie dice su nombre, pero el mensaje es claro.", "kang", "roto"),
         L(e_impacto("KANG ERA EL\nPLAN ORIGINAL", (180, 80, 255), "mistico", fig="doom_magia"), "Y tiene sentido: Kang iba a ser el gran villano de esta saga. Marvel cambió de rumbo después de despedir a Jonathan Majors.", "kang", "villano"),
         L(e_fig("doom_magia", "KHONSHU Y EL DARKHOLD", "doom"), "En ese mismo salón hay un báculo roto que parece el de Khonshu, el dios de Moon Knight. Y un libro abierto que recuerda al Darkhold, el libro maldito de Wanda.", "khonshu", "darkhold"),
@@ -473,8 +485,22 @@ def bloques():
         L(e_ff("antman_scott", "SUPER AMIGOS", 8, 2), "Scott habla de los aspirantes a súper amigos de Cassie, un guiño a los Jóvenes Vengadores. Y le muestra su libro de memorias, el de Quantumania.", "amigos", "memorias"),
         L(e_fig("thor_rayos", "PRIMERA VEZ CONFIRMADA", "azul"), "Y un dato para los fans: los fans sospechaban que Thor ya había usado la Fuerza Odín, pero Doomsday es la primera vez que se confirma en pantalla.", "odín", "confirma"),
     ]
+    B["top10"] = [
+        L(e_capitulo(14, "10 COSAS SIN SENTIDO", ROJ, "rojo"), "Y antes de la taquilla, un repaso rápido, a toda velocidad: las diez cosas que no tienen ningún sentido en Doomsday.", "diez", "sentido"),
+        L(e_error(10, "UN CELULAR\nMULTIVERSAL", "antman_scott"), "Número diez. Scott le habla por celular a su hija, que está en otro universo. Los demás necesitan una nave para comunicarse. ¿Qué plan de datos tiene Ant-Man?", "celular", "datos"),
+        L(e_error(9, "SOBREVIVEN A\nUN PLANETA", "deadpool_saluda"), "Número nueve. Un planeta explota con Deadpool y Wolverine encima… y después aparecen enteritos en la colección de Doom. ¿Los sacó antes? Nadie lo mostró.", "planeta", "colección"),
+        L(e_error(8, "MIL AÑOS EN\nUN ÁRBOL NUEVO", "thor_hacha"), "Número ocho. Thor dice que visitó el árbol del multiverso hace mil años. Pero ese árbol nació al final de la serie de Loki. ¿Qué visitó entonces? ¿El terreno?", "árbol", "terreno"),
+        L(e_error(7, "EL MARTILLO SE\nENTERÓ TARDE", "steve_mjolnir2"), "Número siete. Steve usa el martillo de Thor… hasta que deja de ser digno. La razón, según Doom: se fue con Peggy. ¡Pero eso pasó años antes! ¿Al martillo le avisaron tarde?", "martillo", "tarde"),
+        L(e_error(6, "LA BRUJA\nDISFRAZADA", "doom_magia"), "Número seis. Una bruja de Doom se disfraza de Mobius para engañar a Steve… y le cuenta dónde está la copia de seguridad del universo. ¿Es espía o soporte técnico?", "bruja", "soporte"),
+        L(e_error(5, "¿QUÉ\nEXPERIMENTO?", "doom_mcu"), "Número cinco. Doom culpa a Steve por la muerte de su familia, porque su llegada arruinó un experimento. ¿Cuál experimento? No se sabe. ¿Por qué estaba su hijo ahí? Tampoco. ¿La prueba? La palabra del villano.", "experimento", "villano"),
+        L(e_error(4, "UN ÁLBUM DE\nFIGURITAS", "hulk_brazos"), "Número cuatro. ¿Cómo atrapó Doom a Hulk? Te lo cuentan en el reestreno de Endgame. ¿Y a Strange? En el de Spider-Man. ¿Y a la Capitana Marvel? En ninguna parte. Más que una trama, parece un álbum de figuritas.", "hulk", "álbum"),
+        L(e_error(3, "EL SEÑOR\nDE LA BANCA", "cap_avengers"), "Número tres. En Endgame, un Steve anciano le entrega el escudo a Sam. Ahora resulta que se mudó a otro universo y termina joven, de gladiador de Doom. Entonces, ¿quién era el señor de la banca?", "banca", "gladiador"),
+        L(e_error(2, "¿Y LOS DEMÁS\nPLANETAS?", "guardianes_vol3"), "Número dos. Antes, en una incursión chocaban universos enteros. Ahora solo chocan las Tierras. ¿Y los demás planetas? ¿Y los Guardianes de la Galaxia? ¿Nadie les avisó? Este iba a ser el número uno… hasta que recordé el siguiente.", "planetas", "guardianes"),
+        L(e_error(1, "LO MÁS IMPORTANTE\nPASA FUERA", "doom_brazos"), "Número uno. Loki sostiene todo el multiverso, y Doom lo mata y le arranca el corazón. ¿Cómo supo dónde estaba? ¿Cómo llegó? ¿Cómo lo venció? Fuera de cámara. Lo más importante de la película… no está en la película.", "loki", "cámara"),
+        L(e_pregunta("¿DOS ENTRADAS PARA\nUNA SOLA PELÍCULA?", "doom_emperador", "doom", VER), "Y antes de que alguien diga que todo esto lo van a explicar en Secret Wars: ¿desde cuándo hay que comprar dos entradas para entender una sola película? Dime en los comentarios cuál de estas diez tiene una explicación que se me escapa.", "entradas", "comentarios"),
+    ]
     B["detras"] = [
-        L(e_capitulo(12, "DETRÁS DE CÁMARAS", ORO, "doom"), "Capítulo doce. Detrás de cámaras.", "cámaras"),
+        L(e_capitulo(13, "DETRÁS DE CÁMARAS", ORO, "doom"), "Capítulo trece. Detrás de cámaras.", "cámaras"),
         L(e_foto(13, chip_txt="REINO UNIDO · ABRIL 2025", mov=1), "El rodaje empezó en el Reino Unido en abril de dos mil veinticinco. Los Russo lo anunciaron con una foto de una silla… con un guiño a Doom.", "rodaje", "silla"),
         L(e_dos("doom_mcu", "cap_avengers", "DOS PELÍCULAS SEGUIDAS", "doom", chip_col=ORO), "Doomsday y Secret Wars se rodaron una detrás de la otra, en Londres, para ahorrar tiempo. Los Russo dijeron que la historia sería un reto para el público.", "londres", "reto"),
         L(e_foto(31, chip_txt="WINDSOR GREAT PARK", mov=2), "Parte se filmó en Windsor Great Park, donde reconstruyeron la casa de Steve y Peggy de Endgame. Según la prensa británica, Marvel pagó millones por usar ese parque.", "windsor", "millones"),
@@ -483,7 +509,7 @@ def bloques():
         L(e_cifra(563, "MILLONES", "steve_mjolnir", "rojo", ROJ, "VISTAS DEL TRÁILER EN 24 H"), "Y el tráiler final tuvo quinientos sesenta y tres millones de vistas en veinticuatro horas.", "quinientos", "horas"),
     ]
     B["secret"] = [
-        L(e_capitulo(14, "LO QUE VIENE EN SECRET WARS", VERDE, "doom"), "Capítulo catorce. Lo que viene en Secret Wars.", "secret"),
+        L(e_capitulo(16, "LO QUE VIENE EN SECRET WARS", VERDE, "doom"), "Capítulo dieciséis. Lo que viene en Secret Wars.", "secret"),
         L(e_impacto("17 DIC\n2027", VERDE, "doom", fig="doom_emperador"), "Avengers Secret Wars llega el diecisiete de diciembre de dos mil veintisiete. Un año exacto para armar todas las teorías.", "diecisiete", "teorías"),
         L(e_dos("iron_tony", "doom_emperador", "STARK CONTRA DOOM", "doom", vs=True), "Uno: el Tony de la cápsula contra el Dios Emperador. La pelea que nos prometieron cuando Downey volvió.", "tony", "emperador"),
         L(e_ff("steve_mjolnir", "NOMAD EN LA ARENA", 45, 3), "Dos: Steve, el único que recuerda todo, peleando en los fosos de Battleworld. Él es la chispa de la rebelión.", "steve", "rebelión"),
@@ -506,7 +532,7 @@ def bloques():
         L(e_mascara(), "Y número uno: la máscara de Doom cayendo al suelo. Thor ve la cara de Tony… y todo el cine se queda en silencio.", "uno", "silencio"),
     ]
     B["cierre"] = [
-        L(e_capitulo(15, "MI OPINIÓN", VERDE, "doom"), "Y para terminar: mi opinión.", "opinión"),
+        L(e_capitulo(17, "MI OPINIÓN", VERDE, "doom"), "Y para terminar: mi opinión.", "opinión"),
         L(e_narrador(), "Doomsday tiene momentos enormes: Thor con la Fuerza Odín, Steve de vuelta, la máscara cayendo, y un villano que gana de verdad.", "enormes", "gana"),
         L(e_ff("doom_emperador", "UN VILLANO QUE GANA", 59, 1), "Downey como Doom es de lo mejor de la película. Frío, triste y aterrador.", "downey", "aterrador"),
         L(e_pregunta("PERO TIENE\nAGUJEROS", "steve_mjolnir", "rojo", ROJ), "Pero tiene agujeros por todas partes. Y muchos se los deja a Secret Wars para que los arregle.", "agujeros", "secret"),
@@ -516,7 +542,7 @@ def bloques():
     ]
     return B
 
-ORDEN = ("intro", "antes", "cap1", "cap2", "cap3", "muertes", "cap4", "cap5", "cap6", "cap8", "huevos", "cap9", "detras", "cap10", "secret", "momentos", "cierre")
+ORDEN = ("intro", "antes", "cap1", "cap2", "cap3", "reinos", "muertes", "cap4", "cap5", "cap6", "cap8", "huevos", "cap9", "detras", "top10", "cap10", "secret", "momentos", "cierre")
 
 FOTO_AMB = {1: "cosmos+viento", 2: "magia", 3: "explosion+fuego", 4: "viento+trueno", 5: "magia+cosmos", 6: "magia+campanas", 7: "cosmos+magia",
             8: None, 9: "maquina+tension", 10: None, 11: "multitud", 12: None, 21: "explosion+cosmos", 22: "explosion+cosmos", 23: "magia", 24: "tormenta",
