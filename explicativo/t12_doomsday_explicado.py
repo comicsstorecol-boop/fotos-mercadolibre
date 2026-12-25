@@ -35,6 +35,9 @@ def preparar_fondos():
         if src and not os.path.exists(dst) and not os.path.exists(dst[:-4] + ".png"): shutil.copy(src, dst)
 preparar_fondos()
 
+import lib as _lib, teoria_figuras as _TF
+if not _lib.HORIZONTAL:   # en vertical no hay clips del narrador (los cortos no lo usan)
+    _TF.narrador_escena = lambda *a, **k: (lambda t, d: _TF.cosmos(t, "doom"))
 import clima
 from t03_asi_nacio_doom import *
 from t03_asi_nacio_doom import _tramo, _lista, L, _foto
@@ -116,17 +119,42 @@ TF.COLOR_FIG.update({"redhulk": (255, 50, 40), "deadpool": (255, 40, 70), "peggy
 VER = VERDE; BLANCO = (235, 240, 255); ROJ = (255, 60, 70); AZ = (90, 170, 255); ROSA = (255, 90, 200)
 COLORES = (VERDE, ORO)
 
-PRON = dict(PRON)
+import motor as _M
+PRON = {k: v for k, v in dict(PRON).items() if k not in _M.PRON_BASE}   # los nombres en inglés de PRON_BASE no se pisan con versiones en español
 PRON.update({w.lower(): ("en", w) for w in ["Stark", "Tony", "Nomad", "Malice", "Madvillain", "Back", "Black", "All", "Caps", "Devil", "Dinosaur",
     "Kamala", "Khan", "Cassie", "Kate", "Bishop", "Pym", "Quill", "Star-Lord", "Rocket", "Groot", "Gamora", "Drax", "Mantis", "Nebula", "Gunn",
     "Pratt", "Brie", "Larson", "Cumberbatch", "Wong", "Holloway", "Wesley", "Ross", "Thunderbolt", "Rivals", "Infinity", "Vision", "Kirby",
     "Russo", "Mobius", "Walker", "John", "Moon", "Girl", "Hawkeye", "Daredevil", "Sylvie", "America", "Chavez", "Rune", "King", "Bifrost",
     "Odinforce", "Variety", "Reporter", "Hollywood", "Avengerz", "Thunderbolts", "Dunesday", "Wakanda", "Talokan", "Red", "Guardian",
     "Savage", "Land", "Greenlands", "Battleworld", "Herbie", "Encore", "VisionQuest", "Brand", "New", "Day", "Hugh", "Jackman", "Ryan", "Reynolds"]})
-PRON.update({"mf": ("es", "em ef"), "ac/dc": ("es", "ei ci di ci"), "yggdrasil": ("es", "ígdrasil"), "odín": ("es", "odín"), "valhalla": ("es", "valjala"),
-             "shuri": ("es", "shúri"), "namor": ("es", "namór"), "peggy": ("es", "pégui"), "sam": ("es", "sam"), "dune": ("en", "Dune")})
+PRON.update({w.lower(): ("en", w) for w in ["James", "Tobey", "Maguire", "Hulks", "Peggy", "Namor", "Johnny", "Ben", "Grimm", "Kirby", "Stan", "Lee", "Jack",
+    "Galactus", "Silver", "Surfer", "Black", "Panther", "Wolverine", "Hulk", "Thor", "Rogers", "Deadpool", "Magneto", "Logan", "Bucky", "Kang", "Majors", "Jonathan", "Malachi", "Valeria", "Mobius", "Gary", "Feige", "Kevin", "Jane", "Foster", "Hailee", "Steinfeld", "Iman", "Vellani", "Hiddleston", "Downey"]})
+PRON.update({"x-men": ("en", "X-Men"), "mf": ("es", "em ef"), "ac/dc": ("es", "ei ci di ci"), "yggdrasil": ("es", "ígdrasil"), "odín": ("es", "odín"), "valhalla": ("es", "valjala"),
+             "shuri": ("es", "shúri"), "sam": ("es", "sam"), "dune": ("en", "Dune")})
 
 # ---------------------------------------------------------------- escenas nuevas
+
+def e_impacto(txt, col=VERDE, pal="doom", sub=None, fig=None):
+    """Texto de impacto. Con figura: la figura entera y nítida a un lado (no fantasma detrás del texto)."""
+    def f(t, d):
+        c = cosmos(t, pal, velocidad=2); particulas(c, t, col, n=35); rayos_velocidad(c, t, col, .7)
+        tx, ty = W / 2, P(560, 470)
+        if fig:
+            mandala(c, P(W / 2, W * .73), P(1250, 560), P(420, 380), t, col, .35)
+            figura(c, fig, P(W / 2, W * .73), PISO, h_fit(fig, P(980, 820), P(W * .8, W * .42)), t, "der")
+            tx = P(W / 2, W * .31)
+        else:
+            mandala(c, W / 2, P(900, 470), P(460, 400), t, col, .35); ty = P(900, 470)
+        lineas = txt.split("\n"); sz = P(118, 112) if fig else P(130, 128)
+        for i, ln in enumerate(lineas):
+            k = eb(pr(t, .05 + i * .15, .4)); texto(c, ln, tx, ty + (i - (len(lineas) - 1) / 2) * sz * 1.25, int(sz * max(.05, k)), (255, 255, 255), glow_col=col, stroke=8)
+        if sub: chip(c, sub, tx, ty + P(330, 300), col, P(44, 44), eo(pr(t, .6, .4)))
+        flash(c, t, .2, col, 150); return shake(c, t, 16)
+    return S("impacto", f)
+
+if not HZ:   # en vertical no hay clips del narrador: esas escenas se quitan de los cortos
+    def e_narrador(*a, **k): return S("narrador", lambda t, d: cosmos(t, "doom"))
+
 def e_ff(fig, chip_txt=None, n=1, mov=1, lado="c", sacude=False):
     """Figura sobre fondo HD."""
     return e_foto(n, fig=fig, chip_txt=chip_txt, mov=mov, lado=lado, sacude=sacude)
@@ -134,7 +162,7 @@ def e_ff(fig, chip_txt=None, n=1, mov=1, lado="c", sacude=False):
 def e_cifra(valor, etiqueta, fig=None, pal="doom", col=ORO, chip_txt=None):
     def f(t, d):
         c = cosmos(t, pal)
-        if fig: figura(c, fig, P(W * .5, W * .2), PISO, P(700, 640), t, "izq", alpha=P(.5, 1.))
+        if fig: figura(c, fig, P(W * .5, W * .2), PISO, P(700, 640), t, "izq", alpha=1.)
         contador_futuros(c, t, P(W / 2, W * .6), P(950, 470), valor, col=col, etiqueta=etiqueta)
         if chip_txt: chip(c, chip_txt, P(W / 2, W * .6), P(1250, 700), col, P(42, 40), eo(pr(t, 1.2, .3)))
         particulas(c, t, col, n=25); return zoom(c, t, d, 1.0, 1.06)
@@ -144,19 +172,19 @@ def e_error(n, titulo, fig=None, col=ROJ):
     """Tarjeta de ERROR Nº n con sello y figura."""
     def f(t, d):
         c = cosmos(t, "rojo", velocidad=1.6)
-        if fig: figura(c, fig, P(W / 2, W * .74), PISO, P(820, 700), t, "der", alpha=P(.55, 1.), reflejo=False)
+        if fig: figura(c, fig, P(W / 2, W * .74), PISO, P(820, 700), t, "der", alpha=1., reflejo=False)
         texto(c, f"ERROR Nº {n}", P(W / 2, W * .36), P(720, 380), P(120, 120), (255, 255, 255), alpha=eo(pr(t, .05, .25)), glow_col=col, stroke=8)
         for i, li in enumerate(titulo.split("\n")):
             texto(c, li, P(W / 2, W * .36), P(880, 520) + i * P(84, 78), P(66, 62), col, alpha=eo(pr(t, .35 + i * .12, .3)))
         k = eb(pr(t, .7, .35))
-        if k > 0: chip(c, "NO CUADRA", P(W / 2, W * .36), P(1150, 760), ROJ, P(44, 40), k, (40, 6, 10))
+        if k > 0: chip(c, "NO CUADRA", P(W / 2, W * .36), P(560, 760), ROJ, P(44, 40), k, (40, 6, 10))
         flash(c, t, .14, col); return shake(c, t, 16, .35)
     return S("error", f)
 
 def e_teoria(n, titulo, fig=None, col=ROSA):
     def f(t, d):
         c = cosmos(t, "mistico", velocidad=1.4); mandala(c, P(W / 2, W * .74), P(950, 520), P(420, 360), t, col, .45)
-        if fig: figura(c, fig, P(W / 2, W * .74), PISO, P(820, 720), t, "sube", alpha=P(.6, 1.))
+        if fig: figura(c, fig, P(W / 2, W * .74), PISO, P(820, 720), t, "sube", alpha=1.)
         texto(c, f"TEORÍA {n}", P(W / 2, W * .35), P(720, 380), P(110, 110), (255, 255, 255), alpha=eo(pr(t, .05, .3)), glow_col=col)
         for i, li in enumerate(titulo.split("\n")):
             texto(c, li, P(W / 2, W * .35), P(880, 520) + i * P(84, 78), P(64, 60), col, alpha=eo(pr(t, .35 + i * .12, .3)))
@@ -167,12 +195,12 @@ def e_pregunta(txt, fig=None, pal="mistico", col=ORO):
     """Pregunta grande con signos que flotan y la figura a un lado."""
     def f(t, d):
         c = cosmos(t, pal)
-        if fig: figura(c, fig, P(W / 2, W * .25), PISO, P(820, 760), t, "izq", alpha=P(.5, 1.))
+        if fig: figura(c, fig, P(W / 2, W * .25), PISO, P(820, 760), t, "izq", alpha=1.)
         for i in range(6):
-            a = .6 * eo(pr(t, .1 + i * .1, .4)); x = P(W * (.15 + i * .14), W * (.5 + i * .08)); y = P(500, 220) + math.sin(t * 2 + i) * 30
+            a = .6 * eo(pr(t, .1 + i * .1, .4)); x = P(W * (.15 + i * .14), W * (.5 + i * .08)); y = P(300, 220) + math.sin(t * 2 + i) * 30
             texto(c, "?", x, y, P(110, 90), col, alpha=a, glow_col=col)
         for i, li in enumerate(txt.split("\n")):
-            texto(c, li, P(W / 2, W * .64), P(900, 470) + i * P(90, 84), P(72, 66), (255, 255, 255), alpha=eo(pr(t, .2 + i * .15, .3)), glow_col=col)
+            texto(c, li, P(W / 2, W * .64), P(470, 470) + i * P(90, 84), P(72, 66), (255, 255, 255), alpha=eo(pr(t, .2 + i * .15, .3)), glow_col=col)
         return zoom(c, t, d, 1.0, 1.06)
     return S("pregunta", f)
 
@@ -205,7 +233,7 @@ def e_cuatro():
 
 def e_estrellas_x(titulo, nota):
     def f(t, d):
-        c = cosmos(t, "doom"); figura(c, "doom_emperador", P(W / 2, W * .8), PISO, P(560, 680), t, "der", alpha=P(.35, 1), reflejo=False)
+        c = cosmos(t, "doom"); figura(c, "doom_emperador", P(W / 2, W * .8), PISO, P(560, 680), t, "der", alpha=1., reflejo=False)
         texto(c, titulo, P(W / 2, W * .4), P(620, 300), P(64, 64), (255, 255, 255), glow_col=VER)
         estrellas(c, t, int(nota), P(W / 2, W * .4), P(900, 520))
         texto(c, f"{str(nota).replace('.', ',')} / 5", P(W / 2, W * .4), P(1120, 700), P(90, 84), ORO, alpha=eo(pr(t, 1.5, .3)), glow_col=ORO)
@@ -311,7 +339,7 @@ def bloques():
         L(e_dos("cosa_pelea", "antorcha_vuela", "EL MURO Y EL SOL", "rojo", chip_col=ORO), "En el cómic, Ben Grimm se convierte en un muro gigante que protege el reino. Y Johnny Storm se convierte… en el sol de Battleworld.", "muro", "sol"),
         L(e_foto(43, chip_txt="SIN RECUERDOS", mov=2), "En la película, los héroes despiertan en Battleworld sin memoria, con vidas nuevas que Doom escribió para ellos.", "memoria", "nuevas"),
         L(e_ff("steve_mjolnir", "STEVE = NOMAD", 11, 1), "Menos uno: Steve Rogers. Doom quiere que recuerde todo. Su castigo es pelear como gladiador en los fosos. Y se llama Nomad.", "nomad", "gladiador"),
-        L(e_comic("1974", "#180", "cap_endgame", "NOMAD"), "Nomad tiene historia: en los cómics de mil novecientos setenta y cuatro, Steve dejó de ser Capitán América y se hizo llamar Nomad, el hombre sin patria.", "nomad", "patria"),
+        L(e_comic("1974", "#180", "cap_corre", "NOMAD"), "Nomad tiene historia: en los cómics de mil novecientos setenta y cuatro, Steve dejó de ser Capitán América y se hizo llamar Nomad, el hombre sin patria.", "nomad", "patria"),
         L(e_dos("doom_emperador", "reed_brazo", "¿CÓMO TERMINA?", "doom", vs=True), "¿Y cómo termina en el cómic? El Hombre Molécula le pasa el poder de Doom a Reed Richards… y Reed reconstruye el multiverso.", "molécula", "reconstruye"),
         L(e_comic("2015", "#1", "doom_magia", "LOS BEYONDERS"), "¿Y de dónde sacó Doom el poder para rehacer la realidad? En el cómic, se lo roba a los Beyonders, los seres que estaban destruyendo el multiverso, con ayuda de Strange y del Hombre Molécula.", "beyonders", "molécula"),
         L(e_comic("2015", "#1", "redhulk_pie", "MOON GIRL"), "Y un dato extra sobre Devil Dinosaur: en los cómics modernos, es el compañero de Moon Girl, una niña genio. Si aparece el dinosaurio, Moon Girl podría venir detrás.", "moon", "genio"),
@@ -325,7 +353,7 @@ def bloques():
         L(e_dos("steve_mjolnir", "peggy_pie", "OTRO UNIVERSO", "azul", chip_col=AZ), "Pero Doomsday dice otra cosa: que Steve y Peggy no se quedaron en nuestro universo. Que se fueron al de los Cuatro Fantásticos. Y Steve está joven, con barba.", "otro", "joven"),
         L(e_pregunta("¿QUIÉN ES EL\nDEL BANCO?", "sam_escudo", "azul", AZ), "Entonces, si Steve se fue a otro universo, ¿quién envejeció en el nuestro? ¿Quién le dio el escudo a Sam?", "envejeció", "escudo"),
         L(e_dos("sam_escudo", "cap_corre", "UNA BROMA Y YA", "azul", chip_col=ORO), "La película lo resuelve con una broma: le dicen a Sam que el Steve que le dio el escudo era viejo… y que mire a este, que está guapísimo. Y ya.", "broma", "guapísimo"),
-        L(e_impacto("NI LOS\nCREADORES", ROJ, "rojo", fig="cap_endgame"), "Y no es nuevo: en dos mil diecinueve, los directores y los guionistas de Endgame ya se contradijeron sobre de dónde venía el Steve del banco.", "contradijeron", "banco"),
+        L(e_impacto("NI LOS\nCREADORES", ROJ, "rojo", fig="cap_corre"), "Y no es nuevo: en dos mil diecinueve, los directores y los guionistas de Endgame ya se contradijeron sobre de dónde venía el Steve del banco.", "contradijeron", "banco"),
         L(e_fig("cap_corre", "LA DEFENSA", "azul"), "Para ser justos, hay una forma de salvarlo: si el Steve del banco es otra versión, de otra rama del tiempo, todo encaja. Pero la película nunca lo dice en voz alta.", "justos", "versión"),
         L(e_error(2, "¿POR QUÉ LOKI\nAYUDÓ A STEVE?", "cap_corre"), "Y eso nos lleva al segundo problema: Loki.", "loki"),
         L(e_foto(5, chip_txt="LOKI LOS SALVÓ", mov=3), "Según la película, fue Loki quien salvó a Steve y a Peggy de la TVA, y los llevó al único universo donde ninguno de los dos existía.", "loki", "tva"),
@@ -386,7 +414,7 @@ def bloques():
         L(e_pregunta("¿LA SOLUCIÓN\nERA WALKER?", "sam_pie", "azul", AZ), "…y la solución termina saliendo de John Walker, el Agente de Estados Unidos. Shuri y Walker salvando el mundo casi de rebote.", "walker", "rebote"),
         L(e_error(13, "EL DOLOR DEL\nGUARDIÁN ROJO", "antman_scott"), "Y el Guardián Rojo, el padre de Yelena, se derrumba por la muerte de Ant-Man y se lo echa en cara a los Cuatro Fantásticos.", "guardián", "ant-man"),
         L(e_pregunta("¿SE CONOCÍAN\nDE ANTES?", "antman_agacha", "rojo", ROJ), "Pero el Guardián Rojo no conocía a Scott. Se vieron por primera vez unas horas antes. Es bonito que le duela, pero parece más una escena puesta para que nosotros lloremos.", "conocía", "lloremos"),
-        L(e_error(14, "STEVE TIENE\n126 AÑOS", "cap_endgame"), "Y uno de números: Peggy dice que Steve tiene ciento veintiséis años.", "ciento", "años"),
+        L(e_error(14, "STEVE TIENE\n126 AÑOS", "cap_corre"), "Y uno de números: Peggy dice que Steve tiene ciento veintiséis años.", "ciento", "años"),
         L(e_impacto("1918 → 117 AÑOS\n¿NO ERAN 126?", AZ, "azul", fig="cap_avengers"), "Steve nació en mil novecientos dieciocho. Endgame pasa en dos mil veintitrés, y después vivió doce años con Peggy. Haz la cuenta: no te da ciento veintiséis.", "dieciocho", "cuenta"),
         L(e_ff("xavier_silla", "¿QUÉ X-MEN SON?", 40, 2), "Y otra: ¿de qué línea de tiempo son estos X-Men? Mística aparece viva y con poderes… pero en X-Men La Batalla Final, esa versión de Mística perdió su mutación.", "mística", "mutación"),
         L(e_pregunta("¿QUÉ CAUSÓ LA\nPRIMERA INCURSIÓN?", "doom_magia", "rojo", ROJ), "Y la pregunta que nadie responde: ¿qué causó la incursión del principio, la de la cápsula de Stark? ¿Chocan universos o chocan planetas? La película mezcla las dos cosas.", "causó", "planetas"),
@@ -596,9 +624,41 @@ def guion_yt():
     re_ = [i for i, e in enumerate(esc) if e[0].__name__ == "narrador" and i > 1]
     return esc, re_
 
+
+# ---------------------------------------------------------------- versiones cortas (verticales nativas 1080x1920)
+def _sin_narr(esc): return [e for e in esc if e[0].__name__ != "narrador"]
+def _todo():
+    B = bloques(); esc = []
+    for k in ORDEN: esc += B[k]
+    return esc
+def _tr(esc, desde, hasta): return _sin_narr(_tramo(esc, desde, hasta))
+CTA_YT = "Esto es solo una parte. Mira Doomsday explicado completo, cuarenta minutos, en nuestro canal de YouTube. Comenta DOOM."
+def guion_corto(v):
+    esc = _todo()
+    G_ = {
+     "fb1": (L(e_impacto("LAS ESCENAS\nPOST CRÉDITOS", VERDE, "doom", fig="doom_emperador"), "Las escenas post créditos de Doomsday, explicadas.", "post"),
+             _tr(esc, "La primera llega justo después", "Y eso prepara algo enorme") + _tr(esc, "Después de todos los créditos, volvemos", "Y hubo una pista")),
+     "fb2": (L(e_impacto("¿ANT-MAN Y THOR\nSIGUEN VIVOS?", ROJ, "rojo", fig="antman_salta"), "¿Ant-Man y Thor siguen vivos? Las teorías que están explotando.", "vivos"),
+             _tr(esc, "La muerte de Ant-Man fue el momento", "Y en Marvel la muerte casi nunca")),
+     "fb3": (L(e_impacto("10 COSAS SIN\nSENTIDO", ROJ, "rojo", fig="doom_brazos"), "Diez cosas que no tienen ningún sentido en Doomsday.", "diez"),
+             _tr(esc, "Número diez. Scott le habla", "Número uno. Loki sostiene")),
+     "fb4": (L(e_impacto("¿DÓNDE ESTÁN LOS\nGUARDIANES?", ORO, "mistico", fig="guardianes_vol3"), "¿Dónde están los Guardianes de la Galaxia en Doomsday?", "guardianes"),
+             _tr(esc, "En la película más grande del multiverso", "Se acaba el mundo, se acaban todos")),
+     "tt1": (L(e_impacto("RED HULK\nSOBRE UN T-REX", ROJ, "rojo", fig="redhulk_salta"), "Un Hulk rojo montando un tiranosaurio. Te explico esa escena.", "tiranosaurio"),
+             _tr(esc, "Después de todos los créditos, volvemos", "En los cómics de Secret Wars de dos mil quince")),
+     "tt2": (L(e_impacto("IRON MAN\nVUELVE", ORO, "rojo", fig="iron_tony"), "Al final de Doomsday… vuelve Tony Stark.", "stark"),
+             _tr(esc, "La primera llega justo después", "Una de las teorías más fuertes")),
+     "tt3": (L(e_impacto("LA RECETA ERA\nUN CÓDIGO", ROJ, "rojo", fig="antman_scott"), "La receta de Ant-Man era un mensaje en clave.", "clave"),
+             _tr(esc, "Al principio de la película, antes de salir, Scott", "Y la regla de oro de los cómics")),
+     "tt4": (L(e_impacto("LA CARA\nDE DOOM", VERDE, "doom", fig="doom_mcu"), "¿Por qué Doom tiene la cara de Tony Stark?", "cara"),
+             _tr(esc, "Doom es Robert Downey Junior. Tiene la cara", "La teoría más popular: Doom es la versión")),
+    }
+    g, tramo = G_[v]; g[0].amb = "impacto+magia"
+    return preparar([g] + tramo + [L(e_cta_x(youtube=True), CTA_YT, "youtube", "doom")])
+
 if __name__ == "__main__":
     v = sys.argv[1]; out = sys.argv[2]
-    esc, re_ = guion_yt()
+    esc, re_ = guion_yt() if v == "yt" else (guion_corto(v), None)
     if os.environ.get("CONTAR"):
         n = sum(len(e[1].split()) for e in esc); print(v, len(esc), "escenas", n, "palabras ≈", round(n / 171, 1), "min"); sys.exit()
     if os.environ.get("HOJA"):
