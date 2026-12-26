@@ -22,6 +22,12 @@ PODER = {
     "wolverine": ("chispas", (255, 220, 60)), "spidey": ("chispas", (255, 60, 60)), "reed": ("ondas", (60, 210, 255)),
     "cosa": ("humo", (255, 150, 60)), "mistica": ("humo", (60, 170, 255)), "guardianes": ("chispas", (255, 150, 60)),
     "cap": ("energia", (90, 160, 255)), "sam": ("energia", (90, 160, 255)), "peggy": (None, None),
+    # Harry Potter (24-dic-2026)
+    "harry": ("chispas", (255, 200, 80)), "ron": ("chispas", (255, 140, 60)), "hermione": ("chispas", (255, 220, 140)),
+    "trio": ("chispas", (255, 200, 80)), "dumbledore": ("ondas", (200, 170, 255)), "mcgonagall": ("chispas", (80, 230, 140)),
+    "snape": ("humo", (90, 110, 130)), "voldemort": ("humo", (60, 255, 120)), "draco": ("humo", (90, 220, 140)),
+    "quirrell": ("humo", (150, 80, 220)), "hagrid": ("fuego", (255, 160, 60)), "ollivander": ("chispas", (255, 230, 170)),
+    "fluffy": ("humo", (120, 90, 70)), "hedwig": (None, None), "varita": ("chispas", (255, 230, 170)), "varitas": (None, None),
 }
 
 def poder_de(nombre):
