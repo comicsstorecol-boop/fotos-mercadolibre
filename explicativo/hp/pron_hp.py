@@ -1,5 +1,5 @@
 # Pronunciación Harry Potter (Fernando 25-dic-2026): TODO en español; inglés solo para personas reales (actores, equipo).
-ES = {"harry": "Jári", "potter": "Póter", "hogwarts": "Jóguarts", "gryffindor": "Grífindor", "slytherin": "Eslíderin",
+ES = {"harry": "Járri", "potter": "Póter", "hogwarts": "Jóguarts", "gryffindor": "Grífindor", "slytherin": "Eslíderin",
  "ravenclaw": "Réivenclo", "hufflepuff": "Jáflepaf", "draco": "Dráco", "malfoy": "Málfoi", "hbo": "ache be o",
  "weasley": "Uísli", "weasleys": "Uíslis", "granger": "Gréinyer", "hermione": "Jermáioni", "dumbledore": "Dámbeldor",
  "mcgonagall": "Mac Gónagal", "hagrid": "Jágrid", "snape": "Esnéip", "voldemort": "Vóldemort", "quirrell": "Kuírel",
