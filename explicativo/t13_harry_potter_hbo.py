@@ -568,13 +568,13 @@ def guion_corto(v):
      "fb4": (L(e_impacto("EASTER EGGS\nQUE NADIE VIO", MOR, "mistico", fig="mcgonagall_pie"), "Los detalles escondidos de Harry Potter que casi nadie vio.", "detalles"),
              _tr(esc, "Uno: antes de empezar, el logo", "Ocho: según las notas")),
      "tt1": (L(e_impacto("«SLYTHERIN\nNO»", VER, "doom", fig="harry_fuego"), "Harry pudo haber quedado en Slytherin. Te explico por qué no.", "slytherin"),
-             _tr(esc, "Ahora lo complejo: ¿cómo decide", "Y el Sombrero lo escuchó") + _tr(esc, "Y un dato que muchos no saben", "Y un dato que muchos no saben")),
+             _tr(esc, "Ahora lo complejo: ¿cómo decide", "Y el Sombrero lo escuchó") + _tr(esc, "Y un dato que muchos no saben", "Y Neville Longbottom")),
      "tt2": (L(e_impacto("VARITAS\nHERMANAS", (60, 255, 120), "doom", fig="voldemort_varita"), "La varita de Harry y la de Voldemort son hermanas.", "hermanas"),
-             _tr(esc, "Ahora, lo intermedio. La varita de Harry", "La serie ya lo confirmó")),
+             _tr(esc, "Ahora, lo intermedio. La varita de Harry", "¿Y Ron? Ron no compra")),
      "tt3": (L(e_impacto("LA ESCENA\nMÁS TRISTE", ROJ, "rojo", fig="harry_pie"), "La escena más triste de la nueva serie de Harry Potter no está en el libro.", "triste"),
-             _tr(esc, "Diez años después, Harry duerme", "Y aquí la serie hace algo que muchos") + _tr(esc, "Y aquí viene la escena más triste", "Busca a alguien, a quien sea") + _tr(esc, "Y número uno: Harry, solo", "Y número uno: Harry, solo")),
+             _tr(esc, "Diez años después, Harry duerme", "Y aquí la serie hace algo que muchos") + _tr(esc, "Y aquí viene la escena más triste", "Busca a alguien, a quien sea") + _tr(esc, "Y número uno: Harry, solo", "Y número uno: Harry, solo") + _tr(esc, "Medianoche. Harry cumple", "Es Hagrid. Le trae")),
      "tt4": (L(e_impacto("LA TELA DE\nMAGGIE SMITH", VER, "mistico", fig="mcgonagall_sombrero"), "El homenaje escondido a Maggie Smith en la serie de Harry Potter.", "maggie"),
-             _tr(esc, "Minerva McGonagall, subdirectora", "Minerva McGonagall, subdirectora") + _tr(esc, "Dos, el más bonito", "Tres: sus lentes son") + _tr(esc, "Transformaciones, con McGonagall", "Transformaciones, con McGonagall")),
+             _tr(esc, "Minerva McGonagall, subdirectora", "Minerva McGonagall, subdirectora") + _tr(esc, "Dos, el más bonito", "Cuatro: una camiseta") + _tr(esc, "Transformaciones, con McGonagall", "Transformaciones, con McGonagall")),
     }
     g, tramo = G_[v]; g[0].amb = "impacto+magia"
     return preparar([g] + tramo + [L(e_cta_x(youtube=True), CTA_YT, "youtube", "casa")])
