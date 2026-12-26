@@ -1,12 +1,19 @@
-EN = ["Harry","Potter","Hogwarts","Gryffindor","Slytherin","Ravenclaw","Hufflepuff","Dumbledore","Albus","McGonagall","Minerva",
- "Hagrid","Rubeus","Snape","Severus","Voldemort","Hermione","Granger","Ron","Weasley","Weasleys","Draco","Malfoy","Quirrell","Ollivander",
- "Ollivanders","Dursley","Dursleys","Vernon","Petunia","Dudley","Privet","Drive","Diagon","Alley","Gringotts","Hedwig","Fluffy","Fang",
- "Quidditch","Nimbus","Godric","Godric's","Hollow","Salazar","Rowena","Helga","Muggle","Muggles","Neville","Longbottom","Percy","Ginny",
- "Fawkes","Peeves","Flitwick","Sprout","Lily","James","Sirius","Black","Hedwig's","Theme","Leavesden","Mark","Mylod","Francesca","Gardiner",
- "Dominic","McLaughlin","Arabella","Stanton","Alastair","Stout","John","Lithgow","Nick","Frost","Janet","McTeer","Paapa","Essiedu",
- "Warwick","Davis","Maggie","Smith","Rowling","Heyman","Daniel","Radcliffe","Alan","Rickman","Succession","Warner","Bros","Chris","Columbus",
- "Rotten","Tomatoes","Metacritic","Guardian","Empire","Telegraph","Independent","Acufors","Steven","Weintraub","Collider","Casey","Bloys",
- "Alohomora","Wingardium","Leviosa","Expelliarmus","Lumos","Accio","Patronus","Horcrux","Horcruxes","Elder","Wand","Leaky","Cauldron","Hogsmeade","King's","Cross"]
-PRON = {w.lower(): ("en", w) for w in EN}
-PRON.update({"hbo": ("es", "ache be o"), "j.k.": ("en", "J. K."), "j. k.": ("en", "J. K."), "9¾": ("es", "nueve y tres cuartos"),
- "harry potter": ("en", "Harry Potter")})
+# Pronunciación Harry Potter (Fernando 25-dic-2026): TODO en español; inglés solo para personas reales (actores, equipo).
+ES = {"harry": "Jári", "potter": "Póter", "hogwarts": "Jóguarts", "gryffindor": "Grífindor", "slytherin": "Eslíderin",
+ "ravenclaw": "Réivenclo", "hufflepuff": "Jáflepaf", "draco": "Dráco", "malfoy": "Málfoi", "hbo": "ache be o",
+ "weasley": "Uísli", "weasleys": "Uíslis", "granger": "Gréinyer", "hermione": "Jermáioni", "dumbledore": "Dámbeldor",
+ "mcgonagall": "Mac Gónagal", "hagrid": "Jágrid", "snape": "Esnéip", "voldemort": "Vóldemort", "quirrell": "Kuírel",
+ "ollivander": "Olivánder", "ollivanders": "Olivánder", "dursley": "Dúrsli", "dursleys": "Dúrslis", "privet": "Prívet",
+ "drive": "Dráiv", "diagon": "Diágon", "gringotts": "Gríngots", "hedwig": "Jédvig", "fluffy": "Flófi", "fang": "Fang",
+ "quidditch": "Kuídich", "nimbus": "Nímbus", "muggle": "múgol", "muggles": "múgols", "godric": "Gódric",
+ "salazar": "Salazar", "rowena": "Rowena", "helga": "Helga", "neville": "Nével", "longbottom": "Lóngbotom",
+ "fawkes": "Foks", "peeves": "Pifs", "flitwick": "Flítuic", "sprout": "Espráut", "sirius": "Sírius", "albus": "Álbus",
+ "minerva": "Minerva", "severus": "Séverus", "rubeus": "Rúbeus", "vernon": "Vérnon", "petunia": "Petunia", "dudley": "Dádli",
+ "hogsmeade": "Jógsmid", "horcrux": "jórcrux", "horcruxes": "jórcruxes", "alohomora": "alojomora", "wingardium": "uingárdium",
+ "leviosa": "leviósa", "expelliarmus": "expeliármus", "lumos": "lúmos", "accio": "áccio", "acufors": "acúfors",
+ "king's": "Kings", "cross": "Cros", "j.k.": "jota ka", "rowling": "Róulin", "leavesden": "Lívsden"}
+EN = ["Mark","Mylod","Francesca","Gardiner","Dominic","McLaughlin","Arabella","Stanton","Alastair","Stout","John","Lithgow",
+ "Nick","Frost","Janet","McTeer","Paapa","Essiedu","Warwick","Davis","Maggie","Smith","Heyman","Daniel","Radcliffe","Alan","Rickman",
+ "Chris","Columbus","Steven","Weintraub","Casey","Bloys","Peter","Serafinowicz","Gracie","Cochrane","Sirine","Saba","Succession"]
+PRON = {k: ("es", v) for k, v in ES.items()}
+PRON.update({w.lower(): ("en", w) for w in EN})
