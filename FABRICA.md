@@ -139,3 +139,11 @@ Fórmula: pregunta gancho → dato real con contador → objeto cotidiano (dona 
 - BIBLIOTECA PERMANENTE: `biblioteca/figuras/marvel/` (84 figuras recortadas, nombre = personaje_pose, ver README) y `biblioteca/fondos/doomsday/dd_*.jpg` (32 fondos). Usar FIG_DIR=biblioteca/figuras/marvel en todos los videos Marvel.
 - `explicativo/poderes.py`: `poderes.activar()` le pone a cada figura su efecto según el personaje (Thor rayos, Doom humo verde, Doom blanco humo blanco, Wanda humo rojo, Antorcha fuego, Cíclope/Capitana Marvel energía, Sue burbuja, Strange/Gambito chispas…). También `explosion()` (mundos chocando) y `nave_cayendo()` (nave genérica sin logos). El halo `_glow_sprite` corregido (ya no se ve cuadrado).
 - `fondo_vivo` en t12: cámara con curva, desenfoque detrás de la figura, rayos de luz, polvo; explosión automática en fondos de Tierras chocando; humo en fondos de cápsula/cañón.
+
+## Biblioteca de figuras y fondos (actualizada 28-dic-2026)
+Todas las figuras son fotos de la tienda de Fernando, recortadas y con nombre de personaje; los fondos los genera él en ChatGPT.
+- `biblioteca/figuras/marvel/` (126): ver README.md (Doom, Thor, Iron Man, Cap, Hulks, 4F, X-Men, Spider-Man/Miles/Gwen, Venom, Thanos, Ultron, Apocalipsis, Sinister, Cráneo Rojo, Black Panther, She-Hulk, Black Bolt, Khonshu, Hyperion, Hombre Molécula, Capitán Britania, zombis, Knowhere…). Efectos por prefijo en `explicativo/poderes.py`.
+- `biblioteca/figuras/harrypotter/` (29) · `biblioteca/fondos/harrypotter/` (17)
+- `biblioteca/fondos/doomsday/` (32 dd_*) · `biblioteca/fondos/battleworld/` (23 bw_*)
+- `biblioteca/fuentes/UnifrakturMaguntia.ttf` (letra gótica, OFL) para mapas y títulos medievales.
+Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombre y se sube a la rama video-guerra-de-peludos.
