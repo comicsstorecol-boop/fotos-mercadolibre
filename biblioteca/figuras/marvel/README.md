@@ -6,3 +6,8 @@ sue=burbuja, strange/gambit/antman/deadpool/wolverine/spidey=chispas, xavier/ree
 Personajes: antman, antorcha (Johnny), cap (Steve con traje), steve (civil con Mjolnir), capmarvel, ciclope, cosa (Ben), cuatro (grupo 4F),
 deadpool, doom (mcu, magia, brazos, blanco, emperador), gambit, guardianes (grupo), hulk, iron (Tony), magneto, mistica, namor, talokan (guerrero),
 nightcrawler, peggy, redhulk, reed, sam (Capitán América), shangchi, spidey (sentado = traje Raimi), strange, sue, thor, wanda, wolverine, xavier.
+
+## Nuevas (28-dic-2026, Battleworld)
+apocalipsis_arma/_mano/_pie · britania_espada/_pie (Capitán Britania) · cap_endgame_pie, cap_infinity, cap_ultron · craneo_cubo/_pie (Cráneo Rojo) ·
+gwen_agacha/_salta (Spider-Gwen) · miles_pie/_venom · panther_garras/_lanza/_pie · shehulk_pie/_punos · sinister_capa/_pie/_puno ·
+thanos_espada/_mano/_pie · ultron_pie/_plata · venom_agacha/_lengua/_ruge

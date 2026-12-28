@@ -22,6 +22,11 @@ PODER = {
     "wolverine": ("chispas", (255, 220, 60)), "spidey": ("chispas", (255, 60, 60)), "reed": ("ondas", (60, 210, 255)),
     "cosa": ("humo", (255, 150, 60)), "mistica": ("humo", (60, 170, 255)), "guardianes": ("chispas", (255, 150, 60)),
     "cap": ("energia", (90, 160, 255)), "sam": ("energia", (90, 160, 255)), "peggy": (None, None),
+    # Battleworld (28-dic-2026)
+    "craneo": ("humo", (230, 40, 40)), "miles": ("energia", (90, 170, 255)), "venom": ("humo", (40, 40, 60)),
+    "apocalipsis": ("energia", (80, 140, 255)), "shehulk": ("humo", (90, 255, 120)), "panther": ("energia", (170, 110, 255)),
+    "sinister": ("humo", (220, 30, 60)), "ultron": ("energia", (255, 50, 50)), "thanos": ("energia", (255, 200, 60)),
+    "gwen": ("chispas", (255, 120, 220)), "britania": ("energia", (90, 140, 255)),
     # Harry Potter (24-dic-2026)
     "harry": ("chispas", (255, 200, 80)), "ron": ("chispas", (255, 140, 60)), "hermione": ("chispas", (255, 220, 140)),
     "trio": ("chispas", (255, 200, 80)), "dumbledore": ("ondas", (200, 170, 255)), "mcgonagall": ("chispas", (80, 230, 140)),
