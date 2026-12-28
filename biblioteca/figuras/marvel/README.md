@@ -11,3 +11,4 @@ nightcrawler, peggy, redhulk, reed, sam (Capitán América), shangchi, spidey (s
 apocalipsis_arma/_mano/_pie · britania_espada/_pie (Capitán Britania) · cap_endgame_pie, cap_infinity, cap_ultron · craneo_cubo/_pie (Cráneo Rojo) ·
 gwen_agacha/_salta (Spider-Gwen) · miles_pie/_venom · panther_garras/_lanza/_pie · shehulk_pie/_punos · sinister_capa/_pie/_puno ·
 thanos_espada/_mano/_pie · ultron_pie/_plata · venom_agacha/_lengua/_ruge
+zombis_grupo, zombi_cap/_hulk/_iron/_spidey/_wanda (Marvel Zombies) · blackbolt_pie/_mano
