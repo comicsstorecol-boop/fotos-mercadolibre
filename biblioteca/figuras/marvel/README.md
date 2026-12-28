@@ -12,3 +12,4 @@ apocalipsis_arma/_mano/_pie · britania_espada/_pie (Capitán Britania) · cap_e
 gwen_agacha/_salta (Spider-Gwen) · miles_pie/_venom · panther_garras/_lanza/_pie · shehulk_pie/_punos · sinister_capa/_pie/_puno ·
 thanos_espada/_mano/_pie · ultron_pie/_plata · venom_agacha/_lengua/_ruge
 zombis_grupo, zombi_cap/_hulk/_iron/_spidey/_wanda (Marvel Zombies) · blackbolt_pie/_mano
+khonshu_baston/_brazos/_lanza · molecula_pie (Hombre Molécula) · hyperion_pie · knowhere_cabeza (de bw_espacio)
