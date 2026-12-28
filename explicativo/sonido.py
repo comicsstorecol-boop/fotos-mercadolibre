@@ -96,6 +96,16 @@ def ambiente(nombre, dur, SR):
             t2 = np.arange(k) / SR; ru = _lp(_ruido(k, j), .02) * 5 * np.exp(-t2 * 1.3) * (1 + .5 * np.sin(2 * np.pi * 3 * t2))
             cr = _ruido(k, j + 1) * np.exp(-t2 * 25) * .8
             z[j:j + k] += ru + cr
+    elif nombre in ("espacio", "espacio_terror"):
+        # zumbido grave del vacío + chirrido disonante + latido lento + "respiración" que sube (terror cósmico)
+        dron = _lp(_saw(41, tt) + _saw(41.6, tt) + .6 * _saw(61.7, tt), .008) * 1.1 * (.75 + .25 * np.sin(2 * np.pi * .09 * tt))
+        chir = (np.sin(2 * np.pi * 1975 * tt + 3 * np.sin(2 * np.pi * .3 * tt)) + np.sin(2 * np.pi * 2093 * tt)) * .018 * (.5 + .5 * np.sin(2 * np.pi * .13 * tt + 2))
+        aire = _lp(_ruido(n, seed), .012) * 1.4 * (.6 + .4 * np.sin(2 * np.pi * .05 * tt))
+        z = dron + chir + aire
+        for j0 in np.arange(1.2, dur, 2.4):   # latido lub-dub
+            for s_, v_ in ((0, .9), (.28, .6)):
+                j = int((j0 + s_) * SR); k = min(n - j, int(.35 * SR))
+                if k > 0: t2 = np.arange(k) / SR; z[j:j + k] += np.sin(2 * np.pi * np.cumsum(48 + 30 * np.exp(-t2 * 25)) / SR) * np.exp(-t2 * 11) * v_ * .8
     elif nombre == "magia":
         brillo = sum(np.sin(2 * np.pi * f * tt + p) * (.5 + .5 * np.sin(2 * np.pi * r * tt)) for f, p, r in ((880, 0, .7), (1318.5, 1, .9), (1760, 2, 1.3))) * .06
         hum = np.sin(2 * np.pi * 110 * tt) * .12 * (.6 + .4 * np.sin(2 * np.pi * .5 * tt)) + _lp(_ruido(n, seed), .05) * .4
