@@ -74,6 +74,9 @@ Todo se pide con `dibuja(escena,t,d,opciones)`; ejemplo completo en `plan_mundos
 Velocidad en cualquiera: `ant` + `mb` (desenfoque de movimiento), `fov` que se abre al acelerar, temblor pequeño de cámara, `est` (largo de las estelas).
 Letras de edificios: `le` .215 con `lz` a 70 m de la cámara; más grande, los edificios de los lados tapan la primera letra.
 
+### Historia con figuras (ejemplos/iron_armor_wars, 31-dic-2026)
+Plantilla completa de short con fotos de figuras + fondos + 3D: `figura` plana con contraluz y reflejo, propulsores, repulsor contra escudo, holograma que se roba y se copia, elenco 3D con transparencia (`elenco.js`: ladron, trato, guardia que se apaga, rival, grupo, huye), mar para vuelo rasante (`mar.js`), fuego que sale de una silueta, explosión, escaneo de armadura vacía, barra que baja toda la historia y pantalla partida. Leer su LEEME.md.
+
 ### Pantalla (vivo/pro.py)
 `contador` · `comentario` · `tachado` · `paso` · `llamado` · `vaho` · `color` (cine, terror, noche_neon, recuerdo, heroico, hielo, veneno) · `desenfoque` · `piso_mojado` (aplicar al FONDO antes de pegar la figura) · `contacto` · `cortina` · `etiqueta` · `lista` · `estado` (rec, pausa, atrás) · `barra_comentario` · `onda` · `ranuras` (casillas vacías que se llenan) · `subtitulo` (palabra actual blanca, dichas en gris, clave en cursiva dorada) · `brasa` (barra que se quema) · `nota` (papel que se escribe) · `hueco` (silueta vacía y luego cae la pieza) · `celulares` (uno le pasa el video al otro)
 ### 2.5D (vivo/vivo.py y vivo/doom.py)

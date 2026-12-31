@@ -13,3 +13,6 @@ gwen_agacha/_salta (Spider-Gwen) · miles_pie/_venom · panther_garras/_lanza/_p
 thanos_espada/_mano/_pie · ultron_pie/_plata · venom_agacha/_lengua/_ruge
 zombis_grupo, zombi_cap/_hulk/_iron/_spidey/_wanda (Marvel Zombies) · blackbolt_pie/_mano
 khonshu_baston/_brazos/_lanza · molecula_pie (Hombre Molécula) · hyperion_pie · knowhere_cabeza (de bw_espacio)
+
+## Iron Man (31-dic-2026)
+iron_vuela (salto, translúcida) · iron_flota (de frente, flotando) · iron_mark3_danado (armadura rota) · tony_combate (camiseta y diadema de control) · tony_capucha (saco, gafas, guante) · tony_prueba (brazos y botas mecánicas). Fondos: biblioteca/fondos/ironman/taller.png y prision.png.
