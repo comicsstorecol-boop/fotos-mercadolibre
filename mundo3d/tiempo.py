@@ -7,4 +7,4 @@ T0=[];t=0
 for i in range(11): T0.append(t);t+=PRE[i]+dur[i]+POS[i]
 TOT=t;T0.append(t);VT=[T0[i]+PRE[i] for i in range(11)]
 # tomas: (escena, líneas que cubre, opciones)
-TM=[('m0',0,0),('m1',1,1),('l0',2,2),('l1',3,4),('l2',5,5),('l3',6,6),('l5',7,7),('l4',8,9),('m2',10,10)]
+TM=[('m0',0,1),('l0',2,4),('l2',5,7),('l4',8,9),('m2',10,10)]
