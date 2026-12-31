@@ -53,8 +53,14 @@ Orden de Fernando: todo lo aprendido de los videos de referencia (Stark, tutoria
 `contador` · `comentario` · `tachado` · `paso` · `llamado` · `vaho` · `color` (cine, terror, noche_neon, recuerdo, heroico, hielo, veneno) · `desenfoque` · `piso_mojado` (aplicar al FONDO antes de pegar la figura) · `contacto` · `cortina`
 ### 2.5D (vivo/vivo.py y vivo/doom.py)
 cámara con profundidad, fuego y humo que fluyen, figura con luz y capa al viento, niebla, chispas, barrido, línea de luz, palabra que explota (`e5`), imagen dentro de las letras (`e0`), holograma -> real (`e2`), metal al rojo (`e7`), grieta (`e6`), mosaico y contador de años (`e10`), frase borrosa -> nítida (`frase`).
-### Sonido
-un sonido distinto por acción (explicativo/efectos.py), silencio + pitido tras el golpe, pasos que crecen al acercarse, ambiente estéreo (mundo3d/audio_calle.py), música propia que sube, -14 LUFS.
+### Sonido (OBLIGATORIO desde el 31-dic-2026: leer sonido_pro/LEEME.md)
+`sonido_pro/`: 545 sonidos reales CC0, mezclador al cuadro exacto y `oido.py`, que reconoce lo que se oye segundo a segundo. Ningún video se entrega sin pasar por `oido.py linea` y `oido.py revisa`.
+
+### Trucos de guion y pantalla (video del monstruo y los audífonos)
+- Chiste por contraste: imagen imponente + sonido u objeto ridículo (rugido -> pato), y el objeto vuelve al final como remate.
+- Texto que se vuelve objeto dentro de la escena (lápida, tecla gigante, número gigante, botón) en vez de cartel plano.
+- `etiqueta` (esquinas + nombre) y `lista` (filas que se marcan bien o mal) en vivo/pro.py.
+- Subtítulo corto de 1-3 palabras en mayúscula, color según la emoción.
 
 ## 4. Límites honestos
 - El narrador gamer NO se reemplaza por el 3D: va siempre tal cual en su setup, y Fernando mandará setups distintos por tema. El motor 3D es para OTROS personajes originales de las historias (aprobado 31-dic-2026).

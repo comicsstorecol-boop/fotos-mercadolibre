@@ -105,3 +105,21 @@ def contacto(f,alfa,k=.7):
 # 11. CORTINA DE LUZ (antes/después)
 def cortina(a,b,k,col=(255,225,150)):
     W=a.shape[1]; x=int((W+80)*eio(k))-40; f=a.copy(); f[:,:max(0,x)]=b[:,:max(0,x)]; q=np.arange(W,dtype=np.float32); g=np.exp(-((q-x)/70)**2)*.38+np.exp(-((q-x)/4)**2)*1.1; return np.clip(f+g[None,:,None]*np.array(col),0,255).astype(np.uint8)
+# 12. ETIQUETA CON ESQUINAS: señala algo en pantalla y le pone nombre (caja = x0,y0,x1,y1)
+def etiqueta(f,caja,texto,t,col=(255,46,110),tam=44):
+    k=back(t/.28); x0,y0,x1,y1=caja; cx,cy=(x0+x1)/2,(y0+y1)/2; w,h=(x1-x0)/2*(1.5-.5*k),(y1-y0)/2*(1.5-.5*k); L=min(w,h)*.32; im=_capa(f); d=ImageDraw.Draw(im)
+    for sx in(-1,1):
+        for sy in(-1,1): px,py=cx+sx*w,cy+sy*h; d.line([px,py,px-sx*L,py],fill=(*col,255),width=9); d.line([px,py,px,py-sy*L],fill=(*col,255),width=9)
+    F=_F(tam); tw=d.textlength(texto,font=F); y=cy+h+18; d.rounded_rectangle([cx-tw/2-24,y,cx+tw/2+24,y+tam*1.6],14,fill=(*col,255)); d.text((cx,y+tam*.8),texto,font=F,fill=(255,255,255,255),anchor='mm'); return _une(f,im,cl(t/.1))
+# 13. LISTA QUE SE VERIFICA: filas que entran y se marcan bien o mal (evidencias, mentiras, sospechosos). filas=[(texto,True/False)]
+def lista(f,titulo,filas,t,y=1080,paso_=.55,x=70):
+    W=f.shape[1]; h=96+84*len(filas); im=_capa(f); d=ImageDraw.Draw(im); d.rounded_rectangle([x,y,W-x,y+h],26,fill=(8,10,20,236),outline=(70,80,110,255),width=3); d.text((x+34,y+46),titulo,font=_F(38),fill=(200,208,228,255),anchor='lm')
+    for i,(s,ok) in enumerate(filas):
+        u=t-.25-i*paso_; yy=y+118+84*i
+        if u<=0: continue
+        c=(38,200,110) if ok else (240,54,60); d.text((x+110,yy),s,font=_F(44),fill=(255,255,255,int(255*cl(u/.15))),anchor='lm'); q=eo((u-.22)/.15)
+        if q>0:
+            r=26*q; d.ellipse([x+60-r,yy-r,x+60+r,yy+r],fill=(*c,255))
+            if ok: d.line([x+48,yy,x+57,yy+10,x+73,yy-11],fill=(255,255,255,255),width=6)
+            else: d.line([x+50,yy-10,x+70,yy+10],fill=(255,255,255,255),width=6); d.line([x+70,yy-10,x+50,yy+10],fill=(255,255,255,255),width=6); d.line([x+106,yy,x+106+d.textlength(s,font=_F(44))*eo((u-.3)/.2),yy],fill=(*c,255),width=6)
+    return _une(f,im,cl(t/.12),dy=40*(1-eo(t/.3)))
