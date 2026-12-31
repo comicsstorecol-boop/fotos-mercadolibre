@@ -57,6 +57,7 @@ cámara con profundidad, fuego y humo que fluyen, figura con luz y capa al vient
 un sonido distinto por acción (explicativo/efectos.py), silencio + pitido tras el golpe, pasos que crecen al acercarse, ambiente estéreo (mundo3d/audio_calle.py), música propia que sube, -14 LUFS.
 
 ## 4. Límites honestos
+- El narrador gamer NO se reemplaza por el 3D: va siempre tal cual en su setup, y Fernando mandará setups distintos por tema. El motor 3D es para OTROS personajes originales de las historias (aprobado 31-dic-2026).
 - El personaje 3D articulado es ORIGINAL (narrador encapuchado). Personajes con derechos: NUNCA modelarlos; van con las fotos de las figuras de Fernando, planas y sin deformar.
 - Pendientes: trazado de rayos (sin tarjeta gráfica es inviable), dispersión interna en piel 3D (el narrador no muestra piel), relleno de país en mapa, TV retro y recortes de prensa como plantilla.
 - Render de calle.js: ~6 s por cuadro a 1080x1920 por proceso (2 procesos).

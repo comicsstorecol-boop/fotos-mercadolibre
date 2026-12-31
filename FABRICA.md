@@ -163,3 +163,8 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 - `vivo/pro.py`: contador vivo, comentario, tachado, pasos, llamado, vaho, color, desenfoque, piso mojado, contacto, cortina.
 - `mundo3d/personaje.js` + `calle.js`: narrador 3D articulado en calle con lluvia.
 - Las figuras de Fernando van como foto plana, sin relieve (corrección del 31-dic-2026).
+
+## NARRADOR GAMER INTOCABLE + SETUPS POR TEMA (orden de Fernando, 31-dic-2026)
+- El narrador encapuchado en su setup gamer va SIEMPRE tal cual (clips reales + máscara LED). NUNCA reemplazarlo por el narrador 3D.
+- Fernando hará varios setups según el tema (los manda él). Guardarlos en `biblioteca/narrador/<tema>/` y usar el que corresponda.
+- El motor 3D (`mundo3d/personaje.js`) está APROBADO para crear OTROS personajes 3D originales de las historias. No modelar personajes con derechos.
