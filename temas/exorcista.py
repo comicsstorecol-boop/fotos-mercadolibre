@@ -1,6 +1,6 @@
 """Tema: El exorcista (1973) — reseña. Escenas clave exorcista_x01..x14 en biblioteca."""
 import sys, os
-os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")  # voz B aprobada (28-nov)
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.33")  # voz B aprobada (28-nov)
 ENTRADA_2S = True
 MARCA, LINEA, FORMATO_TIPO = "comics-store", "terror", "resena"
 ETIQUETAS = ["el-exorcista", "friedkin", "caso-real", "terror-clasico", "1973"]

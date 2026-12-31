@@ -1,0 +1,1 @@
+Uso: carpeta con f/ (anton, playfair 900 italic, instrument-serif italic de @fontsource), img/ (up.py: Real-ESRGAN x4v3), v/ (voz.py, voz B SOLA: necesita ~4 GB), midas_small.onnx de github isl-org/MiDaS v2_1. python3 doom.py fotos [n,n] -> hojas; python3 doom.py p1.mp4 0 .5 -> render; audio.py -> mix.wav. ~7 min por 29 s en 2 procesos.

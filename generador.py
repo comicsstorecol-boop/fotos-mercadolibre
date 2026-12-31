@@ -164,11 +164,13 @@ def tts_engine():
     cfg = SynthesisConfig(length_scale=0.8, noise_scale=0.6, noise_w_scale=0.7)
     import glob
     # VOZ FIJA (Fernando, 29-nov-2026): voz "B" = Alex + la voz de Fernando, acento latino.
-    # VOZ_MODO=clonada (kNN-VC), VOZ_ACENTO=es-419, VOZ_BLEND=0.42,0.56,0.6,0.50. VOZ_MODO=alex = Alex directa (solo si se pide).
-    os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")
+    # VOZ_MODO=clonada (kNN-VC), VOZ_ACENTO=es-419, VOZ_BLEND=0.42,0.56,0.6,0.33. VOZ_MODO=alex = Alex directa (solo si se pide).
+    os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.33")   # VOZ FINAL 31-dic-2026: 2/3 Fernando + 1/3 Alex, más expresiva (VOZ_EXPR=1.35)
     MODO = os.environ.get("VOZ_MODO", "clonada")
     ACENTO = os.environ.get("VOZ_ACENTO", "es-419")
-    ref = (os.environ.get("VOICE_REF") or ",".join(sorted(glob.glob(os.path.join(KIT, "voz_fernando", "*.wav"))))) if MODO == "clonada" else ""
+    refs = sorted(glob.glob(os.path.join(KIT, "voz_fernando", "*.wav")))
+    if any("fernando_5" in r for r in refs): refs = [r for r in refs if any(n in r for n in ("fernando_2", "fernando_4", "fernando_5"))]   # voz final: menos memoria y audios más limpios
+    ref = (os.environ.get("VOICE_REF") or ",".join(refs)) if MODO == "clonada" else ""
     # ORDEN FIJA (29-nov-2026): nunca cambiar en silencio a otra voz. Sin la voz de Fernando no se renderiza.
     if MODO == "clonada" and not ref:
         raise SystemExit("❌ VOZ B NO DISPONIBLE: falta voz_fernando/*.wav. Corre ./setup.sh con VOZ_KEY y repite. "
@@ -219,7 +221,7 @@ def tts_engine():
             return (y * min(0.89 / pico, 3.0)).astype(np.float32)
         if ref:
             y = _vc.convert(x, SR, ref.split(","))
-            x = torchaudio.functional.resample(torch.tensor(y)[None], 16000, SR)[0].numpy().astype(np.float32)
+            x = torchaudio.functional.resample(torch.tensor(y)[None], 16000, SR)[0].numpy().astype(np.float32); x = _vc.pulir(x, SR)
         with tempfile.TemporaryDirectory() as td:
             sf.write(f"{td}/i.wav", x, SR)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{td}/i.wav", "-af",

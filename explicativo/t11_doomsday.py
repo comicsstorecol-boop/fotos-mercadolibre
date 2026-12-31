@@ -3,7 +3,7 @@ Uso: FORMATO=horizontal python3 t11_doomsday.py yt salida.mp4  |  python3 t11_do
 Imágenes en IMG_DIR: 01 sala de cine verde, 02 Nueva York destruida, 03 castillo de Latveria, 04 calendario 18, 05 tres universos chocando."""
 import os, sys
 os.environ.setdefault("SEMILLA", "doomsday")
-os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")  # voz B
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.33")  # voz B
 os.environ.setdefault("IMG_DIR", "/home/claude/dday/img")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import clima

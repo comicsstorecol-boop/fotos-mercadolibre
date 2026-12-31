@@ -3,7 +3,7 @@ Uso: FORMATO=horizontal python3 t10_secret_wars.py yt salida.mp4  |  python3 t10
 Imágenes en IMG_DIR: 01 juguetería años 80 (desenfocada), 02 planeta alienígena, 03 mano cósmica, 04 montaña cayendo, 05 máquina con líquido negro."""
 import os, sys
 os.environ.setdefault("SEMILLA", "secretwars")
-os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")  # voz B
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.33")  # voz B
 os.environ.setdefault("IMG_DIR", "/home/claude/sw/img")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import clima

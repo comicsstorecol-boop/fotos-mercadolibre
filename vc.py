@@ -21,7 +21,7 @@ def model():
         _m = KNeighborsVC(w, g, h, 'cpu')
     return _m
 _ref = {}
-BLEND_LO, BLEND_HI, BLEND_MAX, BLEND_BASE = [float(v) for v in os.environ.get("VOZ_BLEND", "0.42,0.56,0.6,0.50").split(",")]
+BLEND_LO, BLEND_HI, BLEND_MAX, BLEND_BASE = [float(v) for v in os.environ.get("VOZ_BLEND", "0.42,0.56,0.6,0.33").split(",")]
 def ref_features(ref):
     """Features of the reference voice, computed in 20 s chunks and cached next to the file."""
     import os, subprocess, tempfile, glob
@@ -37,10 +37,31 @@ def ref_features(ref):
                 feats.append(m.get_features(p).cpu())
     f = torch.cat(feats, dim=0); torch.save(f, cache); return f
 
+def expresion(x, sr, k):
+    """abre la entonación de Alex (k>1 = más expresiva) antes de pasarla al timbre de Fernando"""
+    import pyworld as pw
+    x = np.asarray(x, np.float64); f, t = pw.harvest(x, sr, f0_floor=60, f0_ceil=350); f = pw.stonemask(x, f, t, sr); v = f > 0
+    if v.sum() < 5: return x.astype(np.float32)
+    sp = pw.cheaptrick(x, f, t, sr); ap = pw.d4c(x, f, t, sr); m = np.log(f[v]).mean(); g = f.copy(); g[v] = np.exp(m + (np.log(f[v]) - m) * k)
+    return pw.synthesize(g, sp, ap, sr).astype(np.float32)
+
+def pulir(x, sr):
+    """cuerpo + brillo: la voz sale a 16 kHz; aquí se le reconstruye el aire"""
+    from scipy.signal import butter, sosfilt
+    bp = lambda a, lo, hi: sosfilt(butter(2, [lo, hi], 'band', fs=sr, output='sos'), a)
+    h = bp(x, 3500, 7400); a = sosfilt(butter(4, 7200, 'high', fs=sr, output='sos'), np.abs(h) * np.sign(np.roll(h, 3)))
+    a = a * np.sqrt((h ** 2).mean() / ((a ** 2).mean() + 1e-12)) * .42
+    return (x + a + bp(x, 110, 260) * .1).astype(np.float32)
+
+EXPR = float(os.environ.get("VOZ_EXPR", "1.35")); SESGO = float(os.environ.get("VOZ_SESGO", "0.04"))   # voz final 31-dic-2026
+
 def convert(x, sr, ref_paths, topk=4):
     """x: float32 mono at sr -> converted float32 at 16k"""
+    if EXPR != 1: x = expresion(x, sr, EXPR)
     m = model(); key = tuple(ref_paths)
-    if key not in _ref: _ref[key] = torch.cat([ref_features(p) for p in ref_paths], dim=0)
+    if key not in _ref:
+        fs = [ref_features(p).float() for p in ref_paths]; _ref[key] = torch.cat(fs, dim=0)
+        _ref[key + ('b',)] = torch.cat([torch.full((len(f),), -SESGO if 'fernando_5' in p else 0.) for f, p in zip(fs, ref_paths)])   # prefiere los audios limpios nuevos
     t = torch.tensor(x, dtype=torch.float32)[None]
     if sr != 16000: t = torchaudio.functional.resample(t, sr, 16000)
     from matcher import fast_cosine_dist
@@ -51,7 +72,7 @@ def convert(x, sr, ref_paths, topk=4):
         # por bloques para no agotar la memoria con referencias largas
         idx, vals = [], []
         for i in range(0, q.shape[0], 64):
-            b = fast_cosine_dist(q[i:i + 64], R).topk(k=topk, largest=False, dim=-1); idx.append(b.indices); vals.append(b.values)
+            d_ = fast_cosine_dist(q[i:i + 64], R); o_ = (d_ + _ref[key + ('b',)]).topk(k=topk, largest=False, dim=-1).indices; idx.append(o_); vals.append(d_.gather(1, o_))
         idx, vals = torch.cat(idx), torch.cat(vals)
         matched = R[idx].mean(dim=1)
         # blend the original (clear) pronunciation back in where the reference voice has no good match

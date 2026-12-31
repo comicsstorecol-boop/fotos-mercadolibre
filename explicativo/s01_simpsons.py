@@ -12,7 +12,7 @@ import os, sys, math, random
 from functools import lru_cache
 os.environ.setdefault("SEMILLA", "simpsons")
 os.environ.setdefault("FIG_DIR", "/home/claude/simpsons/fig"); os.environ.setdefault("IMG_DIR", "/home/claude/simpsons/img")
-os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.33")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import teoria_figuras as _TF
 _narr_orig = _TF.narrador_escena

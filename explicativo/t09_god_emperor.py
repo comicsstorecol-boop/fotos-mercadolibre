@@ -3,7 +3,7 @@ Uso: FORMATO=horizontal python3 t09_god_emperor.py yt salida.mp4  |  python3 t09
 Imágenes en IMG_DIR: 01 trono verde con árbol cósmico, 02 muro gigante, 03 planeta mosaico, 04 ciudad de Doom con banderas verdes, 05 balsa espacial."""
 import os, sys
 os.environ.setdefault("SEMILLA", "godemperor")
-os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")  # voz B
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.33")  # voz B
 os.environ.setdefault("IMG_DIR", "/home/claude/godemp/img")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import clima

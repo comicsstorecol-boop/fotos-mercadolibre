@@ -77,7 +77,7 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - Revisados y NO integrados: ffmpeg-skill (repite lo que ya hace el kit), ghost-editor (es para videos grabados hablando a cámara), HyperFrames/MotionClone/Three.js (otra tecnología, no aportan a los formatos aprobados), yt-dlp (solo para contenido propio).
 
 ## VOZ FIJA (29-nov-2026, la definitiva)
-- Fernando fijó para TODOS los videos la voz "B": Alex + su voz, con acento latino. `VOZ_MODO=clonada`, `VOZ_ACENTO=es-419`, `VOZ_BLEND=0.42,0.56,0.6,0.50`. Es la predeterminada en generador.py, vc.py y motor.py (no hace falta pasar variables). Necesita VOZ_KEY en setup.sh.
+- Fernando fijó para TODOS los videos la voz "B": Alex + su voz, con acento latino. `VOZ_MODO=clonada`, `VOZ_ACENTO=es-419`, `VOZ_BLEND=0.42,0.56,0.6,0.33`. Es la predeterminada en generador.py, vc.py y motor.py (no hace falta pasar variables). Necesita VOZ_KEY en setup.sh.
 - CANDADO (29-nov-2026): generador.py se NIEGA a renderizar si falta la voz de Fernando (voz_fernando/*.wav), si el acento no es es-419 o si Kokoro no carga. Ya no cambia en silencio a Piper. Si sale "❌ VOZ B NO DISPONIBLE", correr ./setup.sh con VOZ_KEY. Cada render imprime "🎙️ Voz: ..." para comprobarlo.
 - `VOZ_MODO=alex` (Alex directa) o `VOZ_ACENTO=es` (acento de España) solo si Fernando lo pide para un video puntual.
 - Nombres en inglés vía PRON_BASE (incluye "mouse pad"); los guiones no deben redefinirlos en español.
@@ -88,7 +88,7 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - El video de YouTube empieza con 2 s de plano general quieto y sin sonido: `biblioteca/narrador/gamer/plano_general_2s.mp4` (se pega al inicio al hacer el concat, igual que la pantalla final).
 - Luego la intro del narrador con primeros planos y cortes (1.ª escena del narrador, sin restricción).
 - Desde la 2.ª aparición del narrador: solo plano abierto (h1_0, h2_0), sin primeros planos ni acercamientos (`NARR_PLANO=abierto`, por defecto).
-- Voz "B": VOZ_MODO=clonada, VOZ_ACENTO=es-419, VOZ_BLEND=0.42,0.56,0.6,0.50 (mitad Fernando, mitad Alex). El caché de frases del narrador incluye modo/acento/mezcla en la clave.
+- Voz "B": VOZ_MODO=clonada, VOZ_ACENTO=es-419, VOZ_BLEND=0.42,0.56,0.6,0.33 (mitad Fernando, mitad Alex). El caché de frases del narrador incluye modo/acento/mezcla en la clave.
 - "X-Men" se pronuncia en inglés: PRON {"x-men": ("en", "X-Men")}.
 
 ## Máscara LED del narrador y efectos variados (aprobado por Fernando, 28-nov-2026 — tema cerrado)
@@ -104,10 +104,10 @@ Objetivo: Fernando da un TEMA → salen 3 videos listos para publicar:
 - narrador_video.py: con NARR_MASCARA=1 (por defecto) el narrador de terror lleva la máscara LED de herramientas/mascara.py en ROJO (solo rojo; la gamer usa varios colores), una toma larga por aparición a velocidad real, plano abierto (sin primeros planos ni zoom). Usa fn.voz/fn.lead del motor.
 - Prioridad: si hay clips en biblioteca/narrador/terror (y NARRADOR_VIDEO≠0) se usa el narrador en VIDEO con máscara roja; si no, el Anfitrion de imagen con máscara roja.
 - Entrada terror: biblioteca/narrador/terror/plano_general_2s.mp4 (2 s quieto, sin sonido, con máscara) se pega al inicio del YouTube si el tema tiene ENTRADA_2S = True (fabrica.py). Frase: "Hay historias que deberían permanecer enterradas…" (entrada_terror).
-- Temas psicosis/resplandor: voz B (clonada es-419, blend 0.42,0.56,0.6,0.50). Efectos variados y acentos los pone motor.render (efectos.py).
+- Temas psicosis/resplandor: voz B (clonada es-419, blend 0.42,0.56,0.6,0.33). Efectos variados y acentos los pone motor.render (efectos.py).
 
 ## VOZ FIJA (29-nov-2026, Fernando)
-- Todos los videos: voz B = mitad Alex, mitad Fernando, acento LATINO: VOZ_MODO=clonada, VOZ_ACENTO=es-419, VOZ_BLEND=0.42,0.56,0.6,0.50 (ya es el valor por defecto en motor.py). No usar Alex sola ni acento "es".
+- Todos los videos: voz B = mitad Alex, mitad Fernando, acento LATINO: VOZ_MODO=clonada, VOZ_ACENTO=es-419, VOZ_BLEND=0.42,0.56,0.6,0.33 (ya es el valor por defecto en motor.py). No usar Alex sola ni acento "es".
 
 ## Guía de regalos: máscara LED del narrador (3-dic-2026)
 - El encapuchado de los videos de regalos (clips Higgsfield navidad_* en marcas/comics-store/intros/clips/) también lleva la máscara negra con luces LED de colores neón que se encienden con la voz (herramientas/mascara.py, igual que el narrador gamer). La pone regalos.PresentadorVideo._mascara; los puntos de cara quedan en <clip>.cara.json. Desactivar solo con NARR_MASCARA=0.
@@ -147,3 +147,12 @@ Todas las figuras son fotos de la tienda de Fernando, recortadas y con nombre de
 - `biblioteca/fondos/doomsday/` (32 dd_*) · `biblioteca/fondos/battleworld/` (23 bw_*)
 - `biblioteca/fuentes/UnifrakturMaguntia.ttf` (letra gótica, OFL) para mapas y títulos medievales.
 Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombre y se sube a la rama video-guerra-de-peludos.
+
+## VOZ FINAL (31-dic-2026) — cerrada por Fernando, no cambiar
+- Sigue siendo Alex + Fernando en acento latino, ahora 2/3 Fernando y 1/3 Alex: `VOZ_BLEND=0.42,0.56,0.6,0.33`, entonación más abierta `VOZ_EXPR=1.35`, audios limpios nuevos con prioridad `VOZ_SESGO=0.04` (fernando_5). Todo ya es el valor por defecto.
+- Referencias usadas: fernando_2, fernando_4 y fernando_5 (menos memoria; no correr la voz a la vez que otros procesos pesados).
+- `vc.pulir` devuelve brillo y cuerpo a la voz.
+
+## ESTILO VIVO (aprobado 31-dic-2026)
+- Carpeta `vivo/`: motor 2.5D (fondos con profundidad, fuego y humo que fluyen, figuras con luz y capa al viento, palabras que explotan, transiciones). Ejemplo completo: `vivo/doom.py` + `vivo/audio.py`. Sin Higgsfield por ahora.
+- Antes de animar, mostrarle a Fernando la tabla de escenas (voz | pantalla).

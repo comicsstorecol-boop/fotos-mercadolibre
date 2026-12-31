@@ -3,7 +3,7 @@ Uso: FORMATO=horizontal python3 t08_loki.py yt salida.mp4  |  python3 t08_loki.p
 Imágenes en IMG_DIR: 01 árbol cósmico, 02 oficina retro con relojes, 03 castillo al final del tiempo, 04 trono dorado con ramas, 05 telar de luz roto."""
 import os, sys
 os.environ.setdefault("SEMILLA", "loki")
-os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.50")  # voz B
+os.environ.setdefault("VOZ_MODO", "clonada"); os.environ.setdefault("VOZ_ACENTO", "es-419"); os.environ.setdefault("VOZ_BLEND", "0.42,0.56,0.6,0.33")  # voz B
 os.environ.setdefault("IMG_DIR", "/home/claude/loki/img")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import clima

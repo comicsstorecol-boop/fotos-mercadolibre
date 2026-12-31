@@ -22,6 +22,7 @@ cd "$KIT/knnvc"
 for f in WavLM-Large.pt prematch_g_02500000.pt; do
   [ -s "$f" ] || curl -sL -o "$f" $GH/bshall/knn-vc/releases/download/v0.1/$f
 done
+$PIP pyworld scipy 2>/dev/null || pip install -q pyworld scipy   # entonación de la voz final
 # voz de Fernando (cifrada; la clave viene en VOZ_KEY desde su habilidad privada)
 if [ -n "$VOZ_KEY" ] && [ -f "$KIT/voz_fernando.enc" ]; then
   mkdir -p "$KIT/voz_fernando" && cd "$KIT/voz_fernando"
