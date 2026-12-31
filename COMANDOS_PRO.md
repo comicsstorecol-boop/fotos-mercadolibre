@@ -8,6 +8,20 @@ Orden de Fernando: todo lo aprendido de los videos de referencia (Stark, tutoria
 4. SIEMPRE (acabado base): sombra de contacto, luz de contorno, profundidad, partículas del ambiente, resplandor suave, mapeo tonal, gradación de color, grano y viñeta, sonido por acción.
 5. Tomas largas y continuas; movimiento de cámara con motivo.
 
+## TEMAS: los efectos son los mismos para todo (31-dic-2026)
+`vivo/efectos_fig.py` tiene los efectos del short de Iron Man hechos generales: `figura`, `chorro`, `luzp`, `rayo`, `choque`, `arco`, `llamas` (`TINTE_FUEGO` cambia el color), `explosion`, `pinta_holo`, `extra` (elenco 3D), `lugar` (cualquier fondo), `barra`. Probado con Harry Potter en vertical. Por tema solo cambian color, fondo, figura, sonido y para qué se usa:
+| Tema | Colores | Cómo se adaptan |
+|---|---|---|
+| Marvel | rojo/dorado o el del personaje | propulsores, rayos, repulsor, armadura escaneada |
+| DC | azul/rojo; negro/amarillo; verde | ciudad de noche con lluvia, `arco` de velocidad, luz verde (`TINTE_FUEGO`), silueta en el techo |
+| Harry Potter | dorado/verde/morado | `rayo` de varita contra varita, `llamas` verdes, `pinta_holo` dorado como hechizo que se deshace, `barra` MAGIA |
+| Anime | naranja/azul eléctrico | aura con `llamas`, `choque`, `explosion`, estelas de velocidad |
+| Los Simpson | amarillo/celeste, plano y alegre | estilo cómic (`accion.js`), `etiqueta`, `lista`; sin fuego realista |
+| Terror | rojo/negro, azul frío | niebla, silencio, `vaho`, luz que parpadea; pocos golpes |
+| Videojuegos / GTA | rosado/cian neón | `ciudad`, persecución, `barra` VIDAS, `estado` |
+| Cómics en general | según la editorial | tinta y papel (`accion.js`), viñetas, `nota` |
+Personajes con derechos: siempre con las fotos de las figuras de Fernando; sin foto, silueta genérica. Biblioteca hoy (figuras): Marvel 132, Simpson 94, Harry Potter 29, Doom 10. DC: NINGUNA; pedirlas a Fernando antes de hacer un tema de DC. Anime: revisar subcarpetas.
+
 ## RITMO: CORTOS vs LARGOS (orden de Fernando, 31-dic-2026)
 APROBADO por Fernando: el estilo, los efectos y los cambios del short de Iron Man (Armor Wars) y de COMANDOS_PRO quedan en firme para TODOS los próximos cortos.
 - CORTOS: energía completa. Plantilla `ejemplos/iron_armor_wars/`, 3 ganchos, un cambio visual por frase.
