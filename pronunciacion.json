@@ -1,0 +1,166 @@
+{
+ "_nota": "Correcciones de pronunciación aprobadas o en prueba. Tipos: en=inglés, es=leer así en español, ipa=fonemas exactos",
+ "hawkeye": [
+  "en",
+  "Hawkeye"
+ ],
+ "scarlet": [
+  "en",
+  "Scarlet"
+ ],
+ "witch": [
+  "en",
+  "Witch"
+ ],
+ "ant-man": [
+  "en",
+  "Ant-Man"
+ ],
+ "wasp": [
+  "en",
+  "Wasp"
+ ],
+ "falcon": [
+  "en",
+  "Falcon"
+ ],
+ "winter": [
+  "en",
+  "Winter"
+ ],
+ "soldier": [
+  "en",
+  "Soldier"
+ ],
+ "war": [
+  "en",
+  "War"
+ ],
+ "machine": [
+  "en",
+  "Machine"
+ ],
+ "sue": [
+  "en",
+  "Sue"
+ ],
+ "storm": [
+  "en",
+  "Storm"
+ ],
+ "johnny": [
+  "en",
+  "Johnny"
+ ],
+ "ben": [
+  "en",
+  "Ben"
+ ],
+ "grimm": [
+  "en",
+  "Grimm"
+ ],
+ "cyclops": [
+  "en",
+  "Cyclops"
+ ],
+ "jean": [
+  "en",
+  "Jean"
+ ],
+ "grey": [
+  "en",
+  "Grey"
+ ],
+ "rogue": [
+  "en",
+  "Rogue"
+ ],
+ "gambit": [
+  "en",
+  "Gambit"
+ ],
+ "beast": [
+  "en",
+  "Beast"
+ ],
+ "mystique": [
+  "en",
+  "Mystique"
+ ],
+ "daredevil": [
+  "en",
+  "Daredevil"
+ ],
+ "punisher": [
+  "en",
+  "Punisher"
+ ],
+ "kingpin": [
+  "en",
+  "Kingpin"
+ ],
+ "green": [
+  "en",
+  "Green"
+ ],
+ "goblin": [
+  "en",
+  "Goblin"
+ ],
+ "carnage": [
+  "en",
+  "Carnage"
+ ],
+ "ghost": [
+  "en",
+  "Ghost"
+ ],
+ "rider": [
+  "en",
+  "Rider"
+ ],
+ "star-lord": [
+  "en",
+  "Star-Lord"
+ ],
+ "gamora": [
+  "en",
+  "Gamora"
+ ],
+ "groot": [
+  "en",
+  "Groot"
+ ],
+ "ultron": [
+  "en",
+  "Ultron"
+ ],
+ "nick": [
+  "en",
+  "Nick"
+ ],
+ "fury": [
+  "en",
+  "Fury"
+ ],
+ "gorr": [
+  "en",
+  "Gorr"
+ ],
+ "_en_prueba_B": {
+  "thor": "tˈoɾ",
+  "hawkeye": "xˈokaɪ",
+  "wasp": "wˈɔsp",
+  "loki": "lˈoki",
+  "thanos": "tˈanos",
+  "galactus": "ɡalˈaktus",
+  "magneto": "maɡnˈeto",
+  "cyclops": "sˈaɪklops",
+  "mystique": "mistˈik",
+  "ultron": "ˈultɾon",
+  "deadpool": "dˈɛdpˌul",
+  "octopus": "ˈoktopus",
+  "gamora": "ɡamˈoɾa"
+ }
+}

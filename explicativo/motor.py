@@ -26,6 +26,10 @@ PRON_BASE = {"x-men": ("en", "X-Men"),   # nombres en inglés con fonemas en ing
         "Peter", "Parker", "Bruce", "Banner", "Wayne", "Wanda", "Vision", "Black", "Panther", "Widow", "Fantastic", "Four",
         "Galactus", "Silver", "Surfer", "Kang", "Multiverse", "Netflix", "Disney", "Halloween", "Freddy", "Krueger"]},
     "tva": ("es", "te ve a")}
+# CORRECCIONES DE FERNANDO (mandan sobre todo lo anterior): pronunciacion.json {"palabra": ["en"|"es"|"ipa", "forma"]}
+_PJ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pronunciacion.json")
+if os.path.exists(_PJ):
+    import json as _json; PRON_BASE.update({k: tuple(v[:2]) for k, v in _json.load(open(_PJ, encoding="utf-8")).items() if not k.startswith("_")})
 TTS_CACHE = os.environ.get("TTS_CACHE", "/home/claude/tts_cache")
 NIVEL = 0.0  # apertura de boca del narrador en el cuadro actual (0..1)
 

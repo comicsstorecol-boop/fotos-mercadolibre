@@ -197,6 +197,7 @@ def tts_engine():
             if core in pron:
                 lang, dicho = pron[core]; pre = w[:len(w) - len(w.lstrip("¡¿\"'"))]; post = w[len(w.rstrip(".,;:!?…\"'")):]
                 if lang == "es": buf.append(pre + dicho + post); continue
+                if lang == "ipa": flush(); out.append(dicho + (post[0] if post and post[0] in ".,;:!?…" else "")); continue   # fonemas exactos
                 flush(); out.append(kok.tokenizer.phonemize(dicho, "en-us") + kok.tokenizer.phonemize(post, ACENTO) if post.strip(".") else kok.tokenizer.phonemize(dicho, "en-us"))
                 if post and post[0] in ".,;:!?…": out[-1] = out[-1] + post[0]
             else: buf.append(w)

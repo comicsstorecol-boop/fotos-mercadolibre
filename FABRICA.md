@@ -171,3 +171,6 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 
 ## SONIDO PRO (orden de Fernando, 31-dic-2026)
 - Sonidos REALES de `sonido_pro/` puestos en el cuadro exacto con `mezcla.py`, y revisión con `oido.py` antes de entregar. Instalar: `sonido_pro/instalar.sh`. Reglas en `sonido_pro/LEEME.md`.
+
+## PRONUNCIACIÓN (31-dic-2026)
+- `pronunciacion.json` guarda las correcciones de Fernando y manda sobre `PRON_BASE`. Tipos: `en`, `es`, `ipa` (fonemas exactos). Se carga sola en todos los videos. `_en_prueba_B`: opciones latinas que él aún debe aprobar.
