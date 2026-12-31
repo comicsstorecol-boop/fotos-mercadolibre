@@ -182,7 +182,7 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 | Terror | rojo/negro, azul frío | niebla, silencio, `vaho`, luz que parpadea; pocos golpes |
 | Videojuegos / GTA | rosado/cian neón | `ciudad`, persecución, `barra` VIDAS, `estado` |
 | Cómics en general | según la editorial | tinta y papel (`accion.js`), viñetas, `nota` |
-Personajes con derechos: siempre con las fotos de las figuras de Fernando; sin foto, silueta genérica. Biblioteca hoy (figuras): Marvel 131, Simpson 93, Harry Potter 28, Doom 10, anime 73. DC: NINGUNA; pedirlas a Fernando antes de hacer un tema de DC.
+Personajes con derechos: siempre con las fotos de las figuras de Fernando; sin foto, silueta genérica. Biblioteca hoy (figuras): Marvel 132, Simpson 94, Harry Potter 29, Doom 10, anime 73. DC: NINGUNA; pedirlas a Fernando antes de hacer un tema de DC.
 
 ## RITMO: CORTOS vs LARGOS (orden de Fernando, 31-dic-2026)
 APROBADO por Fernando: el estilo, los efectos y los cambios del short de Iron Man (Armor Wars) y de COMANDOS_PRO quedan en firme para TODOS los próximos cortos.
