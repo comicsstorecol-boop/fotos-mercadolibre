@@ -180,3 +180,4 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 - `mundo3d/maniqui.js` + `accion.js`: elenco genérico sin rostro, estilo cómic y control del tiempo.
 
 - Iron Man: "Man" con "a" clara (`mˈan`), nunca "men" (corrección de Fernando, 31-dic-2026). Con `æ` la voz suena a "e".
+- Tony: en español, "Toni" (`tˈoni`), nunca "touny" (corrección de Fernando, 31-dic-2026).

@@ -53,7 +53,7 @@ def render(ESCENAS, OUT, regancho_idx=None, musica="alegre", lead=.15, y_sub=250
         """Caché de voz en disco: un segundo render (o retomar tras un corte) no vuelve a cargar los modelos de voz."""
         import hashlib as _h
         os.makedirs(TTS_CACHE, exist_ok=True)
-        k = _h.sha1(repr(("sin_ese4", os.environ.get("VOZ_MODO"), os.environ.get("VOZ_ACENTO"), os.environ.get("VOZ_BLEND"), sorted((pron or {}).items()), txt)).encode()).hexdigest()[:16]
+        k = _h.sha1(repr(("sin_ese5", os.environ.get("VOZ_MODO"), os.environ.get("VOZ_ACENTO"), os.environ.get("VOZ_BLEND"), sorted((pron or {}).items()), txt)).encode()).hexdigest()[:16]
         ruta = os.path.join(TTS_CACHE, k + ".wav")
         if os.path.exists(ruta): return sf.read(ruta, dtype="float32")[0]
         if _eng[0] is None: _eng[0] = G.tts_engine()
