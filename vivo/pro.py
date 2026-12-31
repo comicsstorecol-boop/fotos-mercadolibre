@@ -123,3 +123,22 @@ def lista(f,titulo,filas,t,y=1080,paso_=.55,x=70):
             if ok: d.line([x+48,yy,x+57,yy+10,x+73,yy-11],fill=(255,255,255,255),width=6)
             else: d.line([x+50,yy-10,x+70,yy+10],fill=(255,255,255,255),width=6); d.line([x+70,yy-10,x+50,yy+10],fill=(255,255,255,255),width=6); d.line([x+106,yy,x+106+d.textlength(s,font=_F(44))*eo((u-.3)/.2),yy],fill=(*c,255),width=6)
     return _une(f,im,cl(t/.12),dy=40*(1-eo(t/.3)))
+# 14. ESTADO DEL TIEMPO: rótulo corto con ícono. tipo: rec | pausa | atras | texto
+def estado(f,texto,tipo='texto',t=1.,y=300,col=None):
+    W=f.shape[1]; c=col or {'rec':(255,255,255),'pausa':(255,196,60),'atras':(255,196,60)}.get(tipo,(255,255,255)); im=_capa(f); d=ImageDraw.Draw(im); F=_F(56); tw=d.textlength(texto,font=F); ic=54 if tipo!='texto' else 0; x=(W-tw-ic)/2
+    if tipo=='rec' and int(t*3)%2==0 or tipo=='rec' and t<.3: d.ellipse([x,y-16,x+32,y+16],fill=(240,50,50,255))
+    if tipo=='pausa': d.rectangle([x,y-20,x+11,y+20],fill=(*c,255)); d.rectangle([x+20,y-20,x+31,y+20],fill=(*c,255))
+    if tipo=='atras':
+        for k in(0,22): d.polygon([(x+k+20,y-19),(x+k+20,y+19),(x+k,y)],fill=(*c,255))
+    d.text((x+ic,y),texto,font=F,fill=(*c,255),anchor='lm',stroke_width=5,stroke_fill=(20,14,12,255)); return _une(f,im,cl(t/.08),esc=1.18-.18*eo(t/.18))
+# 15. BARRA DE COMENTARIO que se escribe sola (cierre: comenta X)
+def barra_comentario(f,palabra,t,y=470,cps=7,acento=(235,52,44)):
+    W=f.shape[1]; im=_capa(f); d=ImageDraw.Draw(im); d.rounded_rectangle([80,y-66,W-80,y+66],66,fill=(250,248,244,255),outline=(26,20,18,255),width=6); d.ellipse([98,y-46,190,y+46],fill=(224,222,218,255),outline=(26,20,18,255),width=5); d.ellipse([128,y-28,160,y+4],fill=(150,146,142,255)); d.pieslice([114,y+4,174,y+62],180,360,fill=(150,146,142,255))
+    n=int(max(0,t-.45)*cps); s=palabra[:n]
+    if n<=0: d.text((214,y),'Añade un comentario…',font=_F(44),fill=(150,144,140,255),anchor='lm')
+    else: d.text((214,y),s,font=_F(66),fill=(22,18,18,255),anchor='lm')
+    if n>0 and int(t*4)%2==0: q=218+d.textlength(s,font=_F(66)); d.rectangle([q,y-34,q+5,y+34],fill=(22,18,18,255))
+    li=n>len(palabra); p=1+.08*math.sin(t*12) if li else 1; r=44*p; d.rounded_rectangle([W-226-10*(p-1),y-r,W-98,y+r],44,fill=(*acento,255) if n else (190,186,182,255)); d.polygon([(W-178,y-19),(W-178,y+19),(W-142,y)],fill=(255,255,255,255)); return _une(f,im,cl(t/.1),dy=-60*(1-back(t/.35)))
+# 16. ONDA: transición circular que nace de un punto (contacto, golpe, clic) y transforma a en b
+def onda(a,b,k,cx,cy,col=(255,235,205)):
+    H,W=a.shape[:2]; yy,xx=np.mgrid[0:H,0:W].astype(np.float32); r=np.hypot(xx-cx,yy-cy)+14*np.sin(np.arctan2(yy-cy,xx-cx)*9+k*7); R=eio(k)*np.hypot(max(cx,W-cx),max(cy,H-cy))*1.08; m=np.clip((R-r)/6,0,1)[...,None]; g=np.exp(-((r-R)/34)**2)*.75+np.exp(-((r-R)/5)**2); d=np.exp(-((r-R)/60)**2)*16*(1-k); q=cv2.remap(b,(xx+d).astype(np.float32),yy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); return np.clip(a*(1-m)+q*m+g[...,None]*np.array(col)*(1-k*.6),0,255).astype(np.uint8)

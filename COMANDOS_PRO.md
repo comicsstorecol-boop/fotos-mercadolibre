@@ -23,6 +23,12 @@ Orden de Fernando: todo lo aprendido de los videos de referencia (Stark, tutoria
 | magia, fuego, energía | fondos vivos, partículas, resplandor, luz que tiñe la figura |
 | lista o top | `paso` (n/12 + título + cápsula) |
 | pregunta real de un seguidor | `comentario` al abrir (solo comentarios reales; ocultar nombre y foto) |
+| "en ese instante", el momento decisivo | TIEMPO DETENIDO: la acción se congela y la cámara gira (`tau` fijo) + casi silencio |
+| "¿y si no hubiera…?", volver atrás | REBOBINANDO (`tau` al revés) + sonido invertido |
+| origen, "cómo está hecho", el secreto por dentro | desmontar: SIN COLOR -> MALLA -> HUESOS -> MONTANDO con `onda` |
+| poder que altera las leyes, magia, sueño | GRAVEDAD: 0 (`flota`) |
+| "hay miles iguales", ejército, clones | multitud de maniquíes en la misma pose |
+| personaje sin foto de figura (guardia, ladrón, víctima, científico) | maniquí genérico de `maniqui.js` |
 | cierre | `llamado` (comenta UNA palabra) o `vaho`; final que empalma con el inicio |
 
 ## 3. Catálogo
@@ -49,8 +55,15 @@ Orden de Fernando: todo lo aprendido de los videos de referencia (Stark, tutoria
 | Cielo, rayos, capa al viento | tormenta | mundo.js: `SK`, `rayo`, `figura` |
 | Luna, Tierra, letras de piedra, polvo | espacio | mundo.js |
 | Resplandor, mapeo tonal, etalonaje, grano, aberración leve | acabado de cine | `blo`, ACES, pase `col` |
+| Maniquí genérico | elenco sin rostro: ropa, color, sombrero o casco, 12 poses que se mezclan, caminar y correr con pies clavados | maniqui.js: `crea`, `.pose`, `.anda` |
+| Estilo cómic (tinta y pintura) | sombra por escalones + línea negra en bordes + papel | accion.js: `pin`, pase `ti` |
+| Control del tiempo | parar, rebobinar, cámara lenta | accion.js: `tau` |
+| Sin gravedad | todo flota y luego cae | accion.js: `flota` |
+| Desmontar la escena | gris, malla, huesos | accion.js: `modo` |
+| Explosión de cómic | fuego y humo por escalones, escombros, papeles | accion.js: `pu`, `es`, `ho` |
+| Carro genérico | diseño propio, con llantas que giran | accion.js: `carro` |
 ### Pantalla (vivo/pro.py)
-`contador` · `comentario` · `tachado` · `paso` · `llamado` · `vaho` · `color` (cine, terror, noche_neon, recuerdo, heroico, hielo, veneno) · `desenfoque` · `piso_mojado` (aplicar al FONDO antes de pegar la figura) · `contacto` · `cortina`
+`contador` · `comentario` · `tachado` · `paso` · `llamado` · `vaho` · `color` (cine, terror, noche_neon, recuerdo, heroico, hielo, veneno) · `desenfoque` · `piso_mojado` (aplicar al FONDO antes de pegar la figura) · `contacto` · `cortina` · `etiqueta` · `lista` · `estado` (rec, pausa, atrás) · `barra_comentario` · `onda`
 ### 2.5D (vivo/vivo.py y vivo/doom.py)
 cámara con profundidad, fuego y humo que fluyen, figura con luz y capa al viento, niebla, chispas, barrido, línea de luz, palabra que explota (`e5`), imagen dentro de las letras (`e0`), holograma -> real (`e2`), metal al rojo (`e7`), grieta (`e6`), mosaico y contador de años (`e10`), frase borrosa -> nítida (`frase`).
 ### Sonido (OBLIGATORIO desde el 31-dic-2026: leer sonido_pro/LEEME.md)
@@ -68,6 +81,10 @@ cámara con profundidad, fuego y humo que fluyen, figura con luz y capa al vient
 - El personaje 3D articulado es ORIGINAL (narrador encapuchado). Personajes con derechos: NUNCA modelarlos; van con las fotos de las figuras de Fernando, planas y sin deformar.
 - Pendientes: trazado de rayos (sin tarjeta gráfica es inviable), dispersión interna en piel 3D (el narrador no muestra piel), relleno de país en mapa, TV retro y recortes de prensa como plantilla.
 - Render de calle.js: ~6 s por cuadro a 1080x1920 por proceso (2 procesos).
+
+## 4b. Elegir el estilo visual (uno por short, no mezclar)
+- REAL OSCURO (calle.js, mundo.js): terror, misterio, villanos, drama. - CÓMIC (accion.js): acción, superhéroes, humor, "qué pasaría si". - VIVO 2.5D: cuando mandan las fotos de las figuras de Fernando.
+- Las figuras conocidas van como foto; el maniquí hace de extras. Nunca vestir al maniquí con el traje o los colores que delaten a un personaje con derechos (rojo y dorado con casco, azul con estrella, etc.).
 
 ## 5. Revisión antes de entregar
 Cara ampliada · 12 cuadros alrededor de cada corte · textos que no tapen la cara ni choquen con letreros · blancos quemados · pies que no patinen · palabras bien escritas · volumen · que cada efecto cuente algo (si sobra, se quita).

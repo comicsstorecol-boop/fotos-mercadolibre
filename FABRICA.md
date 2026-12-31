@@ -174,3 +174,5 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 
 ## PRONUNCIACIÓN (31-dic-2026)
 - `pronunciacion.json` guarda las correcciones de Fernando y manda sobre `PRON_BASE`. Tipos: `en`, `es`, `ipa` (fonemas exactos). Se carga sola en todos los videos. `_en_prueba_B`: opciones latinas que él aún debe aprobar.
+- ESTADO (31-dic-2026): los 13 dudosos quedaron en versión latina (opción B) y Iron Man, Black Panther y Winter Soldier corregidos por Fernando. El motor quita la "s" fantasma del final de frases cortas (`sin_ese` en generador.py). Nombre nuevo: agregarlo a `pronunciacion.json` y transcribirlo con parakeet antes de usarlo.
+- `mundo3d/maniqui.js` + `accion.js`: elenco genérico sin rostro, estilo cómic y control del tiempo.

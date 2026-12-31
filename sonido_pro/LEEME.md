@@ -12,3 +12,5 @@ Temas: lluvia, trueno, paso, paso_mojado, paso_nieve, pisada_gigante, explosion,
 5. Impactos en el cuadro del contacto; barridos con el pico en la mitad del movimiento; subidas terminan en el golpe.
 6. OBLIGATORIO antes de entregar: `oido.py linea` y `oido.py revisa mix.wav cues.json --voz`. Corregir RARO y NO SE OYE que importen. La voz siempre se entiende (transcribirla).
 7. El modelo se equivoca en mezclas densas: "RARO" es una alerta para escuchar el sonido suelto (`oido.py que`), no una verdad.
+
+- Explosión: usar `m.explosion(t)`; los archivos sueltos no suenan a explosión (comprobado con oido.py).

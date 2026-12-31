@@ -1,8 +1,8 @@
 {
  "_nota": "Correcciones de pronunciación aprobadas o en prueba. Tipos: en=inglés, es=leer así en español, ipa=fonemas exactos",
  "hawkeye": [
-  "en",
-  "Hawkeye"
+  "ipa",
+  "xˈokaɪ"
  ],
  "scarlet": [
   "en",
@@ -17,20 +17,20 @@
   "Ant-Man"
  ],
  "wasp": [
-  "en",
-  "Wasp"
+  "ipa",
+  "wˈɔsp"
  ],
  "falcon": [
   "en",
   "Falcon"
  ],
  "winter": [
-  "en",
-  "Winter"
+  "ipa",
+  "wˈinteɾ"
  ],
  "soldier": [
-  "en",
-  "Soldier"
+  "ipa",
+  "sˈoldʒeɾ"
  ],
  "war": [
   "en",
@@ -61,8 +61,8 @@
   "Grimm"
  ],
  "cyclops": [
-  "en",
-  "Cyclops"
+  "ipa",
+  "sˈaɪklops"
  ],
  "jean": [
   "en",
@@ -85,8 +85,8 @@
   "Beast"
  ],
  "mystique": [
-  "en",
-  "Mystique"
+  "ipa",
+  "mistˈik"
  ],
  "daredevil": [
   "en",
@@ -125,16 +125,16 @@
   "Star-Lord"
  ],
  "gamora": [
-  "en",
-  "Gamora"
+  "ipa",
+  "ɡamˈoɾa"
  ],
  "groot": [
   "en",
   "Groot"
  ],
  "ultron": [
-  "en",
-  "Ultron"
+  "ipa",
+  "ˈultɾon"
  ],
  "nick": [
   "en",
@@ -148,19 +148,48 @@
   "en",
   "Gorr"
  ],
- "_en_prueba_B": {
-  "thor": "tˈoɾ",
-  "hawkeye": "xˈokaɪ",
-  "wasp": "wˈɔsp",
-  "loki": "lˈoki",
-  "thanos": "tˈanos",
-  "galactus": "ɡalˈaktus",
-  "magneto": "maɡnˈeto",
-  "cyclops": "sˈaɪklops",
-  "mystique": "mistˈik",
-  "ultron": "ˈultɾon",
-  "deadpool": "dˈɛdpˌul",
-  "octopus": "ˈoktopus",
-  "gamora": "ɡamˈoɾa"
- }
+ "thor": [
+  "ipa",
+  "tˈoɾ"
+ ],
+ "loki": [
+  "ipa",
+  "lˈoki"
+ ],
+ "thanos": [
+  "ipa",
+  "tˈanos"
+ ],
+ "galactus": [
+  "ipa",
+  "ɡalˈaktus"
+ ],
+ "magneto": [
+  "ipa",
+  "maɡnˈeto"
+ ],
+ "deadpool": [
+  "ipa",
+  "dˈɛdpˌul"
+ ],
+ "octopus": [
+  "ipa",
+  "ˈoktopus"
+ ],
+ "iron": [
+  "ipa",
+  "ˈaɪɹon"
+ ],
+ "man": [
+  "ipa",
+  "mˈæn"
+ ],
+ "black": [
+  "ipa",
+  "blˈak"
+ ],
+ "panther": [
+  "ipa",
+  "pˈanteɾ"
+ ]
 }

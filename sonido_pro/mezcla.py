@@ -49,6 +49,9 @@ class Mezcla:
         while len(y)<n+SR: y[-f:]=y[-f:]*k[::-1]+x[:f]*k; y=np.concatenate([y,x[f:]])
         if ancho: d=int(.37*len(x)); y=np.stack([y[:n,0],np.roll(y[:,1],d)[:n]],1)
         y=y[:n]; y=y/(np.sqrt((y**2).mean())+1e-9)*10**((db-14)/20); e=np.ones(n); i,z=int(entra*SR),int(sale*SR); e[:i]*=np.linspace(0,1,i); e[n-z:]*=np.linspace(1,0,z); i0=int(a*SR); s.b[bus][i0:i0+n]+=(y*e[:,None])[:len(s.b[bus])-i0]; return c['id']
+    def explosion(s,t,db=0.,hasta=None,sale=.25,pan=0.):
+        """receta comprobada con oido.py: cuerpo + retumbo + golpe grave (sueltas no suenan a explosión)"""
+        s.pon('explosion_08',t,db=db,hasta=hasta,sale=sale,pan=pan); s.pon('trueno_01',t,db=db-2,hasta=(hasta+.3) if hasta else None,sale=sale,pan=pan,revisar=False); s.pon('cinematic-drum-big',t,db=db-3,vel=.7,hasta=hasta,sale=sale,revisar=False); s.pon('guerra_lejana_01',t,db=db-6,hasta=hasta or 1.5,sale=sale,revisar=False)
     def pista(s,x,bus,t=0.,db=0.): x=lee(x) if isinstance(x,str) else np.asarray(x,np.float32); x=x if x.ndim==2 else np.repeat(x[:,None],2,1); i=int(t*SR); x=x[:len(s.b[bus])-i]; s.b[bus][i:i+len(x)]+=x*10**(db/20)
     def voz(s,x,t=0.,db=0.): s.pista(x,'voz',t,db)
     def musica(s,x,t=0.,db=-12.): s.pista(x,'mus',t,db)

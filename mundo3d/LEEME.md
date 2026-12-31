@@ -18,3 +18,7 @@ Las 12 órdenes y dónde están en mundo.js: malla esculpida (roca, luna), esque
 `personaje.js` (narrador encapuchado original, articulado) + `calle.js` (mundo) + `plan_calle.py` (cámara, gestos y foco por cuadro; escribe A.json y B.json) + `audio_calle.py` + `montaje_calle.py`.
 En una carpeta con node_modules, anton.ttf, index.html apuntando a /calle.js y carpetas fr/ y q/: `python3 plan.py`, `node render.mjs A.json 8151 1080 1920` y B en paralelo (~13 min), `python3 audio.py`, `python3 montaje.py salida.mp4` (nombres sin `_calle`). `render.mjs` sirve la carpeta actual (o la de la variable RAIZ).
 Para que hable: `boca` = volumen de la voz 0-1 por cuadro. Otro mundo: importar `narrador` y agregarlo a la escena.
+
+## Acción estilo cómic (31-dic-2026, demo de 13 s)
+`maniqui.js` + `accion.js` + `plan_accion.py` + `audio_accion.py` + `montaje_accion.py`. Igual que la calle: index.html apuntando a /accion.js, `node render.mjs A.json 8171 1080 1920` y B (~8 min en 2 procesos). Toda la acción es función de `tau`; `flota` 0-1 quita la gravedad; `modo` normal|gris|malla|huesos.
+Poses: quieto, te, alto, empuja, vuela, cae, cubre, lleva, trato, heroe, derrota (mezclables: `pose([['alto',.4],['empuja',.6]])`).

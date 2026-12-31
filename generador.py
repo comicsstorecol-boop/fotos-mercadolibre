@@ -202,13 +202,42 @@ def tts_engine():
                 if post and post[0] in ".,;:!?…": out[-1] = out[-1] + post[0]
             else: buf.append(w)
         flush(); return " ".join(out)
+    def sin_ese(y, sr, fon):
+        """Quita la "s" fantasma que la voz base agrega al final de frases cortas ("Iron Man" sonaba "Iron mas"). Oído de Fernando, 31-dic-2026.
+        Solo actúa si el texto NO termina en un sonido de soplo; compara cada tramo entre pausas con su pedazo de fonemas."""
+        import re as _re
+        y = np.array(y, np.float32); h = int(.01 * sr); n = len(y) // h
+        if n < 12: return y
+        W = np.stack([y[i * h:(i + 1) * h] for i in range(n)]) * np.hanning(h); X = np.abs(np.fft.rfft(W, 1024)) ** 2; fr = np.fft.rfftfreq(1024, 1 / sr)
+        ene = 10 * np.log10(X.sum(1) + 1e-9); alto = X[:, fr > 3800].sum(1) / (X.sum(1) + 1e-9); piso = ene.max() - 42; voz = ene > piso
+        tr, i = [], 0
+        while i < n:
+            if voz[i]:
+                j = i
+                while j < n and (voz[j] or voz[j:j + 12].any()): j += 1
+                tr.append((i, j)); i = j
+            i += 1
+        cl_ = [c.strip(" \"'ˈˌ") for c in _re.split(r"[.,;:!?¡¿…]+", fon) if c.strip(" \"'ˈˌ")]
+        pares = list(zip(tr, cl_)) if len(tr) == len(cl_) else ([(tr[-1], cl_[-1])] if tr and cl_ else [])
+        for (i, j), c in pares:
+            fin = c.rstrip("ːˑʰ̩ ")[-1:]
+            if fin in "szʃʒθfxçðʂ" or _re.search(r"[szʃʒθfxð][tkpdˈˌː]*$", c): continue   # Beast, Hulks… sí llevan soplo
+            while j > i and not voz[j - 1]: j -= 1
+            q = j
+            while q > i and q > j - 10 and ene[q - 1] < ene.max() - 30: q -= 1   # colita casi muda
+            k = q
+            while k > i and (alto[k - 1] > .45 or not voz[k - 1]): k -= 1
+            dura = (q - k) * .01; deja = .02 if fin in "tkpdbɡg" else 0.
+            if dura < .03 + deja or dura > .30: continue
+            a0 = int((k * h) + deja * sr); b0 = min(len(y), (j + 3) * h); r = min(int(.012 * sr), b0 - a0); g = np.zeros(b0 - a0, np.float32); g[:r] = np.linspace(1, 0, r); y[a0:b0] *= g
+        return y
     def base_voice(txt, pron=None):
         if kok and pron and any(w.strip(".,;:!?¡¿…\"'").lower() in pron for w in txt.split()):
-            y, ksr = kok.create(fonemas(txt, pron), voice="em_alex", speed=float(os.environ.get("VOZ_SPEED", "1.0")), is_phonemes=True)
+            _f = fonemas(txt, pron); y, ksr = kok.create(_f, voice="em_alex", speed=float(os.environ.get("VOZ_SPEED", "1.0")), is_phonemes=True); y = sin_ese(y, ksr, _f)
             import librosa
             return librosa.resample(y.astype(np.float32), orig_sr=ksr, target_sr=SR).astype(np.float32)
         if kok:
-            y, ksr = kok.create(txt, voice="em_alex", speed=float(os.environ.get("VOZ_SPEED", "1.0")), lang=ACENTO)
+            y, ksr = kok.create(txt, voice="em_alex", speed=float(os.environ.get("VOZ_SPEED", "1.0")), lang=ACENTO); y = sin_ese(y, ksr, kok.tokenizer.phonemize(txt, ACENTO))
             import librosa
             return librosa.resample(y.astype(np.float32), orig_sr=ksr, target_sr=SR).astype(np.float32)
         if MODO != "piper":
@@ -222,6 +251,7 @@ def tts_engine():
             return (y * min(0.89 / pico, 3.0)).astype(np.float32)
         if ref:
             y = _vc.convert(x, SR, ref.split(","))
+            y = sin_ese(y, 16000, fonemas(txt, pron or {}))   # el convertidor a veces la vuelve a meter
             x = torchaudio.functional.resample(torch.tensor(y)[None], 16000, SR)[0].numpy().astype(np.float32); x = _vc.pulir(x, SR)
         with tempfile.TemporaryDirectory() as td:
             sf.write(f"{td}/i.wav", x, SR)
