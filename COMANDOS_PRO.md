@@ -8,6 +8,18 @@ Orden de Fernando: todo lo aprendido de los videos de referencia (Stark, tutoria
 4. SIEMPRE (acabado base): sombra de contacto, luz de contorno, profundidad, partículas del ambiente, resplandor suave, mapeo tonal, gradación de color, grano y viñeta, sonido por acción.
 5. Tomas largas y continuas; movimiento de cámara con motivo.
 
+## CADA FIGURA CON SU PODER ATADO (pedido de Fernando, 31-dic-2026) — USAR SIEMPRE
+`vivo/poder_fig.py`: `f=poder(f,'thor_grito',t,alto,x,y)` pone la figura (foto plana, cara intacta) con SU efecto, su color y los puntos exactos (manos, ojos, pecho, pies, arma, varita, escudo).
+- 338 figuras atadas: Marvel, Harry Potter, Doom, Dragon Ball, Naruto, One Piece, Demon Slayer, Jujutsu Kaisen y Los Simpson. Catálogo visual: `biblioteca/figuras/_poderes/hoja_1..7.jpg`.
+- `nivel='corto'` (completo), `'largo'` (medido) o `'calma'` (apenas); `k` sube o baja; `solo=`/`sin=` eligen efectos. Vertical y horizontal.
+- En cortos: entrar con poca fuerza y crecer (`k` de 0 a 1 en 0,4 s) cuando la voz dice el nombre o el poder. En largos: `calma` mientras se narra y `corto` solo en el momento FUERTE del capítulo.
+- 26 efectos: aros, brillo, burbuja, cartas, cinta (agua/fuego/energía), comic, emoji, garras, haz (ojos), humo, llama (aura), manos, metal, ojos, ondas, orbe, part (chispa, estrella, hoja, pétalo, burbuja, brasa), propulsor, rayos, reactor, red, sentido, sombra, suelo, tamano, velocidad.
+- Recetas en `vivo/poderes_fig.json` (primero `personaje_pose`, luego `personaje`). Puntos en `vivo/puntos_fig.json`.
+- FIGURA NUEVA (cada vez que Fernando mande una): recortar, guardar en biblioteca, `python3 vivo/atar_figura.py serie/nombre_pose [orbe=x,y]`, agregar receta si el personaje es nuevo y mirar la prueba.
+- Reemplaza a `explicativo/poderes.py` en videos nuevos. El fuego, la magia y los golpes son luz y partículas: no se dibuja ningún personaje.
+- Recortes flojos (borde dentado o restos de fondo; pedir foto mejor): reed_pie, reed_pelea, sue_campo, grupo_amigos, playset_casa. DC: sin figuras todavía.
+- Ejemplo: `ejemplos/efectos_por_tema/muestra_poderes.py`.
+
 ## TEMAS: los efectos son los mismos para todo (31-dic-2026)
 `vivo/efectos_fig.py` tiene los efectos del short de Iron Man hechos generales: `figura`, `chorro`, `luzp`, `rayo`, `choque`, `arco`, `llamas` (`TINTE_FUEGO` cambia el color), `explosion`, `pinta_holo`, `extra` (elenco 3D), `lugar` (cualquier fondo), `barra`. Probado con Harry Potter en vertical. Por tema solo cambian color, fondo, figura, sonido y para qué se usa:
 | Tema | Colores | Cómo se adaptan |
@@ -20,7 +32,7 @@ Orden de Fernando: todo lo aprendido de los videos de referencia (Stark, tutoria
 | Terror | rojo/negro, azul frío | niebla, silencio, `vaho`, luz que parpadea; pocos golpes |
 | Videojuegos / GTA | rosado/cian neón | `ciudad`, persecución, `barra` VIDAS, `estado` |
 | Cómics en general | según la editorial | tinta y papel (`accion.js`), viñetas, `nota` |
-Personajes con derechos: siempre con las fotos de las figuras de Fernando; sin foto, silueta genérica. Biblioteca hoy (figuras): Marvel 132, Simpson 94, Harry Potter 29, Doom 10. DC: NINGUNA; pedirlas a Fernando antes de hacer un tema de DC. Anime: revisar subcarpetas.
+Personajes con derechos: siempre con las fotos de las figuras de Fernando; sin foto, silueta genérica. Biblioteca hoy (figuras): Marvel 131, Simpson 93, Harry Potter 28, Doom 10, anime 73. DC: NINGUNA; pedirlas a Fernando antes de hacer un tema de DC.
 
 ## RITMO: CORTOS vs LARGOS (orden de Fernando, 31-dic-2026)
 APROBADO por Fernando: el estilo, los efectos y los cambios del short de Iron Man (Armor Wars) y de COMANDOS_PRO quedan en firme para TODOS los próximos cortos.
