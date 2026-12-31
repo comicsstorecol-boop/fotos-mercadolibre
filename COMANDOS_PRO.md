@@ -58,6 +58,7 @@ un sonido distinto por acción (explicativo/efectos.py), silencio + pitido tras 
 
 ## 4. Límites honestos
 - El narrador gamer NO se reemplaza por el 3D: va siempre tal cual en su setup, y Fernando mandará setups distintos por tema. El motor 3D es para OTROS personajes originales de las historias (aprobado 31-dic-2026).
+- MODELO 3D COMO EXTRAS EN SOMBRA (pedido de Fernando, 31-dic-2026): el esqueleto de personaje.js sirve de base para siluetas genéricas que actúan (guardias, ladrón, científico, soldado, multitud, víctima): contraluz, niebla y sin rostro. Cambiar cuerpo, ropa y pose. NO llevan nada que identifique a un personaje con derechos (ni escudo, casco, máscara, orejas, capa o emblema reconocibles, ni una combinación que lo delate). El personaje conocido sale con la foto de la figura de Fernando; la voz lo nombra.
 - El personaje 3D articulado es ORIGINAL (narrador encapuchado). Personajes con derechos: NUNCA modelarlos; van con las fotos de las figuras de Fernando, planas y sin deformar.
 - Pendientes: trazado de rayos (sin tarjeta gráfica es inviable), dispersión interna en piel 3D (el narrador no muestra piel), relleno de país en mapa, TV retro y recortes de prensa como plantilla.
 - Render de calle.js: ~6 s por cuadro a 1080x1920 por proceso (2 procesos).
