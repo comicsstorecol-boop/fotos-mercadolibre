@@ -16,9 +16,9 @@ APROBADO por Fernando: el estilo, los efectos y los cambios del short de Iron Ma
 Guía de dosis para largos (cifras propuestas por Claude, se ajustan con lo que diga Fernando y con la retención real):
 | Nivel | Parte del video | Qué lleva | Duración de cada toma |
 |---|---|---|---|
-| CALMA | ~75 % | narrador gamer, figuras y fondos con cámara lenta, niebla, polvo de luz, subtítulos | 6-12 s |
+| CALMA | ~77 % | narrador gamer, figuras y fondos con cámara lenta, niebla, polvo de luz, subtítulos | 6-12 s |
 | APOYO | ~20 % | `lista`, `contador`, `etiqueta`, `nota`, `tachado`, `ranuras`, `barra` por capítulo, comparaciones, cambio de foco | 4-8 s |
-| FUERTE | ~5 % | 3D, choque, explosión, fuego, tiempo detenido, holograma, pantalla partida | 4-8 s |
+| FUERTE | ~3 % | 3D, choque, explosión, fuego, tiempo detenido, holograma, pantalla partida | 4-8 s |
 1. Un momento FUERTE por capítulo (cada 3-4 min), más la apertura y el clímax: 10 a 12 en 40 min. Va en la frase que más importa del capítulo.
 2. Nunca dos FUERTES con menos de 90 s entre ellos. Después de uno, 20-30 s de calma.
 3. Curva: apertura fuerte (30 s) -> calma -> sube al final de cada capítulo -> el clímax es el mayor -> cierre tranquilo.
