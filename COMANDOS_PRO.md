@@ -1,0 +1,65 @@
+# COMANDOS PRO — catálogo de efectos y cuándo usarlos (31-dic-2026)
+Orden de Fernando: todo lo aprendido de los videos de referencia (Stark, tutorial Doom, noticia, hacker GTA, "hazlo realista", vuelo, Kraken, persecución y marinero) y de nuestras pruebas (Doom, Thor, Narrador 3D) se aplica a los próximos shorts SEGÚN LO PIDA CADA ESCENA, con el acabado más profesional posible. LEER ANTES DE HACER LA TABLA DE ESCENAS.
+
+## 1. Cómo decidir (en este orden)
+1. Voz primero. Luego TABLA DE ESCENAS: frase | qué se ve | motor | comandos | transición | sonido. Un comando solo entra si ayuda a CONTAR la frase.
+2. Motor: `vivo/` (2.5D: fondos + figuras de Fernando) = base. `mundo3d/` = 1 o 2 tomas fuertes por short. `vivo/pro.py` = recursos de pantalla sobre cualquiera.
+3. Presupuesto por short de 30-60 s: 1 gancho visual, 1-2 tomas 3D, 1 contador vivo, 1 cambio de foco, máximo 3 tipos de transición, 1 cierre con llamado. No meter los 40 efectos juntos.
+4. SIEMPRE (acabado base): sombra de contacto, luz de contorno, profundidad, partículas del ambiente, resplandor suave, mapeo tonal, gradación de color, grano y viñeta, sonido por acción.
+5. Tomas largas y continuas; movimiento de cámara con motivo.
+
+## 2. Elegir por lo que dice la frase
+| La frase habla de… | Comandos |
+|---|---|
+| peligro, alguien se acerca, cuenta regresiva | `contador` con alerta, luz de contorno, haz que barre, latido |
+| mito o error ("todos creen que…") | `tachado` y luego `cortina` hacia la verdad |
+| antes / después, transformación | `cortina` (gris -> final), holograma -> real |
+| secreto, "nadie vio…", dos personajes | cambio de foco (`foco`/`ap` en 3D, `desenfoque` en 2.5D) |
+| terror, misterio | niebla volumétrica, `color` terror, `vaho`, piso mojado, silencio + pitido |
+| explosión, ruptura, traición | palabra que se fragmenta, temblor, humo, silencio después |
+| cifra enorme (dinero, años, universos) | contador rodillo, mosaico que se multiplica, número gigante |
+| lugar o escala | toma 3D continua, neblina por distancia, mapa iluminado |
+| tormenta, mar, poder de rayo | Gerstner, espuma, rayos que iluminan la escena, reflejos |
+| magia, fuego, energía | fondos vivos, partículas, resplandor, luz que tiñe la figura |
+| lista o top | `paso` (n/12 + título + cápsula) |
+| pregunta real de un seguidor | `comentario` al abrir (solo comentarios reales; ocultar nombre y foto) |
+| cierre | `llamado` (comenta UNA palabra) o `vaho`; final que empalma con el inicio |
+
+## 3. Catálogo
+### 3D (mundo3d/)
+| Comando | Qué hace | Dónde |
+|---|---|---|
+| Blockout redondo | formas base con esferas y cápsulas, nunca cubos | personaje.js: funciones SDF |
+| Remesh | funde todo en una sola piel | personaje.js: `malla` |
+| Rigging | 15 huesos con pesos suaves | personaje.js: `pesos` |
+| Ciclo de andar | pies clavados (sin patinar), peso en la cadera, brazos | personaje.js: `anda` |
+| Gestos (blend shapes) | mirar, parpadear, máscara LED con la voz | `mira`, `parp`, `boca` (0-1 = volumen de la voz) |
+| Pelo a pelo (groom) | 9.000 mechones con viento | personaje.js: groom |
+| Tela procedural | canalé, arrugas, costuras, tela mojada | personaje.js: `tela`, `U.moja` |
+| Desplazamiento | adoquines con relieve real | calle.js: `adoq` |
+| Rugosidad | lo mojado brilla, lo seco no | calle.js: material del piso |
+| Reflejos planares | charcos con ondas de gotas | calle.js: `ag` |
+| Oclusión ambiental | oscurece rincones y contactos | calle.js: pase `ao` (`o.ao`) |
+| Sombras suaves | la figura pisa el suelo | luces con `shadow.radius` |
+| Luz de contorno | separa del fondo (fría + roja) | calle.js: `rim`, `rim2` |
+| Luz volumétrica | conos de farol y haz que barre | calle.js: `cono`, `o.barre` |
+| Profundidad de campo | cambio de foco con luces en bola | calle.js: pase `dof` (`o.foco`, `o.ap`) |
+| Lluvia y salpicaduras | gotas que rebotan en el piso | calle.js: `lluvia` |
+| Olas de Gerstner, dispersión interna, espuma | mar de tormenta | mundo.js: `oM` |
+| Cielo, rayos, capa al viento | tormenta | mundo.js: `SK`, `rayo`, `figura` |
+| Luna, Tierra, letras de piedra, polvo | espacio | mundo.js |
+| Resplandor, mapeo tonal, etalonaje, grano, aberración leve | acabado de cine | `blo`, ACES, pase `col` |
+### Pantalla (vivo/pro.py)
+`contador` · `comentario` · `tachado` · `paso` · `llamado` · `vaho` · `color` (cine, terror, noche_neon, recuerdo, heroico, hielo, veneno) · `desenfoque` · `piso_mojado` (aplicar al FONDO antes de pegar la figura) · `contacto` · `cortina`
+### 2.5D (vivo/vivo.py y vivo/doom.py)
+cámara con profundidad, fuego y humo que fluyen, figura con luz y capa al viento, niebla, chispas, barrido, línea de luz, palabra que explota (`e5`), imagen dentro de las letras (`e0`), holograma -> real (`e2`), metal al rojo (`e7`), grieta (`e6`), mosaico y contador de años (`e10`), frase borrosa -> nítida (`frase`).
+### Sonido
+un sonido distinto por acción (explicativo/efectos.py), silencio + pitido tras el golpe, pasos que crecen al acercarse, ambiente estéreo (mundo3d/audio_calle.py), música propia que sube, -14 LUFS.
+
+## 4. Límites honestos
+- El personaje 3D articulado es ORIGINAL (narrador encapuchado). Personajes con derechos: NUNCA modelarlos; van con las fotos de las figuras de Fernando, planas y sin deformar.
+- Pendientes: trazado de rayos (sin tarjeta gráfica es inviable), dispersión interna en piel 3D (el narrador no muestra piel), relleno de país en mapa, TV retro y recortes de prensa como plantilla.
+- Render de calle.js: ~6 s por cuadro a 1080x1920 por proceso (2 procesos).
+
+## 5. Revisión antes de entregar
+Cara ampliada · 12 cuadros alrededor de cada corte · textos que no tapen la cara ni choquen con letreros · blancos quemados · pies que no patinen · palabras bien escritas · volumen · que cada efecto cuente algo (si sobra, se quita).

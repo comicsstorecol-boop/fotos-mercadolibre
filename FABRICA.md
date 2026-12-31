@@ -156,4 +156,10 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 ## ESTILO VIVO (aprobado 31-dic-2026)
 - Carpeta `vivo/`: motor 2.5D (fondos con profundidad, fuego y humo que fluyen, figuras con luz y capa al viento, palabras que explotan, transiciones). Ejemplo completo: `vivo/doom.py` + `vivo/audio.py`. Sin Higgsfield por ahora.
 - Antes de animar, mostrarle a Fernando la tabla de escenas (voz | pantalla).
-- Carpeta `mundo3d/`: motor 3D real (mar con olas, Luna, rayos, letras de piedra, figuras en relieve). Leer `mundo3d/LEEME.md`. Usarlo en las tomas fuertes; `vivo/` para el resto.
+- Carpeta `mundo3d/`: motor 3D real (mar con olas, Luna, rayos, letras de piedra, figuras como foto plana). Leer `mundo3d/LEEME.md`. Usarlo en las tomas fuertes; `vivo/` para el resto.
+
+## COMANDOS PRO (31-dic-2026) — LEER SIEMPRE antes de un short
+- `COMANDOS_PRO.md`: catálogo de todos los efectos (Stark, Doom, Thor, persecución, marinero) y tabla "si la frase dice X, usar Y". Orden de Fernando: aplicarlos a los próximos cortos según lo necesite cada escena, con el acabado más profesional posible.
+- `vivo/pro.py`: contador vivo, comentario, tachado, pasos, llamado, vaho, color, desenfoque, piso mojado, contacto, cortina.
+- `mundo3d/personaje.js` + `calle.js`: narrador 3D articulado en calle con lluvia.
+- Las figuras de Fernando van como foto plana, sin relieve (corrección del 31-dic-2026).

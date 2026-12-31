@@ -13,3 +13,8 @@ Las 12 órdenes y dónde están en mundo.js: malla esculpida (roca, luna), esque
 - Sin destellos blancos en los cortes. Transiciones con motivo: rayo que barre, barrido vertical, fundido.
 - Continuidad: si el objeto se perdió, no vuelve a salir en la mano salvo que sea regreso al inicio.
 - Revisar SIEMPRE la cara ampliada y los 12 cuadros alrededor de cada corte antes de entregar.
+
+## Narrador 3D en la calle mojada (31-dic-2026, demo de 12 s)
+`personaje.js` (narrador encapuchado original, articulado) + `calle.js` (mundo) + `plan_calle.py` (cámara, gestos y foco por cuadro; escribe A.json y B.json) + `audio_calle.py` + `montaje_calle.py`.
+En una carpeta con node_modules, anton.ttf, index.html apuntando a /calle.js y carpetas fr/ y q/: `python3 plan.py`, `node render.mjs A.json 8151 1080 1920` y B en paralelo (~13 min), `python3 audio.py`, `python3 montaje.py salida.mp4` (nombres sin `_calle`). `render.mjs` sirve la carpeta actual (o la de la variable RAIZ).
+Para que hable: `boca` = volumen de la voz 0-1 por cuadro. Otro mundo: importar `narrador` y agregarlo a la escena.
