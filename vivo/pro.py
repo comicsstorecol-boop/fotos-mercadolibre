@@ -142,3 +142,86 @@ def barra_comentario(f,palabra,t,y=470,cps=7,acento=(235,52,44)):
 # 16. ONDA: transición circular que nace de un punto (contacto, golpe, clic) y transforma a en b
 def onda(a,b,k,cx,cy,col=(255,235,205)):
     H,W=a.shape[:2]; yy,xx=np.mgrid[0:H,0:W].astype(np.float32); r=np.hypot(xx-cx,yy-cy)+14*np.sin(np.arctan2(yy-cy,xx-cx)*9+k*7); R=eio(k)*np.hypot(max(cx,W-cx),max(cy,H-cy))*1.08; m=np.clip((R-r)/6,0,1)[...,None]; g=np.exp(-((r-R)/34)**2)*.75+np.exp(-((r-R)/5)**2); d=np.exp(-((r-R)/60)**2)*16*(1-k); q=cv2.remap(b,(xx+d).astype(np.float32),yy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); return np.clip(a*(1-m)+q*m+g[...,None]*np.array(col)*(1-k*.6),0,255).astype(np.uint8)
+# ---------------- RECURSOS DE RETENCIÓN (video "ganchos", 31-dic-2026)
+_SER='/home/claude/kit-fabrica/fuentes/PlayfairItalic.ttf'
+# 17. RANURAS: casillas numeradas VACÍAS que se llenan (el cerebro quiere verlas completas). textos=[str|None], llena=(índice,0..1)
+def ranuras(f,textos,t,llena=None,y=1180,alto=112,solo=None,x=150):
+    W=f.shape[1]; im=_capa(f); d=ImageDraw.Draw(im); g=alto+26
+    for i,s in enumerate(textos):
+        if solo is not None and i!=solo: continue
+        yy=y+(0 if solo is not None else i*g)-40*(1-back((t-.07*i)/.3)); 
+        if t<.07*i: continue
+        d.rounded_rectangle([x,yy,W-x,yy+alto],22,fill=(34,38,46,245),outline=(112,120,134,255),width=3); d.rounded_rectangle([x+112,yy+15,W-x-16,yy+alto-15],12,fill=(6,8,13,255),outline=(66,72,84,255),width=2)
+        k=1. if s and (llena is None or llena[0]!=i) else (cl(llena[1]) if s and llena else 0.); d.text((x+56,yy+alto/2),str(i+1),font=_F(60),fill=(255,190,84,255) if k>0 else (222,226,234,255),anchor='mm')
+        if k>0:
+            x1=x+118+(W-2*x-140)*eio(k); d.rounded_rectangle([x+118,yy+21,max(x+134,x1),yy+alto-21],9,fill=(246,160,52,255)); F=_F(50,_SER); z=50
+            while d.textlength(s,font=F)>W-2*x-170: z-=2; F=_F(z,_SER)
+            if k>.8: d.text(((x+112+W-x-16)/2,yy+alto/2-3),s,font=F,fill=(30,16,4,int(255*cl((k-.8)/.18))),anchor='mm')
+            if k<1: d.rounded_rectangle([x1-10,yy+16,x1+6,yy+alto-16],8,fill=(255,246,214,255))
+    return _une(f,im)
+# 18. SUBTÍTULO MIXTO: palabra actual blanca y gruesa, las dichas en gris fino, la clave en cursiva con serifa. pal=[(t0,t1,palabra)]
+def subtitulo(f,t,pal,clave=(),y=360,tam=66,ancho=860,oscuro=False):
+    P=[p for p in pal if p[0]-.05<=t]
+    if not P or t>pal[-1][1]+.5: return f
+    W=f.shape[1]; im=_capa(f); d=ImageDraw.Draw(im); L=[[]]; an=0; it=[]
+    for a,b,w in pal: k=w.strip('.,;:¿?¡!…«»"').lower() in clave; F=_F(int(tam*1.12),_SER) if k else _F(tam); it.append((a,b,w,k,F,d.textlength(w,font=F)))
+    for q in it:
+        if an+q[5]>ancho and L[-1]: L.append([]); an=0
+        L[-1].append(q); an+=q[5]+tam*.28
+    act=max(i for i,q in enumerate(it) if q[0]-.05<=t); n=0; li=0
+    for j,l in enumerate(L):
+        if act>=sum(len(m) for m in L[:j]): li=j
+    ini=max(0,li-1); f=sombra_txt(f,120,y-60,W-120,y+tam*1.3*(li-ini)+60,.58)
+    for j,l in enumerate(L):
+        x=(W-(sum(q[5] for q in l)+tam*.28*(len(l)-1)))/2
+        for a,b,w,k,F,wd in l:
+            e=eo((t-a+.05)/.16)
+            if t>=a-.05 and ini<=j<=li:
+                now=n==act; c=((20,18,16) if oscuro else (255,255,255)) if now else ((110,106,100) if oscuro else (214,217,224)); d.text((x,y+(j-ini)*tam*1.3+18*(1-e)),w,font=F,fill=((255,196,92) if k and not oscuro else c)+(int(255*e*(1 if now or k else .85)),),anchor='lm',stroke_width=0 if k else (1 if now else 0),stroke_fill=c+(255,))
+            x+=wd+tam*.28; n+=1
+    return _une(f,im)
+# 19. BARRA DE TIEMPO/RETENCIÓN con brasa que avanza (cuánto falta, cuánto duró, progreso de una historia)
+def brasa(f,k,izq='',der='',y=1500,x=110):
+    H,W=f.shape[:2]; im=_capa(f); d=ImageDraw.Draw(im); d.rounded_rectangle([x,y,W-x,y+84],18,fill=(16,17,22,240),outline=(96,100,112,255),width=3)
+    for i in range(1,12): q=x+(W-2*x)*i/12; d.line([q,y+54,q,y+78],fill=(80,84,94,255),width=2)
+    f=_une(f,im); w=int((W-2*x-12)*cl(k)); 
+    if w>4:
+        g=np.linspace(0,1,w,dtype=np.float32)[None,:,None]; c=(1-g)*np.array([20,60,205])+g*np.array([70,190,255]); n=cv2.resize(_nube(W,H)[int(y)%200:int(y)%200+72,:w],(w,72))[...,None]; f[y+6:y+78,x+6:x+6+w]=np.clip(c*(.65+.7*n),0,255).astype(np.uint8); h=np.zeros((H//4,W//4,3),np.float32); cv2.circle(h,((x+6+w)//4,(y+42)//4),16,(60,150,255),-1); f=np.clip(f+cv2.resize(cv2.GaussianBlur(h,(0,0),13),(W,H))*.95,0,255).astype(np.uint8); cv2.line(f,(x+6+w,y-14),(x+6+w,y+98),(235,250,255),7,cv2.LINE_AA)
+    im=_capa(f); d=ImageDraw.Draw(im); d.text((x+6+max(w,60),y-70),izq,font=_F(92),fill=(255,216,130,255),anchor='mm'); d.text((W-x,y+130),der,font=_F(56),fill=(200,204,212,255),anchor='rm'); return _une(f,im)
+# 20. NOTA DE PAPEL que se escribe (idea, pista, confesión, prueba). titulo en cursiva roja
+def nota(f,titulo,texto,t,cps=24,giro=-2.5,ancho=760,y=430,clave=()):
+    W=f.shape[1]; F=_F(64); S=_F(76,_SER); tmp=ImageDraw.Draw(Image.new('L',(4,4))); L=[[]]; an=0
+    for w in texto.split(): k=w.strip('.,«»¿?¡!').lower() in clave; q=tmp.textlength(w+' ',font=S if k else F); (L.append([]),) if an+q>ancho-130 and L[-1] else 0; an=an+q if len(L[-1]) else q; L[-1].append((w,k,q))
+    h=230+92*len(L)+60; pa=Image.new('RGBA',(ancho,h),(236,229,212,255)); a=np.asarray(pa).copy(); n=cv2.resize(_nube(W,f.shape[0])[:400,:400],(ancho,h)); a[...,:3]=np.clip(a[...,:3]*(.86+.26*n[...,None]),0,255); pa=Image.fromarray(a); d=ImageDraw.Draw(pa); d.text((60,86),titulo,font=_F(78,_SER),fill=(196,66,40,255),anchor='lm'); d.line([62,138,62+240*eo(t/.4),138],fill=(196,66,40,255),width=5); c=int(max(0,t-.3)*cps); yy=212
+    for l in L:
+        x=60
+        for w,k,q in l:
+            if c<=0: break
+            d.text((x,yy),w[:c],font=S if k else F,fill=(38,34,30,255),anchor='lm'); c-=len(w)+1; x+=q
+        yy+=92
+    im=_capa(f); r=pa.rotate(giro,expand=True,resample=Image.BICUBIC); x0=(W-r.width)//2; so=Image.new('RGBA',r.size,(0,0,0,150)); so.putalpha(r.split()[3].point(lambda v:v*.55)); from PIL import ImageFilter as IF; im.paste(so,(x0+16,y+26),so); im=im.filter(IF.GaussianBlur(12)); f=_une(f,im,cl(t/.15)); im=_capa(f); im.paste(r,(x0,y),r); return _une(f,im,cl(t/.12),dy=90*(1-back(t/.4)))
+# 21. HUECO: entre varias cosas falta una (silueta vacía punteada); luego cae la pieza. pieza = RGBA de PIL; t_cae = cuándo aparece
+def hueco(f,pieza,t,t_cae,cx,cy,esc=1.):
+    p=pieza.resize((int(pieza.width*esc),int(pieza.height*esc)),Image.LANCZOS); x,y=int(cx-p.width/2),int(cy-p.height/2); a=np.asarray(p.split()[3]); m=np.zeros(f.shape[:2],np.uint8); X0,Y0,X1,Y1=max(0,x),max(0,y),min(f.shape[1],x+p.width),min(f.shape[0],y+p.height); m[Y0:Y1,X0:X1]=a[Y0-y:Y1-y,X0-x:X1-x]
+    k=(t-t_cae)/.28
+    if k<1:
+        s=cv2.GaussianBlur(m,(0,0),3).astype(np.float32)/255; f=(f*(1-.80*s[...,None])).astype(np.uint8); co,_=cv2.findContours((m>127).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+        for c in co:
+            for i in range(0,len(c)-10,26): cv2.polylines(f,[c[i:i+14]],False,(150,215,255),4,cv2.LINE_AA)
+    if k>0: im=_capa(f); im.paste(p,(x,y),p); f=_une(f,im,cl(k*2),esc=1+.9*(1-eo(k)))
+    return f
+# 22. DOS CELULARES que se pasan el video + cadena (llamado a compartir con ALGUIEN concreto)
+def celulares(f,pantalla,t,t_pasa=.7,y=560,alto=760):
+    W=f.shape[1]; w=int(alto*.485); pa=Image.fromarray(cv2.resize(pantalla,(w-22,alto-22),interpolation=cv2.INTER_AREA)[...,::-1]).convert('RGBA'); ma=Image.new('L',pa.size,0); ImageDraw.Draw(ma).rounded_rectangle([0,0,pa.width-1,pa.height-1],46,fill=255)
+    for i,(cx,g) in enumerate(((W*.29,5),(W*.71,-5))):
+        c=Image.new('RGBA',(w,alto),(0,0,0,0)); d=ImageDraw.Draw(c); d.rounded_rectangle([0,0,w-1,alto-1],56,fill=(30,33,42,255),outline=(150,156,170,255),width=5); on=i==0 or t>t_pasa+.35
+        if on: c.paste(pa,(11,11),ma)
+        else: d.rounded_rectangle([11,11,w-12,alto-12],46,fill=(14,18,30,255))
+        d.rounded_rectangle([w/2-48,26,w/2+48,52],13,fill=(6,6,8,255)); r=c.rotate(g,expand=True,resample=Image.BICUBIC); im=_capa(f); im.paste(r,(int(cx-r.width/2),y),r); f=_une(f,im,cl((t-.08*i)/.12),dy=140*(1-back((t-.08*i)/.4)),esc=1+(.05*math.exp(-8*(t-t_pasa-.35)) if i and on else 0))
+    k=(t-t_pasa)/.42
+    if 0<k<1.6:
+        P=[(W*.34+(W*.32)*u,y+alto*.32-260*math.sin(math.pi*u)) for u in np.linspace(max(0,k-.35),min(1,k),14)]; h=np.zeros_like(f,np.float32)
+        if k-.35<1: cv2.polylines(h,[np.array(P,np.int32)],False,(150,225,255),9,cv2.LINE_AA)
+        if k<1: cv2.circle(h,tuple(int(v) for v in P[-1]),20,(235,250,255),-1,cv2.LINE_AA)
+        f=np.clip(f+h+cv2.GaussianBlur(h,(0,0),18)*1.6,0,255).astype(np.uint8)
+    return f

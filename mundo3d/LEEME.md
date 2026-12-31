@@ -22,3 +22,7 @@ Para que hable: `boca` = volumen de la voz 0-1 por cuadro. Otro mundo: importar 
 ## Acción estilo cómic (31-dic-2026, demo de 13 s)
 `maniqui.js` + `accion.js` + `plan_accion.py` + `audio_accion.py` + `montaje_accion.py`. Igual que la calle: index.html apuntando a /accion.js, `node render.mjs A.json 8171 1080 1920` y B (~8 min en 2 procesos). Toda la acción es función de `tau`; `flota` 0-1 quita la gravedad; `modo` normal|gris|malla|huesos.
 Poses: quieto, te, alto, empuja, vuela, cae, cubre, lleva, trato, heroe, derrota (mezclables: `pose([['alto',.4],['empuja',.6]])`).
+
+## Mundos por ambiente (31-dic-2026, demo de 18,6 s)
+`mundos.js` + `plan_mundos.py` + `audio_mundos.py` + `montaje_mundos.py`. index.html apuntando a /mundos.js, además de maniqui.js, anton.ttf y node_modules. Copiar los .py sin `_mundos`. `node render.mjs A.json 8191 864 1536` y B en paralelo (~17 min para 446 cuadros); el montaje lo sube a 1080x1920. Primero SIEMPRE fotos a 540x960 de cada toma.
+La mezcla: los efectos bajo la voz necesitan unos 6 dB más de lo que parece; revisar con `oido.py revisa mix.wav cues.json --voz`.

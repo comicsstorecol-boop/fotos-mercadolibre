@@ -162,6 +162,8 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 - `COMANDOS_PRO.md`: catálogo de todos los efectos (Stark, Doom, Thor, persecución, marinero) y tabla "si la frase dice X, usar Y". Orden de Fernando: aplicarlos a los próximos cortos según lo necesite cada escena, con el acabado más profesional posible.
 - `vivo/pro.py`: contador vivo, comentario, tachado, pasos, llamado, vaho, color, desenfoque, piso mojado, contacto, cortina.
 - `mundo3d/personaje.js` + `calle.js`: narrador 3D articulado en calle con lluvia.
+- `mundo3d/mundos.js`: paisaje, ciudad y espacio (tabla por ambiente en COMANDOS_PRO.md).
+- Todo short usa las 3 fórmulas de gancho de COMANDOS_PRO.md (arranque, mitad, "mándaselo a…").
 - Las figuras de Fernando van como foto plana, sin relieve (corrección del 31-dic-2026).
 
 ## NARRADOR GAMER INTOCABLE + SETUPS POR TEMA (orden de Fernando, 31-dic-2026)

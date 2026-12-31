@@ -62,8 +62,20 @@ Orden de Fernando: todo lo aprendido de los videos de referencia (Stark, tutoria
 | Desmontar la escena | gris, malla, huesos | accion.js: `modo` |
 | Explosión de cómic | fuego y humo por escalones, escombros, papeles | accion.js: `pu`, `es`, `ho` |
 | Carro genérico | diseño propio, con llantas que giran | accion.js: `carro` |
+### Mundos por ambiente (mundo3d/mundos.js, 31-dic-2026)
+Todo se pide con `dibuja(escena,t,d,opciones)`; ejemplo completo en `plan_mundos.py`.
+| Ambiente | Qué trae | Usar cuando la frase habla de |
+|---|---|---|
+| `paisaje` | montañas erosionadas por agua, nieve según la pendiente, 15.000 pinos, niebla baja, lago con reflejo y luz en el fondo, destello de lente | origen, viaje, reino, soledad, "hace miles de años" |
+| `ciudad` | edificios que se arman solos, cuartos visibles tras cada ventana, carros, faroles, maniquí volador con estelas, letras gigantes hechas de edificios | persecución, vuelo, héroe, "alguien te mira", título del tema |
+| `espacio` | nebulosa, estrellas, agujero negro con anillo de luz que dobla el fondo (`masa`, `disco`) | multiverso, final, poder, destrucción, misterio cósmico |
+| mar | mundo.js (olas, espuma, luna) | tormenta, Thor, naufragio |
+| calle | calle.js (lluvia, charcos) | terror, crimen, misterio |
+Velocidad en cualquiera: `ant` + `mb` (desenfoque de movimiento), `fov` que se abre al acelerar, temblor pequeño de cámara, `est` (largo de las estelas).
+Letras de edificios: `le` .215 con `lz` a 70 m de la cámara; más grande, los edificios de los lados tapan la primera letra.
+
 ### Pantalla (vivo/pro.py)
-`contador` · `comentario` · `tachado` · `paso` · `llamado` · `vaho` · `color` (cine, terror, noche_neon, recuerdo, heroico, hielo, veneno) · `desenfoque` · `piso_mojado` (aplicar al FONDO antes de pegar la figura) · `contacto` · `cortina` · `etiqueta` · `lista` · `estado` (rec, pausa, atrás) · `barra_comentario` · `onda`
+`contador` · `comentario` · `tachado` · `paso` · `llamado` · `vaho` · `color` (cine, terror, noche_neon, recuerdo, heroico, hielo, veneno) · `desenfoque` · `piso_mojado` (aplicar al FONDO antes de pegar la figura) · `contacto` · `cortina` · `etiqueta` · `lista` · `estado` (rec, pausa, atrás) · `barra_comentario` · `onda` · `ranuras` (casillas vacías que se llenan) · `subtitulo` (palabra actual blanca, dichas en gris, clave en cursiva dorada) · `brasa` (barra que se quema) · `nota` (papel que se escribe) · `hueco` (silueta vacía y luego cae la pieza) · `celulares` (uno le pasa el video al otro)
 ### 2.5D (vivo/vivo.py y vivo/doom.py)
 cámara con profundidad, fuego y humo que fluyen, figura con luz y capa al viento, niebla, chispas, barrido, línea de luz, palabra que explota (`e5`), imagen dentro de las letras (`e0`), holograma -> real (`e2`), metal al rojo (`e7`), grieta (`e6`), mosaico y contador de años (`e10`), frase borrosa -> nítida (`frase`).
 ### Sonido (OBLIGATORIO desde el 31-dic-2026: leer sonido_pro/LEEME.md)
@@ -75,15 +87,21 @@ cámara con profundidad, fuego y humo que fluyen, figura con luz y capa al vient
 - `etiqueta` (esquinas + nombre) y `lista` (filas que se marcan bien o mal) en vivo/pro.py.
 - Subtítulo corto de 1-3 palabras en mayúscula, color según la emoción.
 
+### Ganchos de retención (video de ganchos, 31-dic-2026)
+1. ARRANQUE: negar lo que todos creen y dejar una pregunta abierta. "Esto no lo grabó nadie." / "A Tony no lo salvó la armadura."
+2. MITAD: anunciar lo que falta y NO decirlo todavía. "¿Y el tercero?" + pausa + casi silencio + `ranuras` con una casilla vacía o `hueco`.
+3. FINAL: nunca "compártelo". Nombrar a UNA persona: "Mándaselo a quien se iría contigo" + `celulares`.
+Regla: la promesa SIEMPRE se cumple dentro del video y el dato es verdadero. No usar las cifras de retención de ese video: son del autor, sin verificar.
+
 ## 4. Límites honestos
 - El narrador gamer NO se reemplaza por el 3D: va siempre tal cual en su setup, y Fernando mandará setups distintos por tema. El motor 3D es para OTROS personajes originales de las historias (aprobado 31-dic-2026).
 - MODELO 3D COMO EXTRAS EN SOMBRA (pedido de Fernando, 31-dic-2026): el esqueleto de personaje.js sirve de base para siluetas genéricas que actúan (guardias, ladrón, científico, soldado, multitud, víctima): contraluz, niebla y sin rostro. Cambiar cuerpo, ropa y pose. NO llevan nada que identifique a un personaje con derechos (ni escudo, casco, máscara, orejas, capa o emblema reconocibles, ni una combinación que lo delate). El personaje conocido sale con la foto de la figura de Fernando; la voz lo nombra.
 - El personaje 3D articulado es ORIGINAL (narrador encapuchado). Personajes con derechos: NUNCA modelarlos; van con las fotos de las figuras de Fernando, planas y sin deformar.
-- Pendientes: trazado de rayos (sin tarjeta gráfica es inviable), dispersión interna en piel 3D (el narrador no muestra piel), relleno de país en mapa, TV retro y recortes de prensa como plantilla.
+- Pendientes: interior tipo biblioteca con rayos de sol y polvo (aún no hecho), trazado de rayos (sin tarjeta gráfica es inviable), dispersión interna en piel 3D (el narrador no muestra piel), relleno de país en mapa, TV retro y recortes de prensa como plantilla.
 - Render de calle.js: ~6 s por cuadro a 1080x1920 por proceso (2 procesos).
 
 ## 4b. Elegir el estilo visual (uno por short, no mezclar)
-- REAL OSCURO (calle.js, mundo.js): terror, misterio, villanos, drama. - CÓMIC (accion.js): acción, superhéroes, humor, "qué pasaría si". - VIVO 2.5D: cuando mandan las fotos de las figuras de Fernando.
+- REAL OSCURO (calle.js, mundo.js, mundos.js): terror, misterio, villanos, drama. - CÓMIC (accion.js): acción, superhéroes, humor, "qué pasaría si". - VIVO 2.5D: cuando mandan las fotos de las figuras de Fernando.
 - Las figuras conocidas van como foto; el maniquí hace de extras. Nunca vestir al maniquí con el traje o los colores que delaten a un personaje con derechos (rojo y dorado con casco, azul con estrella, etc.).
 
 ## 5. Revisión antes de entregar
