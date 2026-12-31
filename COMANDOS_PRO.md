@@ -8,6 +8,28 @@ Orden de Fernando: todo lo aprendido de los videos de referencia (Stark, tutoria
 4. SIEMPRE (acabado base): sombra de contacto, luz de contorno, profundidad, partículas del ambiente, resplandor suave, mapeo tonal, gradación de color, grano y viñeta, sonido por acción.
 5. Tomas largas y continuas; movimiento de cámara con motivo.
 
+## RITMO: CORTOS vs LARGOS (orden de Fernando, 31-dic-2026)
+APROBADO por Fernando: el estilo, los efectos y los cambios del short de Iron Man (Armor Wars) y de COMANDOS_PRO quedan en firme para TODOS los próximos cortos.
+- CORTOS: energía completa. Plantilla `ejemplos/iron_armor_wars/`, 3 ganchos, un cambio visual por frase.
+- LARGOS (30-40 min): se usan los MISMOS efectos, pero más medidos y combinados con imágenes, figuras, fondos, narrador gamer y los efectos que ya teníamos. Que no quede explosivo: hay que manejar los tiempos.
+
+Guía de dosis para largos (cifras propuestas por Claude, se ajustan con lo que diga Fernando y con la retención real):
+| Nivel | Parte del video | Qué lleva | Duración de cada toma |
+|---|---|---|---|
+| CALMA | ~75 % | narrador gamer, figuras y fondos con cámara lenta, niebla, polvo de luz, subtítulos | 6-12 s |
+| APOYO | ~20 % | `lista`, `contador`, `etiqueta`, `nota`, `tachado`, `ranuras`, `barra` por capítulo, comparaciones, cambio de foco | 4-8 s |
+| FUERTE | ~5 % | 3D, choque, explosión, fuego, tiempo detenido, holograma, pantalla partida | 4-8 s |
+1. Un momento FUERTE por capítulo (cada 3-4 min), más la apertura y el clímax: 10 a 12 en 40 min. Va en la frase que más importa del capítulo.
+2. Nunca dos FUERTES con menos de 90 s entre ellos. Después de uno, 20-30 s de calma.
+3. Curva: apertura fuerte (30 s) -> calma -> sube al final de cada capítulo -> el clímax es el mayor -> cierre tranquilo.
+4. Re-gancho cada ~4 min con la fórmula 2 (anunciar y demorar), con recurso de APOYO y no con explosión.
+5. Máximo 2 tipos de transición por capítulo; el resto, corte simple o fundido suave. Temblor de cámara solo en FUERTE.
+6. No repetir el mismo efecto fuerte en dos capítulos seguidos.
+7. Sonido: camas suaves y pocos golpes en calma; diseño completo solo en FUERTE. La voz siempre manda.
+8. En la tabla de escenas del largo, agregar la columna NIVEL (calma/apoyo/fuerte) y contar los fuertes ANTES de renderizar.
+9. Tiempo de máquina: 1 min de 3D son ~1 hora de render. Por eso el 3D total de un largo no pasa de 1-1,5 min.
+10. Horizontal 1920x1080: rehacer el encuadre de cada efecto a lo ancho, no recortar el vertical. Probar en fotos primero (los efectos nuevos solo se han usado en vertical).
+
 ## 2. Elegir por lo que dice la frase
 | La frase habla de… | Comandos |
 |---|---|
