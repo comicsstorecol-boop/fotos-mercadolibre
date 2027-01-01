@@ -172,7 +172,7 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 - `frink` no es foto de figura sino un modelo digital: NO usar en videos hasta que Fernando lo apruebe o mande una foto.
 - Ejemplo: `ejemplos/efectos_por_tema/muestra_poderes.py`.
 - FORMATO DE DUELOS APROBADO. Siempre: entrada de 0,75 s con el logo + letrero de neón "Comics-Store" verde y fucsia con parpadeo, segundos 12-18 abajo y 32-38 arriba de todo, nunca en el centro (contra robo de contenido). Ver `ejemplos/versus/LEEME.md`.
-- CIERRE FIJO DE COMICS STORE en la serie de duelos: síguenos + únete a la familia + vitrina con figuras + Comics-Store.com.co, el paraíso del coleccionista (ver `ejemplos/versus/LEEME.md`).
+- CIERRE FIJO DE COMICS STORE en la serie de duelos: síguenos + únete a la familia + la vitrina de Fernando con sus productos en caja + Comics-Store.com.co escrito a máquina de escribir, el paraíso del coleccionista (ver `ejemplos/versus/LEEME.md`).
 - SERIE "¿QUIÉN GANA?" Marvel contra DC: `ejemplos/versus/LEEME.md` (estructura, reglas, duelos). 23 figuras nuevas (31-dic-2026): Zod, Doomsday, Peacemaker, Aquaman, Cyborg, Green Arrow, Catwoman, Hawkeye, Black Widow, Visión, Quicksilver. De DC ya solo faltan Joker, Harley, Lex y Darkseid.
 
 ## TEMAS: los efectos son los mismos para todo (31-dic-2026)

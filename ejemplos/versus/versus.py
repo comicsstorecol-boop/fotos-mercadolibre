@@ -9,7 +9,7 @@ from PIL import ImageDraw as ID
 import shutil;cv2.setNumThreads(1)
 # ------- duelo (cambiar esto para otro versus)
 A=dict(n='SUPERMAN',col=(70,140,255),bgr=(255,130,50));B=dict(n='THOR',col=(255,190,50),bgr=(40,170,255))
-CL=[['gana'],['enfureció'],['empate'],['rápido'],['rayos'],['magia','mágico'],['rayo'],['levanta'],['martillo'],['sola','mano'],['cae'],['superman'],['también'],['superman','thor'],['familia'],['miles']]
+CL=[['gana'],['enfureció'],['empate'],['rápido'],['rayos'],['magia','mágico'],['rayo'],['levanta'],['martillo'],['sola','mano'],['cae'],['superman'],['también'],['superman','thor'],['familia'],['miles'],['paraíso']]
 AR={}
 def arena(t,z=1.05,cx=.5,cy=.52,px=0,bl=3,luz=.85,cual='dd_arena'):
     if cual not in AR:
@@ -179,25 +179,41 @@ def s13(t,d):
         u=t-tq;im=P._capa(f);dd=ID.Draw(im);dd.rounded_rectangle([130,1080,950,1330],36,fill=(10,12,18,228),outline=(255,196,92,255),width=4);dd.text((540,1145),'COMENTA EL PRÓXIMO DUELO',font=P._F(46),fill=(255,205,90,255),anchor='mm');ca='____  vs  ____'if int(u*2)%2 else '____   vs   ____';dd.text((540,1245),'¿______  VS  ______?',font=P._F(64),fill=(255,255,255,255),anchor='mm');f=P._une(f,im,eo(u/.2),esc=1+.1*(1-eo(u/.25)))
     return sub(f,13,t,1470)
 # ---- CIERRE FIJO DE LA SERIE (orden de Fernando, 31-dic-2026): únete a la familia + vitrina con sus figuras + página
-VIT=[(538,292,['dc/superman_frente','marvel/thor_mjolnir','marvel/iron_pie','dc/batman_89']),(907,300,['anime/dragon_ball/goku_ssj','marvel/spidey_pose','simpsons/homer_dona','harrypotter/harry_pie']),(1247,296,['dc/wonder_pie','marvel/hulk_pie','dc/linterna_anillo','marvel/venom_ruge']),(1652,335,['marvel/vision_pie','dc/zod_grito','marvel/thanos_pie','dc/cyborg_pie'])]
-def vitrina(t,z=1.,n=9.,bl=0):
-    """vitrina con las figuras de Fernando; n = cuántas repisas ya se llenaron"""
-    if 'vit' not in C:
-        im=cv2.imread(f'{V.D}/img/vitrina.png');e=1920/im.shape[0];im=cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_AREA);x=int(275*2.5397);C['vit']=im[:H,x:x+W].copy()
-        import poder_fig as Q;C['vitf']=[]
-        for y,al,L in VIT:
-            for j,k in enumerate(L):
-                p=Q.ruta(k);q=cv2.imread(p,-1);ys,xs=np.where(q[...,3]>40);q=q[ys.min():ys.max()+1,xs.min():xs.max()+1];e=min(al/q.shape[0],262/q.shape[1]);q=cv2.resize(q,None,fx=e,fy=e,interpolation=cv2.INTER_AREA).astype(np.float32);a=q[...,3]/255;g=np.linspace(1.12,.86,q.shape[0])[:,None,None];C['vitf'].append((np.clip(q[...,:3]*g,0,255)*a[...,None],a,186+j*236,y))
-    f=C['vit'].copy()
-    for i,(c,a,x,y) in enumerate(C['vitf']):
-        u=n*4-i
+ES=1.5   # el mueble se arma a 1,5x para poder acercar la cámara sin perder nitidez
+VIT=[(409,186,['d_sup_classic','d_bat_jokers','d_sup_rebirth','d_bat_rebirth']),(613,152,['f_marvel','f_fnaf','f_gamora']),(829,168,['f_sonic','f_pinky']),(1014,140,['s_familia','s_ciudad','s_adultos']),(1258,200,['m_spidey','m_lizard','m_cyborg','m_tombstone','m_smythe'])]   # repisa (y), alto máximo, productos
+def _mueble():
+    k=1.1*ES;v=cv2.imread(f'{V.D}/img/vitrina_tienda.png');v=cv2.resize(v,(int(1024*k),int(1536*k)),interpolation=cv2.INTER_AREA);w,h=int(W*ES),int(H*ES);x=(v.shape[1]-w)//2;v=v[:,x:x+w];y0=h-v.shape[0];c=np.zeros((h,w,3),np.uint8);c[y0:]=v;t=cv2.GaussianBlur(v[:y0][::-1],(0,0),30);g=np.linspace(.35,.9,y0)[:,None,None];c[:y0]=(t*g).astype(np.uint8);f=40;a=np.linspace(0,1,f)[:,None,None];c[y0:y0+f]=(c[y0:y0+f]*a+t[-1:]*.9*(1-a)).astype(np.uint8)
+    P_=[];al=ES*1.1
+    for n,(y,am,L) in enumerate(VIT):
+        I=[]
+        for q in L: m=cv2.imread(f'{V.D}/prod/cut/{q}.png',-1);I.append((m,m.shape[1]/m.shape[0]))
+        # alto común por repisa, sin pasarse del ancho útil (165 a 860); las cajas de 2 filas van más altas
+        H_=[am if r<1.45 else min(am,255/r) for _,r in I];an=[a_*r for a_,(_,r) in zip(H_,I)];esp=[22,16,46,14,8][n];tot=sum(an)+esp*(len(an)-1);e=min(1,700/tot);xx=512-tot*e/2
+        for (m,r),a_,w_ in zip(I,H_,an):
+            hh,ww=int(a_*e*al),int(w_*e*al);it=cv2.INTER_AREA if hh<m.shape[0] else cv2.INTER_CUBIC;q=cv2.resize(m,(ww,hh),interpolation=it).astype(np.float32);b=q[...,3]/255;co=q[...,:3]
+            l=np.linspace(1.16,.84,hh)[:,None,None];X=np.linspace(-1,1,ww)[None,:,None];co=co*l*np.array([1.03,.93,.96]);co=co+np.clip(np.abs(X)-.90,0,.1)*10*np.array([150,30,110])*.35+np.clip((np.arange(hh)[:,None,None]-hh*.94)/(hh*.06),0,1)*np.array([40,120,20])*.45   # luz morada de los lados y verde del vidrio
+            P_.append((np.clip(co,0,255)*b[...,None],b,(xx+w_*e/2)*k-x,y*k+y0,n));xx+=(w_+esp)*e
+    return c,P_
+def vitrina(t,z=1.,n=9.,bl=0,cy=980,fy=None):
+    """mueble de la tienda con los productos en caja; n = repisas ya servidas (con decimales)"""
+    if 'vit' not in C: C['vit'],C['vitf']=_mueble()
+    F_=C['vit'].copy();ult={}
+    for c,a,x,y,r in C['vitf']:
+        ult[r]=ult.get(r,-1)+1;u=(n-r)*1.9-ult[r]*.22
         if u<=0: continue
-        e=back(min(1,u/2.2));h=c.shape[0];sombra(f,x,y-3,c.shape[1]*.42,9,.6)
-        r=(cv2.GaussianBlur(c[::-1],(0,0),3)*np.clip(1-np.arange(h)/46.,0,1)[:,None,None]*.28).astype(np.float32);pega(f,r,np.zeros(a.shape,np.float32),x,y+h)
-        if e<.99: s_=max(.05,e);c=cv2.resize(c,None,fx=s_,fy=s_);a=cv2.resize(a,None,fx=s_,fy=s_)
-        pega(f,c,a,x,y)
-    if z!=1: M=cv2.getRotationMatrix2D((540,980),0,z);f=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+        e=eo(u/.9);h,w=a.shape;dy=-(1-e)*70*ES
+        # sombra de contacto y reflejo en el vidrio
+        sx0,sx1=int(x-w*.56),int(x+w*.56);sy0,sy1=int(y-16*ES),int(y+14*ES);R=F_[sy0:sy1,max(0,sx0):sx1].astype(np.float32);yy,xx=np.mgrid[sy0:sy1,max(0,sx0):sx1].astype(np.float32);s_=np.exp(-(((yy-y)/(7*ES))**2))*np.clip((w*.54-np.abs(xx-x))/(w*.06),0,1)*.72*e;F_[sy0:sy1,max(0,sx0):sx1]=(R*(1-s_[...,None])).astype(np.uint8)
+        rh=int(26*ES);rf=cv2.GaussianBlur(c[::-1][:rh],(0,0),2.5)*np.linspace(.30,0,rh)[:,None,None]*e;gx=int(x-w/2);Y=int(y)
+        F_[Y:Y+rh,gx:gx+w]=np.clip(F_[Y:Y+rh,gx:gx+w]+rf,0,255).astype(np.uint8)
+        # sombra en la pared de atrás
+        pega_g(F_,np.zeros_like(c),cv2.GaussianBlur(a,(0,0),9*ES)*.42*e,x+9*ES,y+dy+2);pega_g(F_,c*e,a*e,x,y+dy)
+    gz=ES/z;M=np.float32([[1/gz,0,540-540*ES/gz],[0,1/gz,cy-cy*ES/gz if fy is None else 960-fy*z]]);f=cv2.warpAffine(F_,M,(W,H),flags=cv2.INTER_AREA if gz>1.2 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     return cv2.GaussianBlur(f,(0,0),bl) if bl else f
+def pega_g(f,c,a,x,y):
+    h,w=a.shape;x0,y0=int(x-w/2),int(y-h);X0,Y0,X1,Y1=max(0,x0),max(0,y0),min(f.shape[1],x0+w),min(f.shape[0],y0+h)
+    if X1<=X0 or Y1<=Y0: return
+    q=(slice(Y0-y0,Y1-y0),slice(X0-x0,X1-x0));f[Y0:Y1,X0:X1]=np.clip(f[Y0:Y1,X0:X1]*(1-a[q][...,None])+c[q],0,255).astype(np.uint8)
 def logo(f,x,y,alto,esc=1.,al=1.,halo=.5):
     if 'logo' not in C: C['logo']=cv2.imread(f'{V.D}/img/logo.png',-1)
     h=int(alto*esc);q=cv2.resize(C['logo'],(int(h*C['logo'].shape[1]/C['logo'].shape[0]),h),interpolation=cv2.INTER_AREA).astype(np.float32);a=q[...,3]/255*al;l=capa();luzp(l,x,y,alto*.62,(60,255,90),halo*al);suma(f,l);pega(f,q[...,:3]*a[...,None],a,x,y+h/2)
@@ -205,12 +221,22 @@ def s14(t,d):
     f=oscuro(vitrina(t,1.25+.05*t,bl=14),.5);e=back(cl((t-.02)/.35));logo(f,540,800,760,esc=max(.05,e)*(1+.012*math.sin(t*4)))
     txt(f,'SÍGUENOS',540,300,190,(255,255,255),(60,230,70),t=t-.05);u=t-pal(14,'únete');u>0 and txt(f,'ÚNETE A LA FAMILIA',540,1310,128,(255,255,255),(255,40,160),t=u);return sub(f,14,t,1480)
 def s15(t,d):
-    tw=pal(15,'en')-.05
-    if t<tw:
-        f=vitrina(t,lerp(1.,1.05,t/tw),n=(t+.12)/.28);f=P.sombra_txt(f,0,40,1080,225,.75);u=t-pal(15,'miles');u>0 and txt(f,'MILES DE FIGURAS',540,140,136,(255,255,255),(60,230,70),t=u);return sub(f,15,t,1755)
-    u=t-tw;f=oscuro(vitrina(t,lerp(1.05,1.16,eo(u/1.2)),bl=.01+7*eo(u/.4)),lerp(1,.48,eo(u/.4)));logo(f,540,640,660,esc=.9+.1*back(cl(u/.3)),al=cl(u/.15))
-    im=P._capa(f);dd=ID.Draw(im);dd.rounded_rectangle([50,1085,1030,1265],44,fill=(10,14,12,240),outline=(70,255,90,255),width=6);F=P._F(92);F=P._F(int(92*900/dd.textlength('Comics-Store.com.co',font=F)));dd.text((540,1172),'Comics-Store.com.co',font=F,fill=(255,255,255,255),anchor='mm');e=eo((u-.12)/.22);f=P._une(f,im,e,esc=1+.12*(1-e)+.012*max(0,math.sin(u*5)))
-    q=t-pal(15,'el');q>0 and txt(f,'EL PARAÍSO DEL COLECCIONISTA',540,1400,82,(255,110,200),(150,0,90),t=q);return f
+    a=eio((t-1.55)/.75);z=lerp(1.42,1.03+.05*(t/d),a);fy=lerp(lerp(735,1215,eio((t-.10)/1.45)),960+60*(z-1)/.1*.2,a);f=vitrina(t,z,n=(t+.12)/.28,fy=fy);u=(t-2.2)/.9   # recorre las repisas de cerca y abre a toda la vitrina
+    if 0<u<1: # destello que cruza el vidrio
+        xx=np.arange(W)[None]+np.arange(H)[:,None]*.45;b=np.exp(-((xx-lerp(-200,2200,u))/70)**2)*.30;b[:330]=0;f=np.clip(f+b[...,None]*np.array([255,225,235]),0,255).astype(np.uint8)
+    f=P.sombra_txt(f,0,40,1080,250,.55*cl((t-1.5)/.3)+.001);u=t-1.62;u>0 and txt(f,'MILES DE FIGURAS',540,160,136,(255,255,255),(60,230,70),t=u);return sub(f,15,t,1810,tam=54,ancho=1000)
+URL='Comics-Store.com.co'
+def tecleo():
+    """segundo (local) en que cae cada letra de la dirección"""
+    a=pal(16,'comics');b=pal(16,'co')+.10;r=np.random.default_rng(4);g=r.uniform(.75,1.25,len(URL));g=np.cumsum(g)-g[0];return [a+(b-a)*x/g[-1] for x in g]
+def s16(t,d):
+    e=eo(t/.35);f=oscuro(vitrina(t+3,1.08+.04*t/d,bl=.01+5*e,cy=1060),lerp(1,.50,e));logo(f,540,640,660,esc=.9+.1*back(cl(t/.3)),al=cl(t/.15))
+    K_=tecleo();n=sum(t>=q for q in K_);im=P._capa(f);dd=ID.Draw(im);dd.rounded_rectangle([50,1085,1030,1265],44,fill=(10,14,12,240),outline=(70,255,90,255),width=6);F=P._F(92);F=P._F(int(92*880/dd.textlength(URL,font=F)));x0=540-dd.textlength(URL,font=F)/2;dd.text((x0,1172),URL[:n],font=F,fill=(255,255,255,255),anchor='lm');x1=x0+dd.textlength(URL[:n],font=F)
+    if n<len(URL) or int((t-K_[-1])*2.6)%2==0: dd.rectangle([x1+5,1128,x1+13,1216],fill=(255,70,190,255))   # cursor
+    g=max(0,1-(t-K_[n-1])/.09) if n else 0;f=P._une(f,im,e,dy=3*g,esc=1+.10*(1-e))   # cada tecla empuja un poquito la placa
+    q=t-K_[-1]
+    if 0<q<.6: onda(f,540,1175,q,(120,255,140))
+    q=t-pal(16,'el');q>0 and txt(f,'EL PARAÍSO DEL COLECCIONISTA',540,1400,82,(255,110,200),(150,0,90),t=q);return f
 V.F['neon']='/home/claude/vs/f/pacifico.ttf'
 AGUA=[(12.,18.,1735),(32.,38.,68)]   # segundo inicial, final y altura (orden de Fernando: abajo y luego arriba de todo)
 def marca_agua(f,T):
@@ -235,7 +261,7 @@ def palabra_n(a,b): return V.palabra(a,'neon',b,(255,255,255),None)
 def entrada(t,d):
     """logo de la tienda desde el primer cuadro (sin pantalla negra)"""
     f=oscuro(vitrina(t,1.3-.10*t,bl=12),.55);e=eo(t/.22);logo(f,540,900,900,esc=lerp(1.22,1.,e)+.10*max(0,(t-.5)/.25)**2,halo=.75);onda(f,540,900,t-.06,(120,255,140));f=tembl(f,t,12*math.exp(-t*9));return f
-E_=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15]
+E_=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16]
 def cuadro(i):
     t=i/FPS
     if t<T0[0]-1e-6: return acabado(entrada(t,T0[0]),i,grano=4.,vin=.4)

@@ -3,7 +3,7 @@ sys.path[:0]=['/home/claude/kit-fabrica/explicativo']
 from lib import tiempos_palabras as TP
 from vs_voz import L as TX
 FPS=24;n_=len(TX)
-GAP=[.25,.30,.25,.25,.25,.35,.55,.55,.10,.55,.75,.45,.30,1.0,.30,1.1]
+GAP=[.25,.30,.25,.25,.25,.35,.55,.55,.10,.55,.75,.45,.30,1.0,.30,1.45,1.2]
 INTRO=18/24   # entrada con el logo
 T0=[];VT=[];W=[];t=INTRO
 for i,x in enumerate(TX):

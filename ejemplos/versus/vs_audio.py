@@ -39,6 +39,10 @@ p('whoosh-medium-soft',T[12]+.08,db=0);p('pop-medium-in',T[12]+pal(12,'dos'),db=
 for q in(12.,32.): p('electrico_04',q+.05,db=-9,revisar=False)
 # 14 y 15 cierre de la tienda
 p('whoosh-medium-soft',T[14]+.05,db=0);p('pop-medium-in',T[14]+.12,db=0);p('transform-fill',T[14]+pal(14,'únete'),db=-1)
-for k in range(4): p('pop-medium-in',T[15]+.02+.28*k,db=-2,pan=(-.4,.4)[k%2],var=1,revisar=k==0)
-u=T[15]+pal(15,'en')-.05;p('whoosh-medium-medium',u+.05,db=0);p('transform-fill',u+.25,db=1);p('notification-message-in-soft',T[15]+pal(15,'el'),db=1)
+for k in range(5): p(('foley-plastic-slide','impact-medium-soft')[k%2],T[15]+.02+.30*k,db=0,pan=(-.4,.4)[k%2],var=1,revisar=k==0)
+p('props-shop-bell',T[15]+1.55,db=-4)
+p('whoosh-medium-medium',T[16]+.05,db=-1)
+import versus as VS
+for k,q in enumerate(VS.tecleo()): p('tecla_0%d'%(1+k%2),T[16]+q,db=-1,var=1,pan=-.3+.6*k/18,revisar=k in(3,12));p('keyboard-letter-firm',T[16]+q,db=-3,var=1,revisar=False)
+p('tone-ding-high',T[16]+VS.tecleo()[-1]+.10,db=1)
 m.guarda('mix.wav',cues='cues.json',baja_voz=(.42,.5,.5))

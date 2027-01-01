@@ -13,7 +13,8 @@ L=["Superman contra Thor. ¿Quién gana?",
 "Y así también terminó en el cómic de dos mil tres.",
 "¿Estás de acuerdo? Comenta Superman o Thor. ¿Y qué duelo quieres ver después?",
 "Síguenos en Comics Store, y únete a la familia.",
-"Estas y miles de figuras más, en comics store punto com punto co. El paraíso del coleccionista."]
+"Estas y miles de figuras más.",
+"En comics store punto com punto co. El paraíso del coleccionista."]
 if __name__=='__main__':
     import sys;sys.path[:0]=['/home/claude/kit-fabrica','/home/claude/kit-fabrica/explicativo']
     import numpy as np,soundfile as sf,generador as G;from motor import PRON_BASE
