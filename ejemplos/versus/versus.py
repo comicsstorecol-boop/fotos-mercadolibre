@@ -66,10 +66,10 @@ def onda(f,x,y,u,col=(255,225,180)):
     o=np.zeros((H//4,W//4),np.float32);cv2.circle(o,(int(x/4),int(y/4)),int(330*eo(u/.6)),1,max(1,int(12*(1-u/.6))),cv2.LINE_AA);f[:]=np.clip(f+cv2.resize(cv2.GaussianBlur(o,(0,0),2),(W,H))[...,None]*np.array(col)*(1-u/.6)*.9,0,255).astype(np.uint8)
 def martillo(f,x,y,tam,rot,t,k=1.,rayos=True,cola=None):
     im=C.setdefault('mz',cv2.imread(f'{V.D}/img/martillo.png',-1));e=tam/im.shape[0];q=cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_AREA if e<1 else cv2.INTER_CUBIC);h,w=q.shape[:2];L=int(math.hypot(w,h))+6;M=cv2.getRotationMatrix2D((w/2,h/2),rot,1);M[0,2]+=L/2-w/2;M[1,2]+=L/2-h/2;a=q[...,3:].astype(np.float32)/255;c=cv2.warpAffine(q[...,:3]*a*1.25,M,(L,L));a=cv2.warpAffine(a[...,0],M,(L,L))
-    l=capa();luzp(l,x,y,tam*.95,(255,190,110),.42*k);suma(f,l)
+    l=capa();luzp(l,x,y,tam*.95,(255,190,110),.42*k);suma(f,l);ox=259*e;gr=math.radians(rot)   # x,y = centro de la cabeza, no del mango
     if cola: 
         for i in range(3): arco(f,cola,(x,y),t,40+i,.8*k,5,150)
-    pega(f,np.clip(c,0,255),a,x,y+L/2)
+    pega(f,np.clip(c,0,255),a,x-ox*math.cos(gr),y+ox*math.sin(gr)+L/2)
     if rayos:
         r=np.random.default_rng(int(t*15))
         for i in range(4): an=r.uniform(0,6.28);b=an+r.uniform(.6,1.5);arco(f,(x+math.cos(an)*tam*.5,y+math.sin(an)*tam*.5),(x+math.cos(b)*tam*.62,y+math.sin(b)*tam*.62),t,i,.85*k,3,tam*.16)
@@ -121,7 +121,7 @@ def s5(t,d):
             f=tembl(f,t,10*math.exp(-u*5));txt(f,'DEBILIDAD: MAGIA',540,330,138,(235,140,255),(110,0,150),t=u)
         else: txt(f,'¡OJO!',540,310,190,(255,205,90),(150,80,0),t=t-pal(5,'ojo'))
     else:
-        u=t-tm;f=tinte(arena(t+12,1.35,.6,.4,bl=10,luz=.38),.5,1.,(1.3,.95,.9));m=t-pal(5,'mágico');martillo(f,540,930+12*math.sin(t*2),lerp(560,760,eo(u/d)),-18+6*math.sin(t*1.6),t,min(1.3,.35+.4*u+(.6 if m>0 else 0)))
+        u=t-tm;f=tinte(arena(t+12,1.35,.6,.4,bl=10,luz=.38),.5,1.,(1.3,.95,.9));m=t-pal(5,'mágico');martillo(f,665,930+12*math.sin(t*2),lerp(450,580,eo(u/d)),-18+6*math.sin(t*1.6),t,min(1.3,.35+.4*u+(.6 if m>0 else 0)))
         if m>-.05: txt(f,'ES MÁGICO',540,400,185,(190,225,255),(30,90,255),t=m+.05)
     return sub(f,5,t,1540)
 def s6(t,d):
@@ -211,10 +211,24 @@ def s15(t,d):
     u=t-tw;f=oscuro(vitrina(t,lerp(1.05,1.16,eo(u/1.2)),bl=.01+7*eo(u/.4)),lerp(1,.48,eo(u/.4)));logo(f,540,640,660,esc=.9+.1*back(cl(u/.3)),al=cl(u/.15))
     im=P._capa(f);dd=ID.Draw(im);dd.rounded_rectangle([50,1085,1030,1265],44,fill=(10,14,12,240),outline=(70,255,90,255),width=6);F=P._F(92);F=P._F(int(92*900/dd.textlength('Comics-Store.com.co',font=F)));dd.text((540,1172),'Comics-Store.com.co',font=F,fill=(255,255,255,255),anchor='mm');e=eo((u-.12)/.22);f=P._une(f,im,e,esc=1+.12*(1-e)+.012*max(0,math.sin(u*5)))
     q=t-pal(15,'el');q>0 and txt(f,'EL PARAÍSO DEL COLECCIONISTA',540,1400,82,(255,110,200),(150,0,90),t=q);return f
+V.F['neon']='/home/claude/vs/f/pacifico.ttf'
+def marca_agua(f,s,t):
+    """marca de agua en neón, translúcida, a mitad de pantalla; se mueve despacio para que no la puedan tapar ni recortar"""
+    y={0:1235,1:1010,5:1200,11:1085,12:1010,13:985}.get(s,1085)+16*math.sin(t*.55);x=540+95*math.sin(t*.37);p=.93+.07*math.sin(t*9)*math.sin(t*2.3)
+    m,_,_,_,_,_,_=palabra_n('Comics Store',96);h,w=m.shape;x0,y0=int(x-w/2),int(y-h/2);R=f[y0:y0+h,x0:x0+w].astype(np.float32);k='ag'
+    if k not in C: C[k]=(cv2.GaussianBlur(m,(0,0),3),cv2.GaussianBlur(m,(0,0),13),cv2.erode(m,np.ones((3,3))))
+    g1,g2,nu=C[k];R=R*(1-.22*np.clip(g2*1.6,0,1)[...,None])+(g2[...,None]*np.array([60,255,80])*.50+g1[...,None]*np.array([90,255,110])*.26+nu[...,None]*np.array([225,255,230])*.30)*p;f[y0:y0+h,x0:x0+w]=np.clip(R,0,255).astype(np.uint8);return f
+def palabra_n(a,b): return V.palabra(a,'neon',b,(255,255,255),None)
+def entrada(t,d):
+    """logo de la tienda desde el primer cuadro (sin pantalla negra)"""
+    f=oscuro(vitrina(t,1.3-.10*t,bl=12),.55);e=eo(t/.22);logo(f,540,900,900,esc=lerp(1.22,1.,e)+.10*max(0,(t-.5)/.25)**2,halo=.75);onda(f,540,900,t-.06,(120,255,140));f=tembl(f,t,12*math.exp(-t*9));return f
 E_=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15]
 def cuadro(i):
-    t=i/FPS;s=max(k for k in range(len(E_)) if T0[k]<=t+1e-6);return acabado(E_[s](t-T0[s],DU[s]),i,grano=4.,vin=.45)
+    t=i/FPS
+    if t<T0[0]-1e-6: return acabado(entrada(t,T0[0]),i,grano=4.,vin=.4)
+    s=max(k for k in range(len(E_)) if T0[k]<=t+1e-6);f=E_[s](t-T0[s],DU[s]);f=marca_agua(f.copy(),s,t) if s<14 else f;return acabado(f,i,grano=4.,vin=.45)
 if __name__=='__main__':
+    if sys.argv[1]=='cuadros': cv2.imwrite('q/k.jpg',np.hstack([cv2.resize(cuadro(int(float(x)*FPS)),(405,720),interpolation=cv2.INTER_AREA) for x in sys.argv[2:]]));raise SystemExit
     if sys.argv[1]=='fotos':
         import time
         for s in ([int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(len(E_))):

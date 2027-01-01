@@ -4,7 +4,8 @@ from lib import tiempos_palabras as TP
 from vs_voz import L as TX
 FPS=24;n_=len(TX)
 GAP=[.25,.30,.25,.25,.25,.35,.55,.55,.10,.55,.75,.45,.30,1.0,.30,1.1]
-T0=[];VT=[];W=[];t=0
+INTRO=18/24   # entrada con el logo
+T0=[];VT=[];W=[];t=INTRO
 for i,x in enumerate(TX):
     a,sr=sf.read(f'/home/claude/vs/v/{i:02d}.wav');T0.append(t);VT.append(t+.08);W.append(TP(x,a,sr,.08));t+=.08+len(a)/sr+GAP[i]
 TOT=t;T0.append(t);N=int(TOT*FPS);DU=[T0[i+1]-T0[i] for i in range(n_)]

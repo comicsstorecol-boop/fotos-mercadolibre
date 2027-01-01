@@ -6,9 +6,11 @@ m=Mezcla(Q.TOT,8);T=Q.T0;D=Q.DU;c=m.cama
 CL={"trueno_01","trueno_02","metal_03","metal_05","golpe_seco_03","braam_01"}
 def p(q,t,db=-6,**k): return m.pon(q,t,db=db+(8 if q in CL else 5),**k)
 for i in range(Q.n_): m.voz(f'v/{i:02d}.wav',Q.VT[i],db=2)
+# entrada con el logo
+p('whoosh-medium-medium',.06,db=0);p('transform-fill',.10,db=1);p('sub_03',.06,db=-2)
 # 0 choque VS
-p('whoosh-medium-hard',.10,db=2) if 'whoosh-medium-hard' in __import__('mezcla').CAT else p('barrido_02',.10,db=1)
-p('trueno_02',.26,db=0);p('metal_03',.26,db=2);p('sub_05',.26,db=2);c('electrico_01',.2,T[1],db=-19,entra=.1,sale=.2,bus='fx')
+p('whoosh-medium-hard',T[0]+.10,db=2) if 'whoosh-medium-hard' in __import__('mezcla').CAT else p('barrido_02',T[0]+.10,db=1)
+p('trueno_02',T[0]+.26,db=0);p('metal_03',T[0]+.26,db=2);p('sub_05',T[0]+.26,db=2);c('electrico_01',T[0]+.2,T[1],db=-19,entra=.1,sale=.2,bus='fx')
 # 1 cómic y fans
 p('golpe_seco_03',T[1]+pal(1,'pasó'),db=0);p('pop-medium-in',T[1]+pal(1,'cómic'),db=0);te=T[1]+pal(1,'enfureció');p('braam_01',te,db=-2);p('sub_03',te,db=0)
 # rondas: campana de golpe metálico + medidor + punto
