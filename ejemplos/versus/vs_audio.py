@@ -6,11 +6,10 @@ m=Mezcla(Q.TOT,8);T=Q.T0;D=Q.DU;c=m.cama
 CL={"trueno_01","trueno_02","metal_03","metal_05","golpe_seco_03","braam_01"}
 def p(q,t,db=-6,**k): return m.pon(q,t,db=db+(8 if q in CL else 5),**k)
 for i in range(Q.n_): m.voz(f'v/{i:02d}.wav',Q.VT[i],db=2)
-# entrada con el logo
-p('whoosh-medium-medium',.06,db=0);p('transform-fill',.10,db=1);p('sub_03',.06,db=-2)
-# 0 choque VS
-p('whoosh-medium-hard',T[0]+.10,db=2) if 'whoosh-medium-hard' in __import__('mezcla').CAT else p('barrido_02',T[0]+.10,db=1)
-p('trueno_02',T[0]+.26,db=0);p('metal_03',T[0]+.26,db=2);p('sub_05',T[0]+.26,db=2);c('electrico_01',T[0]+.2,T[1],db=-19,entra=.1,sale=.2,bus='fx')
+# entrada con el logo: todo termina antes de la voz
+p('whoosh-medium-medium',.06,db=0);p('transform-fill',.10,db=0,hasta=.55,sale=.2);p('sub_03',.06,db=-3,hasta=.5,sale=.2)
+# 0 choque VS: seco y corto, la voz entra a los .36 s ya limpia
+p('whoosh-fast-soft',T[0]+.05,db=1);p('metal_03',T[0]+.10,db=2,hasta=.24,sale=.12);p('sub_05',T[0]+.10,db=1,hasta=.24,sale=.12);p('trueno_02',T[0]+.10,db=-4,hasta=.30,sale=.16);c('electrico_01',T[0]+1.0,T[1],db=-24,entra=.4,sale=.2,bus='fx')
 # 1 cómic y fans
 p('golpe_seco_03',T[1]+pal(1,'pasó'),db=0);p('pop-medium-in',T[1]+pal(1,'cómic'),db=0);te=T[1]+pal(1,'enfureció');p('braam_01',te,db=-2);p('sub_03',te,db=0)
 # rondas: campana de golpe metálico + medidor + punto
@@ -21,7 +20,7 @@ u=T[4]+pal(4,'rayos')-.1;p('trueno_01',u,db=1);p('electrico_02',u+.05,db=1)
 # 5 magia
 u=T[5]+pal(5,'magia')-.05;p('electrico_04',u,db=1);p('sub_03',u,db=0);u=T[5]+pal(5,'martillo')-.35;p('whoosh-medium-soft',u,db=0);c('campo_fuerza_01',u,T[6],db=-16,entra=.1,sale=.2,bus='fx');p('electrico_02',T[5]+pal(5,'mágico'),db=1)
 # 6 pelea
-c('musica_ambiente_03',0,T[6],db=-21,entra=.2,sale=.1,bus='mus',desde=4);p('golpe_seco_03',T[6]+1.35,db=1);p('subida_03',T[6]+pal(6,'rayo')-.12,db=-3);u=T[6]+pal(6,'rayo')-.1;p('trueno_01',u,db=3);p('sub_05',u+.03,db=2);c('electrico_01',u,T[7],db=-13,entra=.03,sale=.3,bus='fx')
+c('musica_ambiente_03',T[0]+.9,T[6],db=-21,entra=.8,sale=.1,bus='mus',desde=4);p('golpe_seco_03',T[6]+1.35,db=1);p('subida_03',T[6]+pal(6,'rayo')-.12,db=-3);u=T[6]+pal(6,'rayo')-.1;p('trueno_01',u,db=3);p('sub_05',u+.03,db=2);c('electrico_01',u,T[7],db=-13,entra=.03,sale=.3,bus='fx')
 # 7 cae y se levanta
 u=T[7]+pal(7,'cae')+.05;p('golpe_seco_03',u,db=3);p('sub_03',u,db=1);u=T[7]+pal(7,'se');p('llamarada_03',u+.05,db=1);p('whoosh-medium-soft',u+.1,db=0)
 # 8 martillo
@@ -36,7 +35,7 @@ c('musica_ambiente_03',T[6],T[9]+pal(9,'frena')-.02,db=-19,entra=.1,sale=.05,bus
 # 12 y 13
 p('whoosh-medium-soft',T[12]+.08,db=0);p('pop-medium-in',T[12]+pal(12,'dos'),db=0);p('barrido_02',T[13]+.05,db=0);p('pop-medium-in',T[13]+pal(13,'superman'),db=0,pan=-.4);p('pop-medium-in',T[13]+pal(13,'thor'),db=0,pan=.4);p('notification-message-in-soft',T[13]+pal(13,'qué'),db=1)
 # letrero de neón que enciende
-for q in(12.,32.): p('electrico_04',q+.05,db=-9,revisar=False)
+for q in(12.25,32.25): p('electrico_04',q+.05,db=-9,revisar=False)
 # 14 y 15 cierre de la tienda
 p('whoosh-medium-soft',T[14]+.05,db=0);p('pop-medium-in',T[14]+.12,db=0);p('transform-fill',T[14]+pal(14,'únete'),db=-1)
 for k in range(5): p(('foley-plastic-slide','impact-medium-soft')[k%2],T[15]+.02+.30*k,db=0,pan=(-.4,.4)[k%2],var=1,revisar=k==0)

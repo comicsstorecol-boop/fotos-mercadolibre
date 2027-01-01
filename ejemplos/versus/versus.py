@@ -81,8 +81,8 @@ def caras(t,z=1.,k=1.):
     b=tinte(arena(t,1.25,.30,.45,bl=7,luz=.6),.75,1.,(.95,1.,1.2));b=poder(b,'thor_clasico',t,2350*z,835,2560*z+130,k=k*.8,somb=0);return a,b
 # ------------------------------------------------ escenas
 def s0(t,d):
-    a,b=caras(t,1+.05*eio(t/d),min(1,.3+t*2));x=eo(t/.28)
-    a=np.roll(a,-int((1-x)*600),1);b=np.roll(b,int((1-x)*600),1);f=mitad(a,b,t);k=t-.24
+    a,b=caras(t,1+.05*eio(t/d),min(1,.3+t*2));x=eo(t/.15)
+    a=np.roll(a,-int((1-x)*600),1);b=np.roll(b,int((1-x)*600),1);f=mitad(a,b,t);k=t-.10
     if k>0: f=tembl(f,t,26*math.exp(-k*7));onda(f,540,960,k);choque(f,540,1010,t,.75*math.exp(-k*3.4))
     txt(f,'VS',540,1010,300,t=k,glow=(255,120,40),k0=2.3) if k>0 else 0
     pinta(f,A['n'],'anton',130,lerp(-250,290,x),230,(255,255,255),A['col']);pinta(f,B['n'],'anton',150,lerp(1330,830,x),230,(255,255,255),B['col']);return sub(f,0,t,1440)
@@ -239,7 +239,7 @@ def s16(t,d):
     if 0<q<.6: onda(f,540,1175,q,(120,255,140))
     q=t-pal(16,'el');q>0 and txt(f,'EL PARAÍSO DEL COLECCIONISTA',540,1400,82,(255,110,200),(150,0,90),t=q);return f
 V.F['neon']='/home/claude/vs/f/pacifico.ttf'
-AGUA=[(12.,18.,1735),(32.,38.,68)]   # segundo inicial, final y altura (orden de Fernando: abajo y luego arriba de todo)
+AGUA=[(12.25,18.25,1735),(32.25,38.25,68)]   # segundo inicial, final y altura (orden de Fernando: abajo y luego arriba de todo)
 def marca_agua(f,T):
     """letrero de neón 'Comics-Store' verde y fucsia: enciende parpadeando, titila y se apaga. T = segundo del video"""
     for a,b,y in AGUA:
