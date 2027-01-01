@@ -30,7 +30,7 @@ def hud(f,va,vb,pa=0,pb=0,ga=None,gb=None,en=1.,puntos=True):
         for vv,c in((g,(255,240,225,255)),(v,X['col'] if v>.3 else (236,52,40))):
             if vv and vv*L>10:
                 w=vv*L;d.rounded_rectangle([x1-5-w,y+5,x1-5,y+h-5] if not lado else [x0+5,y+5,x0+5+w,y+h-5],8,fill=tuple(c)[:3]+(255,))
-        d.text((x0+4,y-36) if not lado else (x1-4,y-36),X['n'],font=P._F(50),fill=(255,255,255,255),anchor='lm' if not lado else 'rm',stroke_width=2,stroke_fill=(0,0,0,255))
+        d.text((x0+4,y-36) if not lado else (x1-4,y-36),X['n'],font=P._F(min(50,int(50*375/P._F(50).getlength(X['n'])))),fill=(255,255,255,255),anchor='lm' if not lado else 'rm',stroke_width=2,stroke_fill=(0,0,0,255))
         if puntos:
             for i in range(2):
                 cx=(x0+24+i*52) if not lado else (x1-24-i*52);on=i<(pb if lado else pa);d.ellipse([cx-17,y+66,cx+17,y+100],fill=X['col']+(255,) if on else (12,14,20,200),outline=(225,230,240,255),width=3)

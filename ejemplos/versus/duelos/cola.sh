@@ -1,0 +1,1 @@
+for d in hulk_superman ironman_batman batman_capitan flash_quicksilver namor_aquaman thanos_doomsday wonder_capitana zod_doom linterna_vision catwoman_widow arrow_hawkeye ironman_cyborg panther_peacemaker arrow_capitan; do [ -f sal/$d.mp4 ] || ./hace.sh $d; done; echo FIN >> hechos.txt
