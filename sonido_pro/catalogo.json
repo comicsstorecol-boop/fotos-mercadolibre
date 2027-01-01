@@ -12460,5 +12460,131 @@
 "fuente": "wyzowl/sfx-kit",
 "original": "data-tick.wav",
 "licencia": "CC0 1.0"
+},
+{
+"id": "maquina_escribir_01",
+"tema": "maquina_escribir",
+"archivo": "sonidos/maquina_escribir/maquina_escribir_01.wav",
+"dur": 0.2,
+"alinear": "ataque",
+"uso": "una letra de máquina de escribir; texto que se escribe",
+"clases": [
+"Typewriter"
+],
+"se_oye": [
+"Typewriter"
+],
+"reconocido": 0.3,
+"fuente": "Robert-K/typewriter-keyboard",
+"original": "Key press+release / Ding",
+"licencia": "MIT (ver LICENCIA.txt)"
+},
+{
+"id": "maquina_escribir_02",
+"tema": "maquina_escribir",
+"archivo": "sonidos/maquina_escribir/maquina_escribir_02.wav",
+"dur": 0.2,
+"alinear": "ataque",
+"uso": "una letra de máquina de escribir; texto que se escribe",
+"clases": [
+"Typewriter"
+],
+"se_oye": [
+"Typewriter"
+],
+"reconocido": 0.3,
+"fuente": "Robert-K/typewriter-keyboard",
+"original": "Key press+release / Ding",
+"licencia": "MIT (ver LICENCIA.txt)"
+},
+{
+"id": "maquina_escribir_03",
+"tema": "maquina_escribir",
+"archivo": "sonidos/maquina_escribir/maquina_escribir_03.wav",
+"dur": 0.2,
+"alinear": "ataque",
+"uso": "una letra de máquina de escribir; texto que se escribe",
+"clases": [
+"Typewriter"
+],
+"se_oye": [
+"Typewriter"
+],
+"reconocido": 0.3,
+"fuente": "Robert-K/typewriter-keyboard",
+"original": "Key press+release / Ding",
+"licencia": "MIT (ver LICENCIA.txt)"
+},
+{
+"id": "maquina_escribir_04",
+"tema": "maquina_escribir",
+"archivo": "sonidos/maquina_escribir/maquina_escribir_04.wav",
+"dur": 0.2,
+"alinear": "ataque",
+"uso": "una letra de máquina de escribir; texto que se escribe",
+"clases": [
+"Typewriter"
+],
+"se_oye": [
+"Typewriter"
+],
+"reconocido": 0.3,
+"fuente": "Robert-K/typewriter-keyboard",
+"original": "Key press+release / Ding",
+"licencia": "MIT (ver LICENCIA.txt)"
+},
+{
+"id": "maquina_escribir_05",
+"tema": "maquina_escribir",
+"archivo": "sonidos/maquina_escribir/maquina_escribir_05.wav",
+"dur": 0.2,
+"alinear": "ataque",
+"uso": "una letra de máquina de escribir; texto que se escribe",
+"clases": [
+"Typewriter"
+],
+"se_oye": [
+"Typewriter"
+],
+"reconocido": 0.3,
+"fuente": "Robert-K/typewriter-keyboard",
+"original": "Key press+release / Ding",
+"licencia": "MIT (ver LICENCIA.txt)"
+},
+{
+"id": "maquina_escribir_06",
+"tema": "maquina_escribir",
+"archivo": "sonidos/maquina_escribir/maquina_escribir_06.wav",
+"dur": 0.2,
+"alinear": "ataque",
+"uso": "una letra de máquina de escribir; texto que se escribe",
+"clases": [
+"Typewriter"
+],
+"se_oye": [
+"Typewriter"
+],
+"reconocido": 0.3,
+"fuente": "Robert-K/typewriter-keyboard",
+"original": "Key press+release / Ding",
+"licencia": "MIT (ver LICENCIA.txt)"
+},
+{
+"id": "maquina_campana_01",
+"tema": "maquina_campana",
+"archivo": "sonidos/maquina_escribir/maquina_campana_01.wav",
+"dur": 1.6,
+"alinear": "ataque",
+"uso": "campanita al terminar el renglón",
+"clases": [
+"Ding"
+],
+"se_oye": [
+"Ding"
+],
+"reconocido": 0.3,
+"fuente": "Robert-K/typewriter-keyboard",
+"original": "Key press+release / Ding",
+"licencia": "MIT (ver LICENCIA.txt)"
 }
 ]

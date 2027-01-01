@@ -228,7 +228,8 @@ def s15(t,d):
 URL='Comics-Store.com.co'
 def tecleo():
     """segundo (local) en que cae cada letra de la dirección"""
-    a=pal(16,'comics');b=pal(16,'co')+.10;r=np.random.default_rng(4);g=r.uniform(.75,1.25,len(URL));g=np.cumsum(g)-g[0];return [a+(b-a)*x/g[-1] for x in g]
+    a=.16;b=pal(16,'co')+.32;   # unas 9 letras por segundo: más rápido suena a golpeteo
+    r=np.random.default_rng(4);g=r.uniform(.75,1.25,len(URL));g=np.cumsum(g)-g[0];return [a+(b-a)*x/g[-1] for x in g]
 def s16(t,d):
     e=eo(t/.35);f=oscuro(vitrina(t+3,1.08+.04*t/d,bl=.01+5*e,cy=1060),lerp(1,.50,e));logo(f,540,640,660,esc=.9+.1*back(cl(t/.3)),al=cl(t/.15))
     K_=tecleo();n=sum(t>=q for q in K_);im=P._capa(f);dd=ID.Draw(im);dd.rounded_rectangle([50,1085,1030,1265],44,fill=(10,14,12,240),outline=(70,255,90,255),width=6);F=P._F(92);F=P._F(int(92*880/dd.textlength(URL,font=F)));x0=540-dd.textlength(URL,font=F)/2;dd.text((x0,1172),URL[:n],font=F,fill=(255,255,255,255),anchor='lm');x1=x0+dd.textlength(URL[:n],font=F)

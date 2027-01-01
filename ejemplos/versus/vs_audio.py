@@ -43,6 +43,6 @@ for k in range(5): p(('foley-plastic-slide','impact-medium-soft')[k%2],T[15]+.02
 p('props-shop-bell',T[15]+1.55,db=-4)
 p('whoosh-medium-medium',T[16]+.05,db=-1)
 import versus as VS
-for k,q in enumerate(VS.tecleo()): p('tecla_0%d'%(1+k%2),T[16]+q,db=-1,var=1,pan=-.3+.6*k/18,revisar=k in(3,12));p('keyboard-letter-firm',T[16]+q,db=-3,var=1,revisar=False)
-p('tone-ding-high',T[16]+VS.tecleo()[-1]+.10,db=1)
+for k,q in enumerate(VS.tecleo()): m.pon('maquina_escribir',T[16]+q,db=-10.5,var=1,pan=-.25+.5*k/18)   # muy por debajo de la voz
+m.pon('maquina_campana_01',T[16]+VS.tecleo()[-1]+.16,db=-14,revisar=False)
 m.guarda('mix.wav',cues='cues.json',baja_voz=(.42,.5,.5))

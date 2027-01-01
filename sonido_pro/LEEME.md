@@ -14,3 +14,5 @@ Temas: lluvia, trueno, paso, paso_mojado, paso_nieve, pisada_gigante, explosion,
 7. El modelo se equivoca en mezclas densas: "RARO" es una alerta para escuchar el sonido suelto (`oido.py que`), no una verdad.
 
 - Explosión: usar `m.explosion(t)`; los archivos sueltos no suenan a explosión (comprobado con oido.py).
+
+- Texto que se escribe: tema `maquina_escribir` (grabaciones MIT de Robert-K/typewriter-keyboard) a db=-10.5 o menos; nunca más de unas 9 por segundo.
