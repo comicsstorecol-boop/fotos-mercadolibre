@@ -35,6 +35,8 @@ u=T[11]+pal(11,'superman')-.05;p('llamarada_01',u,db=0);p('trueno_02',u,db=-1);p
 c('musica_ambiente_03',T[6],T[9]+pal(9,'frena')-.02,db=-19,entra=.1,sale=.05,bus='mus',desde=22);c('musica_ambiente_03',T[10],Q.TOT,db=-20,entra=.3,sale=.7,bus='mus',desde=40)
 # 12 y 13
 p('whoosh-medium-soft',T[12]+.08,db=0);p('pop-medium-in',T[12]+pal(12,'dos'),db=0);p('barrido_02',T[13]+.05,db=0);p('pop-medium-in',T[13]+pal(13,'superman'),db=0,pan=-.4);p('pop-medium-in',T[13]+pal(13,'thor'),db=0,pan=.4);p('notification-message-in-soft',T[13]+pal(13,'qué'),db=1)
+# letrero de neón que enciende
+for q in(12.,32.): p('electrico_04',q+.05,db=-9,revisar=False)
 # 14 y 15 cierre de la tienda
 p('whoosh-medium-soft',T[14]+.05,db=0);p('pop-medium-in',T[14]+.12,db=0);p('transform-fill',T[14]+pal(14,'únete'),db=-1)
 for k in range(4): p('pop-medium-in',T[15]+.02+.28*k,db=-2,pan=(-.4,.4)[k%2],var=1,revisar=k==0)

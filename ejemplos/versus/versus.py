@@ -212,12 +212,25 @@ def s15(t,d):
     im=P._capa(f);dd=ID.Draw(im);dd.rounded_rectangle([50,1085,1030,1265],44,fill=(10,14,12,240),outline=(70,255,90,255),width=6);F=P._F(92);F=P._F(int(92*900/dd.textlength('Comics-Store.com.co',font=F)));dd.text((540,1172),'Comics-Store.com.co',font=F,fill=(255,255,255,255),anchor='mm');e=eo((u-.12)/.22);f=P._une(f,im,e,esc=1+.12*(1-e)+.012*max(0,math.sin(u*5)))
     q=t-pal(15,'el');q>0 and txt(f,'EL PARAÍSO DEL COLECCIONISTA',540,1400,82,(255,110,200),(150,0,90),t=q);return f
 V.F['neon']='/home/claude/vs/f/pacifico.ttf'
-def marca_agua(f,s,t):
-    """marca de agua en neón, translúcida, a mitad de pantalla; se mueve despacio para que no la puedan tapar ni recortar"""
-    y={0:1235,1:1010,5:1200,11:1085,12:1010,13:985}.get(s,1085)+16*math.sin(t*.55);x=540+95*math.sin(t*.37);p=.93+.07*math.sin(t*9)*math.sin(t*2.3)
-    m,_,_,_,_,_,_=palabra_n('Comics Store',96);h,w=m.shape;x0,y0=int(x-w/2),int(y-h/2);R=f[y0:y0+h,x0:x0+w].astype(np.float32);k='ag'
-    if k not in C: C[k]=(cv2.GaussianBlur(m,(0,0),3),cv2.GaussianBlur(m,(0,0),13),cv2.erode(m,np.ones((3,3))))
-    g1,g2,nu=C[k];R=R*(1-.22*np.clip(g2*1.6,0,1)[...,None])+(g2[...,None]*np.array([60,255,80])*.50+g1[...,None]*np.array([90,255,110])*.26+nu[...,None]*np.array([225,255,230])*.30)*p;f[y0:y0+h,x0:x0+w]=np.clip(R,0,255).astype(np.uint8);return f
+AGUA=[(12.,18.,1735),(32.,38.,68)]   # segundo inicial, final y altura (orden de Fernando: abajo y luego arriba de todo)
+def marca_agua(f,T):
+    """letrero de neón 'Comics-Store' verde y fucsia: enciende parpadeando, titila y se apaga. T = segundo del video"""
+    for a,b,y in AGUA:
+        if not a<=T<b: continue
+        u=T-a;r=b-T
+        if u<.55: p=[0,.9,.25,.25,1,.45,1][min(6,int(u/.08))]
+        elif r<.35: p=[0,.8,.2,.9,.5][min(4,int(r/.07))]
+        else: v=(u-.55)%1.75;p=.35 if 1.30<v<1.37 else .6 if 1.47<v<1.53 else 1.;p*=.95+.05*math.sin(T*23)
+        for k,(w_,co) in enumerate((('Comics-',(70,255,60)),('Store',(200,45,255)))):
+            K='ag%d'%k
+            if K not in C:
+                m,_,_,_,_,an,P_=palabra_n(w_,104);m=cv2.copyMakeBorder(m,30,30,30,30,cv2.BORDER_CONSTANT,value=0);C[K]=(m,cv2.GaussianBlur(m,(0,0),4),cv2.GaussianBlur(m,(0,0),17),cv2.GaussianBlur(cv2.erode(m,np.ones((5,5))),(0,0),.9),an,P_+30)
+        t1,t2=C['ag0'][4],C['ag1'][4];x=540-(t1+t2)/2
+        for k,co in enumerate(((70,255,60),(200,45,255))):
+            m,g1,g2,nu,an,P_=C['ag%d'%k];h,w=m.shape;x0,y0=int(x-P_),int(y-h/2);x+=an;X0,Y0,X1,Y1=max(0,x0),max(0,y0),min(W,x0+w),min(H,y0+h);q=(slice(Y0-y0,Y1-y0),slice(X0-x0,X1-x0));co=np.array(co,np.float32);R=f[Y0:Y1,X0:X1].astype(np.float32)
+            R=R*(1-.55*np.clip(g2[q]*1.8,0,1)[...,None]);R=R*(1-m[q][...,None]*.85)+co*m[q][...,None]*(.16+.69*p)   # el tubo apagado se sigue viendo
+            R=R+(g2[q][...,None]*co*1.05+g1[q][...,None]*co*.45+nu[q][...,None]*np.array([235,245,240])*.62)*p;f[Y0:Y1,X0:X1]=np.clip(R,0,255).astype(np.uint8)
+    return f
 def palabra_n(a,b): return V.palabra(a,'neon',b,(255,255,255),None)
 def entrada(t,d):
     """logo de la tienda desde el primer cuadro (sin pantalla negra)"""
@@ -226,7 +239,7 @@ E_=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15]
 def cuadro(i):
     t=i/FPS
     if t<T0[0]-1e-6: return acabado(entrada(t,T0[0]),i,grano=4.,vin=.4)
-    s=max(k for k in range(len(E_)) if T0[k]<=t+1e-6);f=E_[s](t-T0[s],DU[s]);f=marca_agua(f.copy(),s,t) if s<14 else f;return acabado(f,i,grano=4.,vin=.45)
+    s=max(k for k in range(len(E_)) if T0[k]<=t+1e-6);f=E_[s](t-T0[s],DU[s]);f=marca_agua(f.copy(),t);return acabado(f,i,grano=4.,vin=.45)
 if __name__=='__main__':
     if sys.argv[1]=='cuadros': cv2.imwrite('q/k.jpg',np.hstack([cv2.resize(cuadro(int(float(x)*FPS)),(405,720),interpolation=cv2.INTER_AREA) for x in sys.argv[2:]]));raise SystemExit
     if sys.argv[1]=='fotos':

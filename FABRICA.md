@@ -171,7 +171,7 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 - LOS SIMPSON (corrección de Fernando, 31-dic-2026: el estallido plano quedaba por debajo de los demás). NO usar `comic`. Ahora: `luz` (contraluz con rayos volumétricos y piso iluminado) + `props` (objetos con volumen y desenfoque) + su escenario real (`vivo/escenario_fig.json`: Moe en la taberna, Burns en la planta…). Color de luz que contraste con el amarillo (azul, morado, rosado, verde), nunca amarillo ni naranja. Opciones listas también: `neon` (aro) y `humo`+`luz`. Pendiente que Fernando elija A, B o C; por ahora va la A.
 - `frink` no es foto de figura sino un modelo digital: NO usar en videos hasta que Fernando lo apruebe o mande una foto.
 - Ejemplo: `ejemplos/efectos_por_tema/muestra_poderes.py`.
-- FORMATO DE DUELOS APROBADO. Siempre: entrada de 0,75 s con el logo + marca de agua "Comics Store" en neón a mitad de pantalla (contra robo de contenido). Ver `ejemplos/versus/LEEME.md`.
+- FORMATO DE DUELOS APROBADO. Siempre: entrada de 0,75 s con el logo + letrero de neón "Comics-Store" verde y fucsia con parpadeo, segundos 12-18 abajo y 32-38 arriba de todo, nunca en el centro (contra robo de contenido). Ver `ejemplos/versus/LEEME.md`.
 - CIERRE FIJO DE COMICS STORE en la serie de duelos: síguenos + únete a la familia + vitrina con figuras + Comics-Store.com.co, el paraíso del coleccionista (ver `ejemplos/versus/LEEME.md`).
 - SERIE "¿QUIÉN GANA?" Marvel contra DC: `ejemplos/versus/LEEME.md` (estructura, reglas, duelos). 23 figuras nuevas (31-dic-2026): Zod, Doomsday, Peacemaker, Aquaman, Cyborg, Green Arrow, Catwoman, Hawkeye, Black Widow, Visión, Quicksilver. De DC ya solo faltan Joker, Harley, Lex y Darkseid.
 
