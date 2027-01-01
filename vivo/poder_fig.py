@@ -231,6 +231,33 @@ def tamano_de(f,c,e):
     s=.15+.02*S(c.t*4);a=cv2.resize(c.a,(max(2,int(c.a.shape[1]*s)),max(2,int(c.a.shape[0]*s))),interpolation=cv2.INTER_AREA);q=cv2.resize(c.c,(a.shape[1],a.shape[0]),interpolation=cv2.INTER_AREA);L=c.L('manos');p=min(L,key=lambda q:q[1]) if L else c.P('cabeza');_pega(f,q,a,c.x+c.ancho*.58,c.y);g=_c4(f);_luz(g,c.x+c.ancho*.58,c.y-c.alto*s*.5,c.alto*.09,c.col(e),.35*c.k);_suma(f,g)
 def comic_at(f,c,e):
     H,W=f.shape[:2];h,w=H//2,W//2;p=c.P('centro');yy,xx=np.mgrid[0:h,0:w].astype(np.float32);dx,dy=xx-p[0]/2,yy-p[1]/2;a=np.arctan2(dy,dx);d=np.hypot(dx,dy);R=max(c.alto*.36,min(c.ancho*.40,W*.30))*(1+.05*S(c.t*3));b=(np.sin(a*14+c.t*.9)>0)*np.clip((R*1.35-d)/(R*.5),0,1);pic=R*.62*(1+.22*np.abs(((a*16/TAU+c.t*.10)%1)*2-1));est=np.clip((pic-d*.9)/2+.5,0,1);col=np.array(c.col(e),np.float32);c2=np.array(e.get('col2',[255,255,255])[::-1],np.float32);_mez(f,b*.40*c.k,c2);_mez(f,np.clip((pic*1.035+4-d*.9)/2+.5,0,1)*.95*min(1,c.k+.1),(20,18,26));dot=((np.sin(xx*.33)*np.sin(yy*.33))>.35)*np.clip((d*.9/pic-.45)*1.7,0,1);A=cv2.resize(est,(W,H))[...,None]*min(1,c.k+.1);Q=cv2.resize((col*(.86-dot[...,None]*.14)).astype(np.float32),(W,H));f[:]=(f*(1-A)+Q*A).astype(np.uint8)
+# --- acabado de cine para Los Simpson (pedido de Fernando 31-dic-2026: el estallido plano quedaba por debajo)
+def luz_at(f,c,e):
+    """contraluz con rayos volumetricos y charco de luz en el piso"""
+    h,w=c.m4.shape;yy,xx=np.mgrid[0:h,0:w].astype(np.float32);px,py=c.x/4,(c.y-c.alto*.62)/4;u=c.alto/4;dx,dy=xx-px,yy-py;d=np.hypot(dx,dy*.9);a=np.arctan2(dy,dx);r=np.zeros_like(a)
+    for n,v,k in((9,.22,.5),(17,-.15,.32),(31,.09,.18)): r+=k*(.5+.5*np.sin(a*n+c.t*v*6+S(n)*9))**2
+    o=int(c.t*26)%600;ne=N1[o:o+h,:w]*.6+N2[40:40+h,o:o+w]*.4;b=np.exp(-(d/(u*.42))**2)*.62+np.exp(-(d/(u*.95))**1.6)*r*(.35+.9*ne)*.85;su=np.exp(-((xx-px)/(c.ancho/4*.95))**2-((yy-c.y/4)/(u*.045))**2)*.75;col=np.array(c.col(e),np.float32);b=cv2.GaussianBlur(b.astype(np.float32),(0,0),1.5);_suma(f,((b*(.9+.1*S(c.t*4))+su)[...,None]*(col*.85)+np.exp(-(d/(u*.24))**2)[...,None]*34)*c.k*.72)
+def neon_at(f,c,e):
+    """aro de neon detras, con reflejo en el piso"""
+    l=_c2(f);co=c.col(e);c2=tuple(e.get('col2',[255,90,200])[::-1]);R=c.alto*.44;x,y=c.x,c.y-c.alto*.58;pa=1-.18*(S(c.t*31)*S(c.t*7)>.55);k=eo(c.k*1.2)
+    for r_,cc,g,a0 in((R,co,9,c.t*40),(R*.86,c2,5,-c.t*55)):
+        for j in range(3): cv2.ellipse(l,(int(x/2),int(y/2)),(int(r_/2),int(r_/2)),a0%360,j*120,j*120+104*k,[float(v)*pa for v in cc],g,cv2.LINE_AA);cv2.ellipse(l,(int(x/2),int(y/2)),(int(r_/2),int(r_/2)),a0%360,j*120,j*120+104*k,(255*pa,)*3,max(1,g//3),cv2.LINE_AA)
+    g=cv2.GaussianBlur(l,(0,0),7)*1.5+cv2.GaussianBlur(l,(0,0),34)*2.2;q=l+g;ys=int(c.y/2);n=min(ys,q.shape[0]-ys);re=np.zeros_like(q);re[ys:ys+n]=cv2.GaussianBlur(q[ys-n:ys][::-1],(0,0),sigmaX=5,sigmaY=12)*np.linspace(.34,0,n)[:,None,None];_suma(f,np.minimum(q,255)*c.k+re*c.k)
+@lru_cache(128)
+def _juguete(ch,s):
+    """emoji con volumen: canto, brillo y sombra, para que parezca objeto y no calcomania"""
+    im=np.asarray(_emo(ch,s)).astype(np.float32);P=s//4;a=cv2.copyMakeBorder(im[...,3]/255,P,P,P,P,cv2.BORDER_CONSTANT,value=0);c=cv2.copyMakeBorder(im[...,2::-1],P,P,P,P,cv2.BORDER_REPLICATE)*a[...,None];n=max(3,s//14);ea=np.zeros_like(a);ec=np.zeros_like(c)
+    for i in range(n,0,-1): M=np.float32([[1,0,i*.75],[0,1,i*.9]]);b=cv2.warpAffine(a,M,a.shape[::-1]);z=cv2.warpAffine(c,M,a.shape[::-1])*(.34+.16*(1-i/n));ec=ec*(1-b[...,None])+z;ea=np.maximum(ea,b)
+    h=cv2.GaussianBlur(a,(0,0),s*.045);gx=-cv2.Sobel(h,cv2.CV_32F,1,0)-cv2.Sobel(h,cv2.CV_32F,0,1);br=np.clip(-gx*3.2,0,1);so=np.clip(gx*2.6,0,1);c=c*(1-.45*so[...,None])+255*.55*br[...,None]*a[...,None];return np.clip(ec*(1-a[...,None])+c,0,255),np.maximum(ea,a)
+def _props(f,c,e,cara):
+    L=e['que'];r=np.random.default_rng(12);n=9 if cara<0 else 3;lz=np.array(c.col(e),np.float32)
+    for i in range(n):
+        q=r.random(6);s=int(c.alto*((.075+.050*q[0]) if cara<0 else (.13+.05*q[0])));w=c.t*(.55+.3*q[1])+i*2.1;lado=-1 if i%2 else 1;x=c.x+lado*(c.ancho*.5+c.alto*(.05+.16*q[2]))+S(w)*c.alto*.018;x=min(f.shape[1]-s*(.62+.25*q[3]),max(s*(.62+.25*q[3]),x)) if cara<0 else (s*.20 if lado<0 else f.shape[1]-s*.20)+S(w)*s*.1;y=c.y-c.alto*(.12+.86*((i//2+.5*q[3]+.2)/(n/2+.3)))+C(w*1.1)*c.alto*.022
+        im,a=_juguete(L[i%len(L)],s);z=abs(C(w*.8+i))*.35+.65;M=cv2.getRotationMatrix2D((im.shape[1]/2,im.shape[0]/2),14*S(w*.9+i),1);M[0]*=z;M[0,2]+=im.shape[1]*(1-z)/2;im=cv2.warpAffine(im,M,im.shape[1::-1]);a=cv2.warpAffine(a,M,a.shape[::-1]);b=s*.10 if cara>0 else s*.045*(q[4]>.62)
+        if b>1: im=cv2.GaussianBlur(im,(0,0),b);a=cv2.GaussianBlur(a,(0,0),b)
+        k=min(1,c.k+.15)*(.92 if cara<0 else .86);im=im*(.80+.20*lz/255);_pega(f,im*k,a*k,x,y+im.shape[0]/2)
+def props_at(f,c,e): _props(f,c,e,-1)
+def props_de(f,c,e): _props(f,c,e,1)
 def suelo_at(f,c,e):
     l=_c2(f);col=c.col(e);y=c.y-c.alto*.015
     for i in range(4): u=(c.t*.8+i/4)%1;cv2.ellipse(l,(int(c.x/2),int(y/2)),(int(c.ancho*(.25+.85*u)/2),int(c.alto*(.02+.06*u)/2)),0,0,360,[float(v)*(1-u) for v in col],max(1,int(4*(1-u)))+1,cv2.LINE_AA)
@@ -267,6 +294,7 @@ def poder(f,n,t,alto,x,y,k=1.,nivel='corto',flip=False,luz=1.,tinte=(1,1,1),somb
     co=np.array(next((c.col(r) for r in R if r.get('col')),(150,150,150)),np.float32)
     if any(r['fx']=='comic' for r in R): co=np.array((70,70,70),np.float32)
     v=np.linspace(1.05,.84,h,dtype=np.float32)[:,None,None];z=col*np.array(tinte,np.float32)*luz*v
+    if clave(n).startswith('simpsons'): z=z*.80;z=np.where(z>150*a[...,None],150*a[...,None]+(z-150*a[...,None])*.62,z)   # plastico amarillo y blanco: que no se queme
     if contraluz: gr=np.clip(np.abs(cv2.resize(gx,(w,h)))+np.maximum(0,cv2.resize(gy,(w,h)))*.4,0,1);z=z+(gr*a)[...,None]*co*.60*min(1,c.k+.25)
     _pega(f,np.clip(z,0,255*np.maximum(a,.02)[...,None]+40*a[...,None]),a,x,yb)
     for r in R:

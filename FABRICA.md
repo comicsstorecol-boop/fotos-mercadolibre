@@ -160,14 +160,16 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 
 ## CADA FIGURA CON SU PODER ATADO (pedido de Fernando, 31-dic-2026) — USAR SIEMPRE
 `vivo/poder_fig.py`: `f=poder(f,'thor_grito',t,alto,x,y)` pone la figura (foto plana, cara intacta) con SU efecto, su color y los puntos exactos (manos, ojos, pecho, pies, arma, varita, escudo).
-- 391 figuras atadas: Marvel, DC, Harry Potter, Doom, Dragon Ball, Naruto, One Piece, Demon Slayer, Jujutsu Kaisen y Los Simpson. Catálogo visual: `biblioteca/figuras/_poderes/hoja_1..9.jpg`.
+- 396 figuras atadas: Marvel, DC, Harry Potter, Doom, Dragon Ball, Naruto, One Piece, Demon Slayer, Jujutsu Kaisen y Los Simpson. Catálogo visual: `biblioteca/figuras/_poderes/hoja_1..8.jpg`.
 - `nivel='corto'` (completo), `'largo'` (medido) o `'calma'` (apenas); `k` sube o baja; `solo=`/`sin=` eligen efectos. Vertical y horizontal.
 - En cortos: entrar con poca fuerza y crecer (`k` de 0 a 1 en 0,4 s) cuando la voz dice el nombre o el poder. En largos: `calma` mientras se narra y `corto` solo en el momento FUERTE del capítulo.
-- 26 efectos: aros, brillo, burbuja, cartas, cinta (agua/fuego/energía), comic, emoji, garras, haz (ojos), humo, llama (aura), manos, metal, ojos, ondas, orbe, part (chispa, estrella, hoja, pétalo, burbuja, brasa), propulsor, rayos, reactor, red, sentido, sombra, suelo, tamano, velocidad.
+- 29 efectos: luz, neon, props, aros, brillo, burbuja, cartas, cinta (agua/fuego/energía), comic, emoji, garras, haz (ojos), humo, llama (aura), manos, metal, ojos, ondas, orbe, part (chispa, estrella, hoja, pétalo, burbuja, brasa), propulsor, rayos, reactor, red, sentido, sombra, suelo, tamano, velocidad.
 - Recetas en `vivo/poderes_fig.json` (primero `personaje_pose`, luego `personaje`). Puntos en `vivo/puntos_fig.json`.
 - FIGURA NUEVA (cada vez que Fernando mande una): recortar, guardar en biblioteca, `python3 vivo/atar_figura.py serie/nombre_pose [orbe=x,y]`, agregar receta si el personaje es nuevo y mirar la prueba.
 - Reemplaza a `explicativo/poderes.py` en videos nuevos. El fuego, la magia y los golpes son luz y partículas: no se dibuja ningún personaje.
 - Recortes flojos (borde dentado o restos de fondo; pedir foto mejor): sue_campo (usar sue_pie o sue_escudo), grupo_amigos, playset_casa; reed_salta viene cortada abajo (usarla con el pie fuera del cuadro). DC: 18 (Batman, Superman, Supergirl, Mujer Maravilla, Flash, Linterna Verde); faltan villanos (Joker, Harley, Lex, Darkseid) y Aquaman, Cyborg.
+- LOS SIMPSON (corrección de Fernando, 31-dic-2026: el estallido plano quedaba por debajo de los demás). NO usar `comic`. Ahora: `luz` (contraluz con rayos volumétricos y piso iluminado) + `props` (objetos con volumen y desenfoque) + su escenario real (`vivo/escenario_fig.json`: Moe en la taberna, Burns en la planta…). Color de luz que contraste con el amarillo (azul, morado, rosado, verde), nunca amarillo ni naranja. Opciones listas también: `neon` (aro) y `humo`+`luz`. Pendiente que Fernando elija A, B o C; por ahora va la A.
+- `frink` no es foto de figura sino un modelo digital: NO usar en videos hasta que Fernando lo apruebe o mande una foto.
 - Ejemplo: `ejemplos/efectos_por_tema/muestra_poderes.py`.
 
 ## TEMAS: los efectos son los mismos para todo (31-dic-2026)
@@ -178,11 +180,11 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 | DC | azul/rojo; negro/amarillo; verde | ciudad de noche con lluvia, `arco` de velocidad, luz verde (`TINTE_FUEGO`), silueta en el techo |
 | Harry Potter | dorado/verde/morado | `rayo` de varita contra varita, `llamas` verdes, `pinta_holo` dorado como hechizo que se deshace, `barra` MAGIA |
 | Anime | naranja/azul eléctrico | aura con `llamas`, `choque`, `explosion`, estelas de velocidad |
-| Los Simpson | amarillo/celeste, plano y alegre | estilo cómic (`accion.js`), `etiqueta`, `lista`; sin fuego realista |
+| Los Simpson | azul, morado, rosado o verde que contraste con el amarillo | su escenario + `luz` + `props`; sin estallido plano |
 | Terror | rojo/negro, azul frío | niebla, silencio, `vaho`, luz que parpadea; pocos golpes |
 | Videojuegos / GTA | rosado/cian neón | `ciudad`, persecución, `barra` VIDAS, `estado` |
 | Cómics en general | según la editorial | tinta y papel (`accion.js`), viñetas, `nota` |
-Personajes con derechos: siempre con las fotos de las figuras de Fernando; sin foto, silueta genérica. Biblioteca hoy (figuras): Marvel 155, Simpson 106, Harry Potter 29, Doom 10, anime 73, DC 18.
+Personajes con derechos: siempre con las fotos de las figuras de Fernando; sin foto, silueta genérica. Biblioteca hoy (figuras): Marvel 155, Simpson 111, Harry Potter 29, Doom 10, anime 73, DC 18.
 
 ## RITMO: CORTOS vs LARGOS (orden de Fernando, 31-dic-2026)
 APROBADO por Fernando: el estilo, los efectos y los cambios del short de Iron Man (Armor Wars) y de COMANDOS_PRO quedan en firme para TODOS los próximos cortos.
