@@ -160,7 +160,7 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 
 ## CADA FIGURA CON SU PODER ATADO (pedido de Fernando, 31-dic-2026) — USAR SIEMPRE
 `vivo/poder_fig.py`: `f=poder(f,'thor_grito',t,alto,x,y)` pone la figura (foto plana, cara intacta) con SU efecto, su color y los puntos exactos (manos, ojos, pecho, pies, arma, varita, escudo).
-- 396 figuras atadas: Marvel, DC, Harry Potter, Doom, Dragon Ball, Naruto, One Piece, Demon Slayer, Jujutsu Kaisen y Los Simpson. Catálogo visual: `biblioteca/figuras/_poderes/hoja_1..8.jpg`.
+- 419 figuras atadas: Marvel, DC, Harry Potter, Doom, Dragon Ball, Naruto, One Piece, Demon Slayer, Jujutsu Kaisen y Los Simpson. Catálogo visual: `biblioteca/figuras/_poderes/hoja_1..8.jpg`.
 - `nivel='corto'` (completo), `'largo'` (medido) o `'calma'` (apenas); `k` sube o baja; `solo=`/`sin=` eligen efectos. Vertical y horizontal.
 - En cortos: entrar con poca fuerza y crecer (`k` de 0 a 1 en 0,4 s) cuando la voz dice el nombre o el poder. En largos: `calma` mientras se narra y `corto` solo en el momento FUERTE del capítulo.
 - 29 efectos: luz, neon, props, aros, brillo, burbuja, cartas, cinta (agua/fuego/energía), comic, emoji, garras, haz (ojos), humo, llama (aura), manos, metal, ojos, ondas, orbe, part (chispa, estrella, hoja, pétalo, burbuja, brasa), propulsor, rayos, reactor, red, sentido, sombra, suelo, tamano, velocidad.
@@ -171,6 +171,7 @@ Regla: cada figura o fondo nuevo que mande Fernando se guarda aquí con su nombr
 - LOS SIMPSON (corrección de Fernando, 31-dic-2026: el estallido plano quedaba por debajo de los demás). NO usar `comic`. Ahora: `luz` (contraluz con rayos volumétricos y piso iluminado) + `props` (objetos con volumen y desenfoque) + su escenario real (`vivo/escenario_fig.json`: Moe en la taberna, Burns en la planta…). Color de luz que contraste con el amarillo (azul, morado, rosado, verde), nunca amarillo ni naranja. Opciones listas también: `neon` (aro) y `humo`+`luz`. Pendiente que Fernando elija A, B o C; por ahora va la A.
 - `frink` no es foto de figura sino un modelo digital: NO usar en videos hasta que Fernando lo apruebe o mande una foto.
 - Ejemplo: `ejemplos/efectos_por_tema/muestra_poderes.py`.
+- SERIE "¿QUIÉN GANA?" Marvel contra DC: `ejemplos/versus/LEEME.md` (estructura, reglas, duelos). 23 figuras nuevas (31-dic-2026): Zod, Doomsday, Peacemaker, Aquaman, Cyborg, Green Arrow, Catwoman, Hawkeye, Black Widow, Visión, Quicksilver. De DC ya solo faltan Joker, Harley, Lex y Darkseid.
 
 ## TEMAS: los efectos son los mismos para todo (31-dic-2026)
 `vivo/efectos_fig.py` tiene los efectos del short de Iron Man hechos generales: `figura`, `chorro`, `luzp`, `rayo`, `choque`, `arco`, `llamas` (`TINTE_FUEGO` cambia el color), `explosion`, `pinta_holo`, `extra` (elenco 3D), `lugar` (cualquier fondo), `barra`. Probado con Harry Potter en vertical. Por tema solo cambian color, fondo, figura, sonido y para qué se usa:
