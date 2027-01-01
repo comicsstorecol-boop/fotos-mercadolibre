@@ -9,7 +9,7 @@ from PIL import ImageDraw as ID
 import shutil;cv2.setNumThreads(1)
 # ------- duelo (cambiar esto para otro versus)
 A=dict(n='SUPERMAN',col=(70,140,255),bgr=(255,130,50));B=dict(n='THOR',col=(255,190,50),bgr=(40,170,255))
-CL=[['gana'],['enfureció'],['empate'],['rápido'],['rayos'],['magia','mágico'],['rayo'],['levanta'],['martillo'],['sola','mano'],['cae'],['superman'],['también'],['superman','thor']]
+CL=[['gana'],['enfureció'],['empate'],['rápido'],['rayos'],['magia','mágico'],['rayo'],['levanta'],['martillo'],['sola','mano'],['cae'],['superman'],['también'],['superman','thor'],['familia'],['miles']]
 AR={}
 def arena(t,z=1.05,cx=.5,cy=.52,px=0,bl=3,luz=.85,cual='dd_arena'):
     if cual not in AR:
@@ -178,7 +178,40 @@ def s13(t,d):
     else:
         u=t-tq;im=P._capa(f);dd=ID.Draw(im);dd.rounded_rectangle([130,1080,950,1330],36,fill=(10,12,18,228),outline=(255,196,92,255),width=4);dd.text((540,1145),'COMENTA EL PRÓXIMO DUELO',font=P._F(46),fill=(255,205,90,255),anchor='mm');ca='____  vs  ____'if int(u*2)%2 else '____   vs   ____';dd.text((540,1245),'¿______  VS  ______?',font=P._F(64),fill=(255,255,255,255),anchor='mm');f=P._une(f,im,eo(u/.2),esc=1+.1*(1-eo(u/.25)))
     return sub(f,13,t,1470)
-E_=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13]
+# ---- CIERRE FIJO DE LA SERIE (orden de Fernando, 31-dic-2026): únete a la familia + vitrina con sus figuras + página
+VIT=[(538,292,['dc/superman_frente','marvel/thor_mjolnir','marvel/iron_pie','dc/batman_89']),(907,300,['anime/dragon_ball/goku_ssj','marvel/spidey_pose','simpsons/homer_dona','harrypotter/harry_pie']),(1247,296,['dc/wonder_pie','marvel/hulk_pie','dc/linterna_anillo','marvel/venom_ruge']),(1652,335,['marvel/vision_pie','dc/zod_grito','marvel/thanos_pie','dc/cyborg_pie'])]
+def vitrina(t,z=1.,n=9.,bl=0):
+    """vitrina con las figuras de Fernando; n = cuántas repisas ya se llenaron"""
+    if 'vit' not in C:
+        im=cv2.imread(f'{V.D}/img/vitrina.png');e=1920/im.shape[0];im=cv2.resize(im,None,fx=e,fy=e,interpolation=cv2.INTER_AREA);x=int(275*2.5397);C['vit']=im[:H,x:x+W].copy()
+        import poder_fig as Q;C['vitf']=[]
+        for y,al,L in VIT:
+            for j,k in enumerate(L):
+                p=Q.ruta(k);q=cv2.imread(p,-1);ys,xs=np.where(q[...,3]>40);q=q[ys.min():ys.max()+1,xs.min():xs.max()+1];e=min(al/q.shape[0],262/q.shape[1]);q=cv2.resize(q,None,fx=e,fy=e,interpolation=cv2.INTER_AREA).astype(np.float32);a=q[...,3]/255;g=np.linspace(1.12,.86,q.shape[0])[:,None,None];C['vitf'].append((np.clip(q[...,:3]*g,0,255)*a[...,None],a,186+j*236,y))
+    f=C['vit'].copy()
+    for i,(c,a,x,y) in enumerate(C['vitf']):
+        u=n*4-i
+        if u<=0: continue
+        e=back(min(1,u/2.2));h=c.shape[0];sombra(f,x,y-3,c.shape[1]*.42,9,.6)
+        r=(cv2.GaussianBlur(c[::-1],(0,0),3)*np.clip(1-np.arange(h)/46.,0,1)[:,None,None]*.28).astype(np.float32);pega(f,r,np.zeros(a.shape,np.float32),x,y+h)
+        if e<.99: s_=max(.05,e);c=cv2.resize(c,None,fx=s_,fy=s_);a=cv2.resize(a,None,fx=s_,fy=s_)
+        pega(f,c,a,x,y)
+    if z!=1: M=cv2.getRotationMatrix2D((540,980),0,z);f=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    return cv2.GaussianBlur(f,(0,0),bl) if bl else f
+def logo(f,x,y,alto,esc=1.,al=1.,halo=.5):
+    if 'logo' not in C: C['logo']=cv2.imread(f'{V.D}/img/logo.png',-1)
+    h=int(alto*esc);q=cv2.resize(C['logo'],(int(h*C['logo'].shape[1]/C['logo'].shape[0]),h),interpolation=cv2.INTER_AREA).astype(np.float32);a=q[...,3]/255*al;l=capa();luzp(l,x,y,alto*.62,(60,255,90),halo*al);suma(f,l);pega(f,q[...,:3]*a[...,None],a,x,y+h/2)
+def s14(t,d):
+    f=oscuro(vitrina(t,1.25+.05*t,bl=14),.5);e=back(cl((t-.02)/.35));logo(f,540,800,760,esc=max(.05,e)*(1+.012*math.sin(t*4)))
+    txt(f,'SÍGUENOS',540,300,190,(255,255,255),(60,230,70),t=t-.05);u=t-pal(14,'únete');u>0 and txt(f,'ÚNETE A LA FAMILIA',540,1310,128,(255,255,255),(255,40,160),t=u);return sub(f,14,t,1480)
+def s15(t,d):
+    tw=pal(15,'en')-.05
+    if t<tw:
+        f=vitrina(t,lerp(1.,1.05,t/tw),n=(t+.12)/.28);f=P.sombra_txt(f,0,40,1080,225,.75);u=t-pal(15,'miles');u>0 and txt(f,'MILES DE FIGURAS',540,140,136,(255,255,255),(60,230,70),t=u);return sub(f,15,t,1755)
+    u=t-tw;f=oscuro(vitrina(t,lerp(1.05,1.16,eo(u/1.2)),bl=.01+7*eo(u/.4)),lerp(1,.48,eo(u/.4)));logo(f,540,640,660,esc=.9+.1*back(cl(u/.3)),al=cl(u/.15))
+    im=P._capa(f);dd=ID.Draw(im);dd.rounded_rectangle([50,1085,1030,1265],44,fill=(10,14,12,240),outline=(70,255,90,255),width=6);F=P._F(92);F=P._F(int(92*900/dd.textlength('Comics-Store.com.co',font=F)));dd.text((540,1172),'Comics-Store.com.co',font=F,fill=(255,255,255,255),anchor='mm');e=eo((u-.12)/.22);f=P._une(f,im,e,esc=1+.12*(1-e)+.012*max(0,math.sin(u*5)))
+    q=t-pal(15,'el');q>0 and txt(f,'EL PARAÍSO DEL COLECCIONISTA',540,1400,82,(255,110,200),(150,0,90),t=q);return f
+E_=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15]
 def cuadro(i):
     t=i/FPS;s=max(k for k in range(len(E_)) if T0[k]<=t+1e-6);return acabado(E_[s](t-T0[s],DU[s]),i,grano=4.,vin=.45)
 if __name__=='__main__':
@@ -187,7 +220,7 @@ if __name__=='__main__':
         for s in ([int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(len(E_))):
             tt=time.time();fr=[cuadro(min(N-1,int((T0[s]+DU[s]*k)*FPS))) for k in(.10,.36,.62,.9)];cv2.imwrite(f'q/s{s:02d}.jpg',np.hstack([cv2.resize(x,(405,720),interpolation=cv2.INTER_AREA) for x in fr]));print(s,round((time.time()-tt)/4,1),'s/cuadro',flush=True)
     else:
-        a,b=[int(N*float(x)) for x in sys.argv[2:4]];p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slow','-b:v','18M','-maxrate','24M','-bufsize','36M','-pix_fmt','yuv420p',sys.argv[1]],stdin=subprocess.PIPE)
+        a,b=[int(x) if x.isdigit() and int(x)>1 else int(N*float(x)) for x in sys.argv[2:4]];p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slow','-b:v','18M','-maxrate','24M','-bufsize','36M','-pix_fmt','yuv420p',sys.argv[1]],stdin=subprocess.PIPE)
         for i in range(a,b):
             p.stdin.write(cuadro(i).tobytes())
             if i%48==0: print(i,b,flush=True)
