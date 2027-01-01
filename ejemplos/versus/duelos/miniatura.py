@@ -10,7 +10,9 @@ FR=dict(superman_thor=('CHOQUE DE','DIOSES'),hulk_superman=('PELEA DE','TITANES'
 # luz principal y color de chispas de cada uno
 LZ={'HULK':((70,255,50),(190,255,60)),'SUPERMAN':((60,120,255),(255,50,40)),'THOR':((90,180,255),(255,215,120)),'IRON MAN':((255,60,35),(255,190,70)),'BATMAN':((95,135,215),(255,200,60)),'CAPITÁN AMÉRICA':((60,125,255),(255,70,60)),'FLASH':((255,60,30),(255,215,60)),'QUICKSILVER':((70,190,255),(210,240,255)),'NAMOR':((255,165,50),(70,255,190)),'AQUAMAN':((40,210,235),(255,190,70)),'THANOS':((165,80,255),(255,190,70)),'DOOMSDAY':((80,255,70),(200,255,120)),'WONDER WOMAN':((255,70,55),(255,200,70)),'CAPITANA MARVEL':((255,185,40),(255,90,50)),'GENERAL ZOD':((255,50,40),(255,140,60)),'DOCTOR DOOM':((70,255,90),(190,255,120)),'LINTERNA VERDE':((60,255,90),(190,255,190)),'VISIÓN':((255,195,45),(255,80,80)),'CATWOMAN':((165,80,255),(230,170,255)),'BLACK WIDOW':((255,50,45),(90,190,255)),'GREEN ARROW':((70,240,80),(255,215,110)),'HAWKEYE':((165,80,255),(255,160,220)),'CYBORG':((60,195,255),(255,70,60)),'BLACK PANTHER':((150,85,255),(215,190,255)),'PEACEMAKER':((255,65,45),(90,150,255))}
 if ID=='batman_capitan': LZ['BATMAN']=((255,180,50),(255,225,140))
-ESCA=dict(hulk_ruge=1.20,thanos_pie=1.10,doomsday_kryptonita=1.0,cap_avengers=1.06,iron_alas=.96,peacemaker_grito=.95,hawkeye_corre=.96,arrow_capucha=.95)   # cabezas del mismo tamaño
+ESCA=dict(thor_grito=1.08,thanos_comic=1.0,hulk_ruge=1.20,thanos_pie=1.10,doomsday_kryptonita=1.0,cap_avengers=1.06,iron_alas=.96,peacemaker_grito=.95,hawkeye_corre=.96,arrow_capucha=.95)   # cabezas del mismo tamaño
+# foto especial solo para la portada (las de baja calidad se deforman al ampliarlas): nombre -> (foto, punto de los ojos, pecho_y, borde a recortar en px)
+FOTO={'THOR':('thor_grito',(.572,.281),.450,4,True),'THANOS':('thanos_comic',(.502,.064),.235,2)}
 R_=np.random.default_rng(12)
 b_=lambda c:np.array(c[::-1],np.float32)
 def fbm(w,h,e0,s,n=5):
@@ -25,11 +27,15 @@ def fondo(t=0):
 def grado(f,c,k=.62):
     """baña el fondo con la luz del personaje sin perder detalle"""
     l=(f@np.array([.114,.587,.299],np.float32))/255;l=np.clip((l-.03)*1.15,0,1);c=b_(c)/255;du=(l[...,None]**(1.25-.55*c))*255*(.35+.75*c);return f*(1-k)*.85+du*k
-def figura2(n,cx,ya,lz,lado_):
-    im=PF._fig(PF.clave(n))[0];P0=PF._fig(PF.clave(n))[3];ox,ey=ojo(n);h0,w0=im.shape[:2];al=np.clip(404/max(.12,pu(n)['pecho'][1]-ey),1500,2650)*ESCA.get(n,1.)
+def figura2(n,cx,ya,lz,lado_,foto=None):
+    if foto: n=foto[0]
+    im=PF._fig(PF.clave(n))[0];P0=PF._fig(PF.clave(n))[3];ox,ey=foto[1] if foto else ojo(n);h0,w0=im.shape[:2]
+    if foto:   # limpia el borde del recorte
+        im=im.copy();k=foto[3];z=cv2.erode(im[...,3],cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*k+1,2*k+1)));im[...,3]=cv2.GaussianBlur(z,(0,0),1.2)
+    al=np.clip(404/max(.12,(foto[2] if foto else pu(n)['pecho'][1])-ey),1500,2650)*ESCA.get(n,1.)
     if n in CORT: al=max(al,(H-ya)/(1-ey))
     al=float(al);e=al/(h0-2*P0);q=cv2.resize(im,(int(w0*e),int(h0*e)),interpolation=cv2.INTER_LANCZOS4 if e>1 else cv2.INTER_AREA);a=q[...,3].astype(np.float32)/255;c=q[...,:3].astype(np.float32);c=np.clip(c/np.maximum(a,.05)[...,None],0,255)
-    fl=volt(n,lado_)
+    fl=foto[4] if foto and len(foto)>4 else volt(n,lado_);qh=.38 if foto else 1.   # qh: menos halo en el borde
     if fl: c,a=c[:,::-1].copy(),a[:,::-1].copy();ox=1-ox
     # nitidez y volumen sin tocar la expresión: en la cara el ajuste es mucho más suave que en el cuerpo
     h,w=a.shape;yy,xx=np.mgrid[0:h,0:w].astype(np.float32);fx,fy=P0*e+ox*(w-2*P0*e),P0*e+ey*(h-2*P0*e);cara=np.exp(-(((xx-fx)/(al*.085))**2+((yy-fy)/(al*.10))**2)**2)
@@ -38,8 +44,8 @@ def figura2(n,cx,ya,lz,lado_):
     # luz ambiental: la da la forma del cuerpo, no los pixeles
     hh=(cv2.GaussianBlur(a,(0,0),al*.016)*al*.045).astype(np.float32);gx,gy=cv2.Sobel(hh,5,1,0)/8,cv2.Sobel(hh,5,0,1)/8;nz=1/np.sqrt(gx*gx+gy*gy+1);nx,ny=-gx*nz,-gy*nz;s=-lado_
     key=np.clip(.62+.52*np.clip(-ny*.8+nz*.35,0,1)+.14*s*(xx-fx)/(al*.2),.45,1.22);c=c*key[...,None];rim=np.clip(nx*s-.12,0,1)**1.2;rim2=np.clip(-nx*s-.12,0,1)**1.2
-    c=c+(rim[...,None]*b_(lz[1])*.62+rim2[...,None]*b_(lz[0])*.85)*(.30+.70*(l/255))[...,None]
-    bo=np.clip(a-cv2.GaussianBlur(a,(0,0),5),0,1)*2*a;c+=bo[...,None]*b_(lz[0])*.9
+    c=c+qh*(rim[...,None]*b_(lz[1])*.62+rim2[...,None]*b_(lz[0])*.85)*(.30+.70*(l/255))[...,None]
+    bo=np.clip(a-cv2.GaussianBlur(a,(0,0),5),0,1)*2*a;c+=bo[...,None]*b_(lz[0])*.9*qh**2
     X=int(cx-(P0*e+ox*(c.shape[1]-2*P0*e)));Y=int(ya-(P0*e+ey*(c.shape[0]-2*P0*e)));C_=np.zeros((H,W,3),np.float32);A_=np.zeros((H,W),np.float32);h,w=a.shape;x0,x1,y0,y1=max(0,X),min(W,X+w),max(0,Y),min(H,Y+h);C_[y0:y1,x0:x1]=np.clip(c,0,255)[y0-Y:y1-Y,x0-X:x1-X];A_[y0:y1,x0:x1]=a[y0-Y:y1-Y,x0-X:x1-X];return C_,A_
 def metal(f,s,cx,cy,ta,cL,cR,mx=None,prof=34,vp=(540,1000),rot=0.,tinte_=.0,fuego=None,rim=.9,sep=0):
     """texto de metal con volumen real: cara con grano, bisel iluminado y costados en perspectiva hacia vp. Todo a 2x"""
@@ -108,7 +114,7 @@ def mini(mitades=False):
         gl=np.exp(-(((xx-cx)/430)**2+((yy-760)/560)**2));g=g*(.62+.25*gl[...,None])+gl[...,None]*b_(lz[0])*.30+(np.exp(-(((xx-cx-s*250)/300)**2+((yy-900)/330)**2))[...,None]*b_(lz[1])*.34);k=np.clip((hu if s<0 else hu2)*2.5-1.02,0,1)*np.clip((yy-200)/700+.35,0,1);g=g*(1-.55*k[...,None])+k[...,None]*(b_(lz[0])*.42+b_(lz[1])*.10+18)*.95
         for i in range(13): # escombros en el aire, detrás
             x,y=cx+s*r.uniform(-60,330),r.uniform(260,1150);ta=r.uniform(12,62);u=np.clip(g,0,255).astype(np.uint8);obj(u,'laja%d'%r.integers(4),x,y,ta,r.uniform(0,360),bl=r.choice([0,0,2.2]));g=u.astype(np.float32)
-        c,a=figura2(X_['cara'],cx,ya,lz,s);som=cv2.GaussianBlur(a,(0,0),26);g=g*(1-.50*np.clip(som-a*.2,0,1))[...,None];g=g*(1-a[...,None])+c*a[...,None];L.append(g)
+        c,a=figura2(X_['cara'],cx,ya,lz,s,FOTO.get(X_['n']));som=cv2.GaussianBlur(a,(0,0),26);g=g*(1-.50*np.clip(som-a*.2,0,1))[...,None];g=g*(1-a[...,None])+c*a[...,None];L.append(g)
     f=L[0]*(1-M[...,None])+L[1]*M[...,None];yy=np.arange(H)[:,None].astype(np.float32)
     # grieta: borde oscuro quebrado, núcleo de energía y ramas
     d=np.abs(xx-gx_[:,None]);f*=(1-.55*np.exp(-(d/34)**2))[...,None];o=np.zeros((H,W),np.float32);P_=np.stack([xs,ys],1);W_=np.interp(ys,[0,500,1000,1500,1920],[7,10,15,10,6])
