@@ -111,7 +111,7 @@ def brillo_de(f,c,e):
         z=max(0,S(c.t*2.6))**6*c.k
         if z>.03: l=_c2(f);R=c.alto*.10*z;[cv2.line(l,(int((p[0]-C(a)*R*m)/2),int((p[1]-S(a)*R*m)/2)),(int((p[0]+C(a)*R*m)/2),int((p[1]+S(a)*R*m)/2)),(255,255,255),2,cv2.LINE_AA) for a,m in((0,1),(math.pi/2,1),(math.pi/4,.45),(-math.pi/4,.45))];_brilla(f,l,5,2.2,z);g=_c4(f);_luz(g,*p,c.alto*.05,c.col(e),.8*z);_suma(f,g)
 def burbuja_de(f,c,e):
-    h,w=c.m4.shape;yy,xx=np.mgrid[0:h,0:w].astype(np.float32);px,py=c.P('centro');Rx=max(c.ancho*.62,c.alto*.40)/4;Ry=c.alto*.60/4;pu=1+.012*S(c.t*3);d=np.sqrt(((xx-px/4)/Rx)**2+((yy-py/4)/Ry)**2)/pu;n=N1[:h,int(c.t*40)%600:][:h,:w];b=np.clip(d,0,1)**7*(d<1)*(.55+.6*n);b+=np.exp(-((d-1)/.012)**2)*.7;b+=np.exp(-(((xx-px/4+Rx*.42)/(Rx*.22))**2+((yy-py/4+Ry*.62)/(Ry*.10))**2))*.30;_suma(f,b[...,None].astype(np.float32)*np.array(c.col(e),np.float32)*.85*c.k)
+    h,w=c.m4.shape;yy,xx=np.mgrid[0:h,0:w].astype(np.float32);px,py=c.x,c.y-c.alto*.5;Rx=max(c.ancho*.62,c.alto*.40)/4;Ry=c.alto*.60/4;pu=1+.012*S(c.t*3);d=np.sqrt(((xx-px/4)/Rx)**2+((yy-py/4)/Ry)**2)/pu;n=N1[:h,int(c.t*40)%600:][:h,:w];b=np.clip(d,0,1)**7*(d<1)*(.55+.6*n);b+=np.exp(-((d-1)/.012)**2)*.7;b+=np.exp(-(((xx-px/4+Rx*.42)/(Rx*.22))**2+((yy-py/4+Ry*.62)/(Ry*.10))**2))*.30;_suma(f,b[...,None].astype(np.float32)*np.array(c.col(e),np.float32)*.85*c.k)
 def aros_de(f,c,e):
     L=c.L('aro') or c.L('manos');l=_c2(f);col=c.col(e);u=c.alto
     for j,p in enumerate(L):
@@ -141,7 +141,7 @@ def _cinta(f,c,e,cara):
 def cinta_at(f,c,e): _cinta(f,c,e,-1)
 def cinta_de(f,c,e): _cinta(f,c,e,1)
 def velocidad_at(f,c,e):
-    d=e.get('dir',-1)*(-1 if c.flip else 1);im=c.c;a=c.a;col=np.array(c.col(e),np.float32)
+    d=e.get('dir',-1)*(-1 if c.flip else 1);J=lambda z:cv2.copyMakeBorder(z,0,0,90,90,cv2.BORDER_CONSTANT,value=0);im=J(c.c);a=J(c.a);col=np.array(c.col(e),np.float32);v_=np.clip(np.linspace(0,8,a.shape[0]),0,1)[:,None].astype(np.float32);v_=v_*np.clip(np.linspace(8,0,a.shape[0]),0,1)[:,None].astype(np.float32);im=im*v_[...,None];a=a*v_
     for i in range(4,0,-1): k=.30*(1-i/5)*c.k;g=cv2.blur(im,(41,1))*.45+cv2.blur(a,(41,1))[...,None]*col*.55;_pega(f,g*k,cv2.blur(a,(41,1))*k,c.x+d*c.ancho*.13*i,c.y)
     l=_c2(f);r=np.random.default_rng(2)
     for i in range(34): y=c.y-c.alto*r.random();w=(c.t*(1.6+r.random())+r.random())%1;x=c.x+d*c.ancho*(.1+1.5*w);cv2.line(l,(int(x/2),int(y/2)),(int((x+d*c.alto*.13)/2),int(y/2)),[float(v)*(1-w)*.8 for v in col],1+(i%4==0),cv2.LINE_AA)

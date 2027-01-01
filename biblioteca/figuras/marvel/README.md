@@ -16,3 +16,6 @@ khonshu_baston/_brazos/_lanza · molecula_pie (Hombre Molécula) · hyperion_pie
 
 ## Iron Man (31-dic-2026)
 iron_vuela (salto, translúcida) · iron_flota (de frente, flotando) · iron_mark3_danado (armadura rota) · tony_combate (camiseta y diadema de control) · tony_capucha (saco, gafas, guante) · tony_prueba (brazos y botas mecánicas). Fondos: biblioteca/fondos/ironman/taller.png y prision.png.
+
+## Cuatro Fantasticos (31-dic-2026)
+reed_pie y reed_pelea (reemplazadas por fotos mejores), reed_traje, reed_chaqueta, reed_salta (cortada abajo), reed_herbie (con el robot), sue_pie, sue_herbie, cosa_traje.
