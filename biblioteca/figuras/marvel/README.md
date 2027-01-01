@@ -19,3 +19,6 @@ iron_vuela (salto, translúcida) · iron_flota (de frente, flotando) · iron_mar
 
 ## Cuatro Fantasticos (31-dic-2026)
 reed_pie y reed_pelea (reemplazadas por fotos mejores), reed_traje, reed_chaqueta, reed_salta (cortada abajo), reed_herbie (con el robot), sue_pie, sue_herbie, cosa_traje.
+
+## Nuevas (31-dic-2026)
+spidey_arena, spidey_columpia, spidey_integrado(_pie), spidey_iron, spidey_patada, spidey_peter (sin mascara), strange_capa, strange_latigo, thanos_comic, thanos_guante, thor_clasico, thor_mjolnir, thor_stormbreaker, venom_camina, venom_hoz.

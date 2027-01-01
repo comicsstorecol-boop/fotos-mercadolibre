@@ -131,7 +131,7 @@ def _cinta(f,c,e,cara):
         for i in range(n):
             q=i/n;a=q*TAU*e.get('vueltas',1.6)+c.t*V*2+j*math.pi;z=S(a)
             if (z>0)!=(cara>0): z0=None;continue
-            R=c.ancho*.56*(.75+.35*S(q*math.pi));p=(px+C(a)*R,c.y-u*(.06+.90*q)+z*u*.045);g=u*.030*S(q*math.pi)**.6*(1+.25*S(q*22-c.t*9));s=np.array(p)/2
+            R=c.ancho*.56*(.75+.35*S(q*math.pi));p=(px+C(a)*R,c.y-u*(.06+.90*q)+z*u*.045);g=u*.030*e.get('g',1.)*S(q*math.pi)**.6*(1+.25*S(q*22-c.t*9));s=np.array(p)/2
             if z0 is not None and z0[1]==i-1:
                 b=(.55+.45*abs(z));cv2.line(A,tuple(int(v) for v in z0[0]),tuple(int(v) for v in s),b,max(2,int(g)),cv2.LINE_AA);w=np.array([0,-g*.30]);cv2.line(l,tuple(int(v) for v in z0[0]+w),tuple(int(v) for v in s+w),(255*b,)*3,max(1,int(g*.16)),cv2.LINE_AA)
             z0=(s,i)
@@ -153,7 +153,9 @@ def _emoji(f,c,e,cara):
     for i in range(n):
         q=r.random(5)
         if (i%4==0)!=(cara>0): continue
-        s=int(c.alto*(.050+.040*q[0])*(1.25 if cara>0 else 1));u=(c.t*(.14+.10*q[1])+q[2])%1;sube=e.get('sube',0);lado=-1 if i%2 else 1;x=c.x+lado*(c.ancho*.45+c.alto*.16*q[3])+S(c.t*1.5+i)*c.alto*.03;y=c.y-c.alto*((u if sube else 1-u)*1.12-.04);im=np.asarray(_emo(L[i%len(L)],s).rotate(18*S(c.t*1.8+i*2),resample=Image.BICUBIC)).astype(np.float32);a=im[...,3]/255*cl(S(math.pi*u)*3)*min(1,.35+c.k);_pega(f,im[...,2::-1]*a[...,None],a,x,y)
+        s=int(c.alto*(.050+.040*q[0])*(1.25 if cara>0 else 1));u=(c.t*(.14+.10*q[1])+q[2])%1;sube=e.get('sube',0);lado=-1 if i%2 else 1;x=c.x+lado*(c.ancho*.45+c.alto*.16*q[3])+S(c.t*1.5+i)*c.alto*.03;y=c.y-c.alto*((u if sube else 1-u)*1.12-.04);im=np.asarray(_emo(L[i%len(L)],s).rotate(18*S(c.t*1.8+i*2),resample=Image.BICUBIC)).astype(np.float32)
+        if e.get('sil'): im=np.dstack([np.zeros_like(im[...,:3])+np.array(e['sil'],np.float32),im[...,3]])
+        a=im[...,3]/255*cl(S(math.pi*u)*3)*min(1,.35+c.k);_pega(f,im[...,2::-1]*a[...,None],a,x,y)
 def emoji_at(f,c,e): _emoji(f,c,e,-1)
 def emoji_de(f,c,e): _emoji(f,c,e,1)
 def _part(f,c,e,cara):
