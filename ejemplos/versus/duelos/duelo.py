@@ -45,7 +45,7 @@ def coloca(n,lado,x,y,h):
     m=[c.pt(q) for q in(pu(n).get('manos') or [pu(n)['pecho']])];c.mano=(max if lado<0 else min)(m,key=lambda q:q[0]);return c
 LUZ=dict(batman_2023=1.45,batman_89=1.5,catwoman_pie=1.25,catwoman_latigo=1.25,panther_pie=1.35,panther_lanza=1.3,panther_garras=1.15,zod_grito=1.3,zod_pie=1.15,aquaman_tridente=1.35,aquaman_pie=1.25,thanos_espada=1.25,widow_pie=1.15,linterna_anillo=1.1)
 def fi(f,c,t,k=.5,luz=1.,sin=(),al=1.,**kw):
-    luz*=LUZ.get(c.n,1.);k*=.62 if c.n.startswith(('namor','aquaman_pie')) else 1.;sin=tuple(sin)+('emoji',)+(('brillo',) if c.n.startswith('batman') else ())
+    luz*=LUZ.get(c.n,1.);k*=.62 if c.n.startswith(('namor','aquaman_pie')) else 1.;sin=tuple(sin)+('emoji',)+(('garras',) if c.n.startswith('peacemaker') else ())+(('brillo',) if c.n.startswith('batman') else ())
     if c.n.startswith('capmarvel'): k*=.55;luz*=.86;sin=sin+('ojos',)
     g=poder(f,c.n,t,c.al,c.x,c.y,k=k,flip=c.fl,luz=luz,sin=tuple(SIN.get(c.n,()))+tuple(sin),**kw);return g if al>=1 else cv2.addWeighted(f,1-al,g,al,0)
 def gira(f,n,lado,h,cx,cy,rot,t,X_,luz=.85):
@@ -142,7 +142,7 @@ def caras(t,z=1.,k=1.):
     for X_,lado,cx in((A,-1,262),(B,1,818)):
         n=X_['cara'];ox,ey=ojo(n);al=np.clip(404/max(.12,pu(n)['pecho'][1]-ey),1500,2650)
         if n in CORT: al=max(al,1420/(1-ey))
-        al*=X_.get('zc',1.);co=np.array(X_['bgr'],float);co=.62+.75*co/max(co);g=tinte(ar(t,1.2,.36 if lado<0 else .64,.47,bl=7,luz=.62,am=.5),.55,1.,tuple(co));fl=volt(n,lado);al*=z;o=1-ox if fl else ox;R.append(poder(g,n,t,al,cx+X_.get('dxc',0)-(o-.5)*al*asp(n),530+X_.get('dyc',0)+(1-ey)*al,k=k*(.45 if n.startswith('capmarvel') else .9),flip=fl,luz=(.84 if n.startswith('capmarvel') else LUZ.get(n,1.)**.6),sin=('haz','suelo','emoji','cinta')+(('brillo',) if n.startswith('batman') else ())+(('ojos',) if n.startswith(('zod','superman','capmarvel')) else ()),somb=0))
+        al*=X_.get('zc',1.);co=np.array(X_['bgr'],float);co=.62+.75*co/max(co);g=tinte(ar(t,1.2,.36 if lado<0 else .64,.47,bl=7,luz=.62,am=.5),.55,1.,tuple(co));fl=volt(n,lado);al*=z;o=1-ox if fl else ox;R.append(poder(g,n,t,al,cx+X_.get('dxc',0)-(o-.5)*al*asp(n),530+X_.get('dyc',0)+(1-ey)*al,k=k*(.45 if n.startswith('capmarvel') else .9),flip=fl,luz=(.84 if n.startswith('capmarvel') else LUZ.get(n,1.)**.6),sin=('haz','suelo','emoji','cinta','garras')+(('brillo',) if n.startswith('batman') else ())+(('ojos',) if n.startswith(('zod','superman','capmarvel')) else ()),somb=0))
     return R
 def nombres(f,x=1.,za=1.,zb=1.):
     for X_,c0,c1,z in((A,-300,278,za),(B,1380,802,zb)): pinta(f,X_['n'],'anton',tam(X_['n'],500,138),lerp(c0,c1,x),230,(255,255,255),X_['col'],esc=z)
@@ -180,7 +180,7 @@ def sr(i):
     return s
 s2,s3,s4=sr(2),sr(3),sr(4)
 def solo(f,X_,t,u,k=.8):
-    n=X_['cara'];ox,ey=ojo(n);al=np.clip(330/max(.12,pu(n)['pecho'][1]-ey),1400,2200);al=max(al,1330/(1-ey)) if n in CORT else al;al*=1+.07*u;fl=volt(n,-1 if X_ is A else 1);o=1-ox if fl else ox;return poder(f,n,t,al,540-(o-.5)*al*asp(n),760+(1-ey)*al,k=k*(.45 if n.startswith('capmarvel') else 1),flip=fl,luz=(.84 if n.startswith('capmarvel') else LUZ.get(n,1.)**.6),sin=('haz','suelo','emoji','cinta')+(('ojos',) if n.startswith('capmarvel') else ())+(('brillo',) if n.startswith('batman') else ()),somb=0)
+    n=X_['cara'];ox,ey=ojo(n);al=np.clip(330/max(.12,pu(n)['pecho'][1]-ey),1400,2200);al=max(al,1330/(1-ey)) if n in CORT else al;al*=1+.07*u;fl=volt(n,-1 if X_ is A else 1);o=1-ox if fl else ox;return poder(f,n,t,al,540-(o-.5)*al*asp(n),760+(1-ey)*al,k=k*(.45 if n.startswith('capmarvel') else 1),flip=fl,luz=(.84 if n.startswith('capmarvel') else LUZ.get(n,1.)**.6),sin=('haz','suelo','emoji','cinta','garras')+(('ojos',) if n.startswith('capmarvel') else ())+(('brillo',) if n.startswith('batman') else ()),somb=0)
 def s5(t,d):
     l1,w1,l2,w2=D['W'];t2=orac(5,1)-.06;t1=pal(5,'ojo')+.42;seg=t>=t2;X_=(A if (w2 if seg else w1)=='A' else B);co=np.array(X_['bgr'],float);co=.6+.8*co/max(co);u=(t-t2)/(d-t2) if seg else t/t2
     f=tinte(ar(t+12,1.35,.42 if seg else .58,.47,bl=9,luz=.5),.5,1.,tuple(co))
@@ -211,7 +211,7 @@ def pega_(f,tp,cP,q,t,u,durando):
     elif tp=='garras': 0<=u<.55 and zarpa(f,*q,u,Pe['bgr'])
     elif tp=='veloz':
         if u>0:
-            for j in range(3): w=(u*7+j*.33)%1;r=np.random.default_rng(int(u*7+j*.33)+j*50);choque(f,q[0]+r.uniform(-130,130),q[1]+r.uniform(-260,300),t,.5*(1-w)*durando,sem=j)
+            for j in range(3): w=(u*7+j*.33)%1;r=np.random.default_rng(int(u*7+j*.33)+j*50);choque(f,q[0]+r.uniform(-130,130),q[1]+r.uniform(-260,300),t,.17*(1-w)*durando,sem=j)
     elif tp in CO or tp=='fuego': u>-.06 and lanza_haz(f,tp,cP,q,t,durando)
 def s6(t,d):
     tp=D['at'][0];tb=min(marca(6),d-1.15)-.05;u=t-tb;kk=(1-eio((t-d+.30)/.25)) if u>0 else 0;va=1. if u<.06 else lerp(1,.45,eo((u-.06)/.25));f=ar(t+16,lerp(1.0,1.10,eio(t/d)),bl=3,luz=.72)
@@ -220,10 +220,10 @@ def s6(t,d):
     cP=coloca(n,sP,x,1700,1010);C['xP']=cP.mano[0];q=cG.pecho
     f=fi(f,cG,t,k=.45,luz=1+.3*kk)
     if tp=='veloz' and u>-.1:
-        for j in range(5): r=np.random.default_rng(int(t*12)*7+j);c2=coloca(Pe['dash'],r.choice([-1,1]),q[0]+r.uniform(-230,230),1700+r.uniform(-60,30),980);f=fi(f,c2,t,k=.7,al=.34*max(.0,kk) if u>0 else .1,somb=0)
+        for j in range(5): r=np.random.default_rng(int(t*12)*7+j);c2=coloca(Pe['dash'],r.choice([-1,1]),q[0]+r.uniform(-230,230),1700+r.uniform(-60,30),980);f=fi(f,c2,t,k=.35,al=.40*max(.0,kk) if u>0 else .1,somb=0,sin=('rayos','part','luz'))
     if tp=='sombra' and abs(u)<.5: humo_n(f,t,x,1100,420,.8)
     f=fi(f,cP,t,k=min(1.2,.5+.5*t));pega_(f,tp,cP,q,t,u,kk)
-    if u>0: choque(f,*q,t,.8*math.exp(-u*(1.6 if tp in CO else 4)));onda(f,*q,u);f=tembl(f,t,22*math.exp(-u*3.4)+(4*kk if tp in CO or tp=='veloz' else 0))
+    if u>0: choque(f,*q,t,(.8 if tp!='veloz' else .3)*math.exp(-u*(1.6 if tp in CO else 4)));onda(f,*q,u);f=tembl(f,t,22*math.exp(-u*3.4)+(4*kk if tp in CO or tp=='veloz' else 0))
     f=hd(f,va,1,1 if 0<u<.75 else None);t1=orac(6,1)-.05
     if t<min(tb,t1+.9): tx(f,'SIMULACIÓN' if t<t1 else '¡PELEA!',540,500,175,(255,255,255),(236,52,40),t=t if t<t1 else t-t1)
     return sub(f,6,t,1500)
@@ -347,6 +347,10 @@ if __name__=='__main__':
         cv2.imwrite(f"q/{ID}{sys.argv[3] if len(sys.argv)>3 else ''}.jpg",np.vstack([np.hstack(R[i:i+7]) for i in range(0,len(R),7)]),[1,88])
     elif o=='tramos':   # rehace solo los cuadros con letrero en un cuerpo ya renderizado
         import sys as _s;k=int(_s.argv[2]);a,b=((294,438),(774,918))[k];cp=[cuadro(i) for i in range(0)];p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-preset','slow','-qp','8','-pix_fmt','yuv420p',f'{ID}/t{k}.mp4'],stdin=subprocess.PIPE)
+        for i in range(a,b): p.stdin.write(cuadro(i).tobytes())
+        p.stdin.close();p.wait()
+    elif o=='escena':   # cuadros de las escenas a..b -> ID/e.mp4 (para rehace.sh)
+        a,b=[int(math.ceil(T0[int(x)+q]*FPS-1e-6)) for x,q in zip(sys.argv[2:4],(0,1))];print(a,b);p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-preset','medium','-qp','8','-pix_fmt','yuv420p',f'{ID}/e.mp4'],stdin=subprocess.PIPE)
         for i in range(a,b): p.stdin.write(cuadro(i).tobytes())
         p.stdin.close();p.wait()
     elif o=='cuadros': cv2.imwrite(f'q/{ID}_k.jpg',np.hstack([cv2.resize(cuadro(int(float(x)*FPS)),(405,720),interpolation=cv2.INTER_AREA) for x in sys.argv[2:]]))
