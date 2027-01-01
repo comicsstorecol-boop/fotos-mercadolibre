@@ -64,3 +64,6 @@ D['zod_doom']=dict(A=P('GENERAL ZOD',GRIS,'zod_grito','zod_pie','zod_grito','zod
  H=('PODERES','DE SUPERMAN','CONTRA UN MAGO',0),R=[('FUERZA',.98,.66,'A'),('INTELIGENCIA',.78,.99,'B'),('ORGULLO',.99,.99,E)],W=('DEBILIDAD: MAGIA','A','DOOM ES HECHICERO','B'),at=('haz','haz'),M='LO CONGELÓ',F=('ARRODÍLLATE','ANTE DOOM'),
  titulo='General Zod vs Doctor Doom: ¿quién se arrodilla?',copy='General Zod vs Doctor Doom: ¿quién se arrodilla primero? 👑💚 ¿Estás de acuerdo con el final? 👇',tags='#Zod #DoctorDoom')
 ORDEN=['ironman_batman','hulk_superman','batman_capitan','flash_quicksilver','namor_aquaman','thanos_doomsday','wonder_capitana','zod_doom','linterna_vision','catwoman_widow','arrow_hawkeye','ironman_cyborg','panther_peacemaker','arrow_capitan']
+
+# solo para la miniatura del piloto (el video ya está hecho en vs/)
+D['superman_thor']=dict(D['hulk_superman'],A=P('SUPERMAN',AZUL,'superman_ojos','superman_frente','superman_ojos',voz='Superman'),B=P('THOR',ORO,'thor_clasico','thor_mjolnir','thor_grito',voz='Thor'),gana='A',fondo='dd_arena')

@@ -1,0 +1,6 @@
+import cv2,numpy as np,sys
+I=cv2.imread(sys.argv[1],-1);print(I.shape,I[3,3]);im=I[...,:3].astype(np.float32);ox=I.shape[1]/2100
+for x0,y0,x1,y1 in((1105,325,1185,405),(1462,395,1512,462),(505,415,560,450),(650,415,705,452),(790,418,850,455)):   # huequitos blancos entre las letras: eran fondo
+    x0,y0,x1,y1=[int(v*ox) for v in(x0,y0,x1,y1)];z=im[y0:y1,x0:x1];mi=z.min(2);sat=z.max(2)-mi;k=np.clip((mi-25)/60,0,1)*np.clip(1-sat/110,0,1);k=cv2.GaussianBlur(cv2.dilate(k,np.ones((7,7))),(0,0),2)[...,None];im[y0:y1,x0:x1]=z*(1-k)+np.array([26,4,30])*k
+b=im.min(2);a=np.clip((250-b)/225,0,1);m=(a>.72).astype(np.uint8);m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((19,19)));cn,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);s=np.zeros_like(m);cv2.drawContours(s,[c for c in cn if cv2.contourArea(c)>20000],-1,1,-1);s=cv2.erode(s,np.ones((7,7)));sf=cv2.GaussianBlur(s.astype(np.float32),(0,0),2.2)
+e=np.maximum(a,sf);al=np.maximum(sf,a**1.4*.85);al[al<.03]=0;c=np.clip((im-255*(1-e)[...,None])/np.maximum(e,.06)[...,None],0,255);ys,xs=np.where(al>.05);o=np.dstack([c,al*255])[ys.min():ys.max()+1,xs.min():xs.max()+1].astype(np.uint8);o=cv2.resize(o,(1500,int(1500*o.shape[0]/o.shape[1])),interpolation=cv2.INTER_AREA);cv2.imwrite('img/logo_neon.png',o);z=o[...,3:]/255.;cv2.imwrite('q/l.jpg',(o[...,:3]*z+30*(1-z)).astype('uint8'));print(o.shape)

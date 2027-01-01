@@ -345,6 +345,10 @@ if __name__=='__main__':
             K_=(.5,) if s==0 else (.30,.85) if s in(1,2,3,4,5,12,13) else (.25,.62,.9);R+=[cv2.resize(cuadro(min(FIN_C-1,max(INI,int((T0[s]+DU[s]*k)*FPS)))),(324,576),interpolation=cv2.INTER_AREA) for k in K_]
         while len(R)%7: R.append(R[0]*0)
         cv2.imwrite(f"q/{ID}{sys.argv[3] if len(sys.argv)>3 else ''}.jpg",np.vstack([np.hstack(R[i:i+7]) for i in range(0,len(R),7)]),[1,88])
+    elif o=='tramos':   # rehace solo los cuadros con letrero en un cuerpo ya renderizado
+        import sys as _s;k=int(_s.argv[2]);a,b=((294,438),(774,918))[k];cp=[cuadro(i) for i in range(0)];p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-preset','slow','-qp','8','-pix_fmt','yuv420p',f'{ID}/t{k}.mp4'],stdin=subprocess.PIPE)
+        for i in range(a,b): p.stdin.write(cuadro(i).tobytes())
+        p.stdin.close();p.wait()
     elif o=='cuadros': cv2.imwrite(f'q/{ID}_k.jpg',np.hstack([cv2.resize(cuadro(int(float(x)*FPS)),(405,720),interpolation=cv2.INTER_AREA) for x in sys.argv[2:]]))
     else:
         a,b=[int(INI+(FIN_C-INI)*float(x)) for x in sys.argv[2:4]];p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-preset','slow','-b:v','18M','-maxrate','24M','-bufsize','36M','-pix_fmt','yuv420p',o],stdin=subprocess.PIPE)

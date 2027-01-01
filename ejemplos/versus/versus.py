@@ -239,24 +239,25 @@ def s16(t,d):
     if 0<q<.6: onda(f,540,1175,q,(120,255,140))
     q=t-pal(16,'el');q>0 and txt(f,'EL PARAÍSO DEL COLECCIONISTA',540,1400,82,(255,110,200),(150,0,90),t=q);return f
 V.F['neon']='/home/claude/vs/f/pacifico.ttf'
-AGUA=[(12.25,18.25,1735),(32.25,38.25,68)]   # segundo inicial, final y altura (orden de Fernando: abajo y luego arriba de todo)
+AGUA=[(12.25,18.25,1735,600),(32.25,38.25,80,470)]   # segundo inicial, final, altura y ancho (orden de Fernando: abajo y luego arriba de todo)
+def logo_neon(f,cx,cy,ancho,p=1.,halo=1.,p2=None):
+    """logo de neón COMICS-STORE de Fernando (1-ene-2027). p = encendido del nombre verde, p2 = del lema fucsia (0 apagado, 1 encendido)"""
+    K=('ln',ancho);p2=p if p2 is None else p2
+    if K not in C:
+        im=cv2.imread('/home/claude/duelos/img/logo_neon.png',-1).astype(np.float32);h=int(ancho*im.shape[0]/im.shape[1]);al=im[...,3:]/255;ro=cv2.GaussianBlur(np.clip((im[...,2]-im[...,1])/60,0,1)*al[...,0],(0,0),9);ve=cv2.GaussianBlur(np.clip((im[...,1]-im[...,2])/60,0,1)*al[...,0],(0,0),9);w_=(ro/(ro+ve+.02))[...,None]
+        rs=lambda z:cv2.copyMakeBorder(cv2.resize(z,(ancho,h),interpolation=cv2.INTER_AREA),70,70,70,70,cv2.BORDER_CONSTANT,value=(0,0,0));q=im[...,:3]*al;v,r=rs(q*(1-w_)),rs(q*w_);gl=lambda z:cv2.GaussianBlur(z,(0,0),6)*.28+cv2.GaussianBlur(z,(0,0),26)*.62;C[K]=(v,r,gl(v),gl(r),rs(al[...,0]))
+    v,r,gv,gr,al=C[K];h,w=al.shape;x0,y0=int(cx-w/2),int(cy-h/2);X0,Y0,X1,Y1=max(0,x0),max(0,y0),min(W,x0+w),min(H,y0+h);s=(slice(Y0-y0,Y1-y0),slice(X0-x0,X1-x0));R=f[Y0:Y1,X0:X1].astype(np.float32);A_=al[s][...,None];R=R*(1-A_*.97)+v[s]*(.13+.92*p)+r[s]*(.13+.92*p2)+(gv[s]*p+gr[s]*p2)*halo*(1-A_*.75);f[Y0:Y1,X0:X1]=np.clip(R,0,255).astype(np.uint8)
 def marca_agua(f,T):
-    """letrero de neón 'Comics-Store' verde y fucsia: enciende parpadeando, titila y se apaga. T = segundo del video"""
-    for a,b,y in AGUA:
+    """letrero de neón real: prende a tirones (primero el nombre, luego el lema), titila por partes y se apaga. T = segundo del video"""
+    for a,b,y,an in AGUA:
         if not a<=T<b: continue
-        u=T-a;r=b-T
-        if u<.55: p=[0,.9,.25,.25,1,.45,1][min(6,int(u/.08))]
-        elif r<.35: p=[0,.8,.2,.9,.5][min(4,int(r/.07))]
-        else: v=(u-.55)%1.75;p=.35 if 1.30<v<1.37 else .6 if 1.47<v<1.53 else 1.;p*=.95+.05*math.sin(T*23)
-        for k,(w_,co) in enumerate((('Comics-',(70,255,60)),('Store',(200,45,255)))):
-            K='ag%d'%k
-            if K not in C:
-                m,_,_,_,_,an,P_=palabra_n(w_,104);m=cv2.copyMakeBorder(m,30,30,30,30,cv2.BORDER_CONSTANT,value=0);C[K]=(m,cv2.GaussianBlur(m,(0,0),4),cv2.GaussianBlur(m,(0,0),17),cv2.GaussianBlur(cv2.erode(m,np.ones((5,5))),(0,0),.9),an,P_+30)
-        t1,t2=C['ag0'][4],C['ag1'][4];x=540-(t1+t2)/2
-        for k,co in enumerate(((70,255,60),(200,45,255))):
-            m,g1,g2,nu,an,P_=C['ag%d'%k];h,w=m.shape;x0,y0=int(x-P_),int(y-h/2);x+=an;X0,Y0,X1,Y1=max(0,x0),max(0,y0),min(W,x0+w),min(H,y0+h);q=(slice(Y0-y0,Y1-y0),slice(X0-x0,X1-x0));co=np.array(co,np.float32);R=f[Y0:Y1,X0:X1].astype(np.float32)
-            R=R*(1-.55*np.clip(g2[q]*1.8,0,1)[...,None]);R=R*(1-m[q][...,None]*.85)+co*m[q][...,None]*(.16+.69*p)   # el tubo apagado se sigue viendo
-            R=R+(g2[q][...,None]*co*1.05+g1[q][...,None]*co*.45+nu[q][...,None]*np.array([235,245,240])*.62)*p;f[Y0:Y1,X0:X1]=np.clip(R,0,255).astype(np.uint8)
+        u=T-a;r=b-T;ti=int(T*24);z=.95+.05*math.sin(T*25)
+        p=[0,1,.15,.15,1,.3,1,1][min(7,int(u/.07))] if u<.56 else z;p2=0 if u<.42 else [1,.1,.1,.9,.2,1,1][min(6,int((u-.42)/.07))] if u<.91 else .95+.05*math.sin(T*31+1)
+        if u>1.:
+            v=(u-1.)%2.1;p*=.12 if .95<v<1.02 else .55 if 1.09<v<1.14 else .2 if 1.20<v<1.25 else 1.   # titila el nombre
+            v=(u-1.)%1.7;p2*=.15 if .40<v<.47 else .6 if .54<v<.60 else 1.                              # titila el lema
+        if r<.40: p=[0,.9,.15,1,.3,1][min(5,int(r/.07))];p2=[0,0,.8,.1,1,1][min(5,int(r/.07))]
+        logo_neon(f,540,y,an,p,p2=p2)
     return f
 def palabra_n(a,b): return V.palabra(a,'neon',b,(255,255,255),None)
 def entrada(t,d):
