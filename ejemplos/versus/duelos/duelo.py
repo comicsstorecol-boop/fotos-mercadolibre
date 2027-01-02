@@ -31,7 +31,7 @@ def ar(t,z=1.,cx=.5,cy=.52,px=0,bl=3,luz=.85,am=1.): f=VS.arena(t,max(1.02,z*FO[
 # --------------------------- figuras
 MD={'cap_corre','cap_ultron','cap_avengers','thanos_mano','cyborg_canon','namor_lanza','arrow_flecha','iron_mark3_danado','hulk_ruge','hawkeye_corre'}   # miran/atacan a la derecha
 MI={'linterna_anillo','linterna_guardia','panther_lanza','quicksilver_corre','aquaman_tridente','widow_salta','hawkeye_arco','doomsday_patada','peacemaker_arma','cap_endgame_pie','wonder_escudo'}
-ESC=dict(hulk_pie=1.10,hulk_ruge=1.10,hulk_fuerte=1.06,thanos_pie=1.08,thanos_mano=1.08,thanos_espada=1.08,doomsday_patada=1.0,aquaman_tridente=.80,namor_lanza=.80,quicksilver_corre=.84,widow_salta=.90,cyborg_canon=.90,hawkeye_corre=.94,panther_pie=.97)
+ESC=dict(thanos_clasico=.94,thanos_clasico_guante=.95,hulk_pie=1.10,hulk_ruge=1.10,hulk_fuerte=1.06,thanos_pie=1.08,thanos_mano=1.08,thanos_espada=1.08,doomsday_patada=1.0,aquaman_tridente=.80,namor_lanza=.80,quicksilver_corre=.84,widow_salta=.90,cyborg_canon=.90,hawkeye_corre=.94,panther_pie=.97)
 OJ=dict(doomsday_kryptonita=(.525,.105),doomsday_patada=(.64,.13),iron_vuela=(.5,.06),namor_lanza=(.46,.114));CORT={'doomsday_kryptonita','panther_garras'}
 def pu(n): return PF.PU[PF.clave(n)]
 def ojo(n): return OJ[n] if n in OJ else tuple(np.mean(pu(n)['ojos'],0))
@@ -212,7 +212,7 @@ def pega_(f,tp,cP,q,t,u,durando):
     elif tp=='veloz':
         if u>0:
             for j in range(3): w=(u*7+j*.33)%1;r=np.random.default_rng(int(u*7+j*.33)+j*50);choque(f,q[0]+r.uniform(-130,130),q[1]+r.uniform(-260,300),t,.17*(1-w)*durando,sem=j)
-    elif tp in CO or tp=='fuego': u>-.06 and lanza_haz(f,tp,cP,q,t,durando)
+    elif tp in CO or tp=='fuego': u>-.06 and lanza_haz(f,tp,cP,q,t,durando*(.6 if math.hypot(q[0]-cP.mano[0],q[1]-cP.mano[1])<420 and tp=='cosmico' else 1),.55 if math.hypot(q[0]-cP.mano[0],q[1]-cP.mano[1])<420 and tp=='cosmico' else 1.)
 def s6(t,d):
     tp=D['at'][0];tb=min(marca(6),d-1.15)-.05;u=t-tb;kk=(1-eio((t-d+.30)/.25)) if u>0 else 0;va=1. if u<.06 else lerp(1,.45,eo((u-.06)/.25));f=ar(t+16,lerp(1.0,1.10,eio(t/d)),bl=3,luz=.72)
     gp=eo(u/.14) if u>0 else 0;cG=coloca(G['frente'],sG,xG+sG*26*gp,1700,1000);x=xP;n=Pe['ataque'];al=1.
@@ -223,7 +223,7 @@ def s6(t,d):
         for j in range(5): r=np.random.default_rng(int(t*12)*7+j);c2=coloca(Pe['dash'],r.choice([-1,1]),q[0]+r.uniform(-230,230),1700+r.uniform(-60,30),980);f=fi(f,c2,t,k=.35,al=.40*max(.0,kk) if u>0 else .1,somb=0,sin=('rayos','part','luz'))
     if tp=='sombra' and abs(u)<.5: humo_n(f,t,x,1100,420,.8)
     f=fi(f,cP,t,k=min(1.2,.5+.5*t));pega_(f,tp,cP,q,t,u,kk)
-    if u>0: choque(f,*q,t,(.8 if tp!='veloz' else .3)*math.exp(-u*(1.6 if tp in CO else 4)));onda(f,*q,u);f=tembl(f,t,22*math.exp(-u*3.4)+(4*kk if tp in CO or tp=='veloz' else 0))
+    if u>0: choque(f,*q,t,(.3 if tp in('veloz','cosmico') else .8)*math.exp(-u*(1.6 if tp in CO else 4)));onda(f,*q,u);f=tembl(f,t,22*math.exp(-u*3.4)+(4*kk if tp in CO or tp=='veloz' else 0))
     f=hd(f,va,1,1 if 0<u<.75 else None);t1=orac(6,1)-.05
     if t<min(tb,t1+.9): tx(f,'SIMULACIÓN' if t<t1 else '¡PELEA!',540,500,175,(255,255,255),(236,52,40),t=t if t<t1 else t-t1)
     return sub(f,6,t,1500)
